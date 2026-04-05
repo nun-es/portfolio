@@ -1,0 +1,600 @@
+/* ========================================
+   TERMINAL TUI - VANILLA JAVASCRIPT CSS
+   ======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  font-family: "Ubuntu Mono", "Fira Code", "Courier New", monospace;
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  overflow: hidden;
+}
+
+:root {
+  --bg-color: #300a24;
+  --text-color: #ffffff;
+  --prompt-color: #df4814;
+  --suggestion-color: #555555;
+  --header-bg-start: #2d0a22;
+  --header-border: rgba(255, 165, 0, 0.2);
+  --secondary-color: #ffa500;
+}
+
+/* Terminal Container */
+.terminal-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-color);
+  border: 1px solid var(--header-border);
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+}
+
+/* Terminal Header */
+.terminal-header {
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  background: linear-gradient(90deg, var(--header-bg-start), var(--bg-color));
+  border-bottom: 1px solid var(--header-border);
+  gap: 10px;
+}
+
+.terminal-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.button:hover {
+  transform: scale(1.1);
+}
+
+.button.red {
+  background-color: #ff5f56;
+}
+
+.button.yellow {
+  background-color: #ffbd2e;
+}
+
+.button.green {
+  background-color: #27c93f;
+}
+
+.terminal-title {
+  font-size: 13px;
+  color: #888888;
+  margin-left: 10px;
+  flex: 1;
+  letter-spacing: 0.5px;
+}
+
+/* Terminal Window */
+.terminal-window {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  background-color: var(--bg-color);
+}
+
+/* Terminal Content Area */
+.terminal-content {
+  flex: 1;
+  padding: 20px 15px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-color);
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  font-family: "Ubuntu Mono", "Fira Code", "Courier New", monospace;
+}
+
+/* Scrollbar Styling */
+.terminal-content::-webkit-scrollbar {
+  width: 10px;
+}
+
+.terminal-content::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.terminal-content::-webkit-scrollbar-thumb {
+  background: var(--secondary-color);
+  border-radius: 5px;
+  opacity: 0.5;
+}
+
+.terminal-content::-webkit-scrollbar-thumb:hover {
+  opacity: 0.8;
+}
+
+.terminal-content {
+  scrollbar-color: var(--secondary-color) rgba(255, 255, 255, 0.05);
+  scrollbar-width: thin;
+}
+
+/* Command Line Container */
+.command-line-container {
+  display: flex;
+  align-items: center;
+  padding: 10px 15px;
+  background-color: var(--bg-color);
+  border-top: 1px solid var(--header-border);
+  position: relative;
+}
+
+.prompt {
+  color: var(--prompt-color);
+  margin-right: 8px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  user-select: none;
+}
+
+/* Command Input - Invisible */
+.command-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-color);
+  font-family: "Ubuntu Mono", "Fira Code", "Courier New", monospace;
+  font-size: 14px;
+  flex: 1;
+  caret-color: var(--secondary-color);
+  transition: color 0.3s ease;
+}
+
+.command-input::placeholder {
+  color: transparent;
+}
+
+/* Command Suggestion Overlay */
+.command-suggestion {
+  position: absolute;
+  top: 10px;
+  left: 32px;
+  color: var(--suggestion-color);
+  font-family: "Ubuntu Mono", "Fira Code", "Courier New", monospace;
+  font-size: 14px;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+/* Ghost Text - Sugestão em cinza esmaecido (zsh-autosuggestions style) */
+.ghost-text {
+  color: var(--suggestion-color);
+  opacity: 0.6;
+  font-weight: normal;
+  transition: opacity 0.2s ease;
+}
+
+/* Command Line Display */
+.command-line {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 10px;
+}
+
+.command-input-display {
+  display: flex;
+  gap: 0;
+  color: var(--prompt-color);
+  margin-bottom: 5px;
+}
+
+.command-prompt {
+  color: var(--prompt-color);
+  user-select: none;
+  font-weight: bold;
+}
+
+.command-text {
+  color: var(--text-color);
+  flex: 1;
+}
+
+/* Command Output */
+.command-output {
+  color: var(--text-color);
+  margin-bottom: 15px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  line-height: 1.5;
+}
+
+/* Neofetch Display */
+.neofetch-container {
+  display: flex;
+  gap: 30px;
+  margin: 15px 0;
+  background-color: rgba(255, 165, 0, 0.05);
+  border: 1px solid var(--secondary-color);
+  padding: 15px;
+  border-radius: 4px;
+}
+
+.neofetch-ascii {
+  color: var(--secondary-color);
+  font-size: 12px;
+  line-height: 1.2;
+  flex-shrink: 0;
+  font-family: "Ubuntu Mono", "Fira Code", "Courier New", monospace;
+}
+
+.neofetch-info {
+  color: var(--text-color);
+  font-size: 13px;
+  line-height: 1.5;
+  flex: 1;
+  font-family: "Ubuntu Mono", "Fira Code", "Courier New", monospace;
+}
+
+/* Temas ========================= */
+
+/* Ubuntu Theme */
+body.theme-ubuntu {
+  --bg-color: #300a24;
+  --text-color: #ffffff;
+  --prompt-color: #df4814;
+  --suggestion-color: #888888;
+  --header-bg-start: #2d0a22;
+  --header-border: rgba(255, 165, 0, 0.2);
+  --secondary-color: #ffa500;
+}
+
+body.theme-ubuntu .terminal-header {
+  background: linear-gradient(90deg, #2d0a22, #3d1c38);
+}
+
+/* Arch Theme */
+body.theme-arch {
+  --bg-color: #0f1419;
+  --text-color: #e6e1cf;
+  --prompt-color: #1793d1;
+  --suggestion-color: #5c6773;
+  --header-bg-start: #0a0e14;
+  --header-border: rgba(23, 147, 209, 0.2);
+  --secondary-color: #1793d1;
+}
+
+body.theme-arch .terminal-header {
+  background: linear-gradient(90deg, #0a0e14, #1a2332);
+}
+
+/* Matrix Theme */
+body.theme-matrix {
+  --bg-color: #000000;
+  --text-color: #00ff41;
+  --prompt-color: #008f11;
+  --suggestion-color: #003b00;
+  --header-bg-start: #000000;
+  --header-border: rgba(0, 255, 65, 0.2);
+  --secondary-color: #00ff41;
+}
+
+body.theme-matrix .terminal-header {
+  background: linear-gradient(90deg, #000000, #003300);
+}
+
+/* Dracula Theme */
+body.theme-dracula {
+  --bg-color: #282a36;
+  --text-color: #f8f8f2;
+  --prompt-color: #ff79c6;
+  --suggestion-color: #6272a4;
+  --header-bg-start: #21222c;
+  --header-border: rgba(255, 121, 198, 0.2);
+  --secondary-color: #ff79c6;
+}
+
+body.theme-dracula .terminal-header {
+  background: linear-gradient(90deg, #21222c, #44475a);
+}
+
+/* Animations */
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: blink 1s infinite;
+}
+
+/* Responsiveness */
+@media (max-width: 768px) {
+  .terminal-container {
+    max-width: 100%;
+    height: 500px;
+  }
+
+  .terminal-content {
+    padding: 15px 10px;
+    font-size: 13px;
+  }
+
+  .command-input,
+  .command-suggestion {
+    font-size: 13px;
+  }
+
+  .terminal-title {
+    font-size: 11px;
+  }
+
+  .neofetch-container {
+    flex-direction: column;
+    gap: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .terminal-container {
+    width: 100%;
+    height: 400px;
+  }
+
+  .terminal-content {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+
+  .command-input,
+  .command-suggestion {
+    font-size: 12px;
+  }
+
+  .terminal-buttons {
+    gap: 6px;
+  }
+
+  .button {
+    width: 10px;
+    height: 10px;
+  }
+
+  .neofetch-ascii {
+    font-size: 10px;
+  }
+
+  .neofetch-info {
+    font-size: 11px;
+  }
+}
+
+/* ========================================
+   ESTILOS DO NEOFETCH (COMANDO FETCH)
+   ======================================== */
+
+.neofetch-container {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  margin: 15px 0;
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+  border-left: 3px solid #ffa500;
+}
+
+.neofetch-ascii {
+  color: #ffa500;
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0;
+  margin: 0;
+  padding: 0;
+  white-space: pre;
+  width: auto;
+  flex-shrink: 0;
+  font-family:
+    "Ubuntu Mono", "Fira Code", "Cascadia Code", "Courier New", monospace;
+  font-weight: normal;
+}
+
+.neofetch-info {
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: 0;
+  margin: 0;
+  padding: 0;
+  white-space: pre;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  flex: 1;
+  font-family:
+    "Ubuntu Mono", "Fira Code", "Cascadia Code", "Courier New", monospace;
+}
+
+/* Responsividade para Neofetch */
+@media (max-width: 768px) {
+  .neofetch-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .neofetch-ascii {
+    font-size: 10px;
+    width: 100%;
+  }
+
+  .neofetch-info {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .neofetch-container {
+    flex-direction: column;
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .neofetch-ascii {
+    font-size: 9px;
+  }
+
+  .neofetch-info {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+}
+
+/* ========================================
+   ESTILOS PARA LAYOUTS INOVADORES (gerarLayout)
+   ======================================== */
+
+.command-output {
+  background: transparent;
+  padding: 8px 0;
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Highlight para layouts profissionais */
+.command-output pre {
+  line-height: 1.2;
+  letter-spacing: 0;
+  font-family:
+    "Ubuntu Mono", "Fira Code", "Cascadia Code", "Courier New", monospace;
+  margin: 0;
+  padding: 0;
+}
+
+/* Efeito visual para linhas com gradient */
+.command-output:has(div:contains("░")) {
+  border-radius: 4px;
+  padding: 8px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 165, 0, 0.05),
+    rgba(255, 165, 0, 0.02)
+  );
+}
+
+/* Elementos pré-formatados com alta densidade */
+pre {
+  line-height: 1;
+  letter-spacing: 0;
+  font-family:
+    "Ubuntu Mono", "Fira Code", "Cascadia Code", "Courier New", monospace;
+  font-weight: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Utilitários */
+.hidden {
+  display: none;
+}
+
+/* Animação de Digitação */
+@keyframes typewriter {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+.typewriter {
+  overflow: hidden;
+  border-right: 2px solid #ffa500;
+  white-space: nowrap;
+}
+
+/* ========================================
+   ESTILOS PARA COMANDOS DO SISTEMA (ls, pwd, git, ssh)
+   ======================================== */
+
+.command-output.git-log {
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: #00ff00;
+  font-family:
+    "Ubuntu Mono", "Fira Code", "Cascadia Code", "Courier New", monospace;
+}
+
+.command-output.directory-listing {
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--secondary-color);
+  font-family:
+    "Ubuntu Mono", "Fira Code", "Cascadia Code", "Courier New", monospace;
+}
+
+.command-output.ssh-connection {
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: #00ff00;
+  font-family:
+    "Ubuntu Mono", "Fira Code", "Cascadia Code", "Courier New", monospace;
+}
+
+/* Highlighting para commit hashes em git log */
+.git-hash {
+  color: #ff79c6;
+  font-weight: bold;
+}
+
+.git-meta {
+  color: #888888;
+  font-size: 10px;
+}
+
+.git-message {
+  color: var(--secondary-color);
+  margin-left: 4px;
+}
+
+/* Diretórios em ls com cores */
+.ls-dir {
+  color: #0088ff;
+  font-weight: bold;
+}
+
+.ls-file {
+  color: var(--text-color);
+}
