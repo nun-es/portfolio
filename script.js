@@ -1,1596 +1,778 @@
-/* ========================================
-   LÓGICA DO TERMINAL - VANILLA JS
-   ======================================== */
+"use strict";
 
-/**
- * SISTEMA DE LAYOUT INOVADOR - Múltiplos estilos elegantes para terminal
- * Escolha: 'classic', 'gradient', 'minimal', 'modern', 'modern-split'
- */
-
-function gerarLayout(titulo, conteudo, estilo = "modern") {
-  const linhas = conteudo.split("\n");
-  const larguraMax = Math.max(...linhas.map((l) => l.length), titulo.length);
-  const largura = larguraMax + 4;
-
-  switch (estilo) {
-    case "gradient":
-      return gerarLayoutGradient(titulo, conteudo, largura);
-    case "minimal":
-      return gerarLayoutMinimal(titulo, conteudo, largura);
-    case "modern":
-      return gerarLayoutModern(titulo, conteudo, largura);
-    case "modern-split":
-      return gerarLayoutModernSplit(titulo, conteudo, largura);
-    case "professional":
-      return gerarLayoutProfessional(titulo, conteudo, largura);
-    default:
-      return gerarLayoutClassic(titulo, conteudo, largura);
-  }
-}
-
-/**
- * Layout CLASSIC: Mantém compatibilidade com versão anterior
- */
-function gerarLayoutClassic(titulo, conteudo, largura) {
-  const linhas = conteudo.split("\n");
-  const canto_tl = "╭";
-  const canto_tr = "╮";
-  const canto_bl = "╰";
-  const canto_br = "╯";
-  const h_line = "─";
-  const v_line = "│";
-
-  let resultado = "";
-  resultado += canto_tl + h_line.repeat(largura - 2) + canto_tr + "\n";
-
-  if (titulo) {
-    const tituloFormatado = titulo.padEnd(largura - 2);
-    resultado += v_line + tituloFormatado + v_line + "\n";
-    resultado += v_line + h_line.repeat(largura - 2) + v_line + "\n";
-  }
-
-  for (const linha of linhas) {
-    const linhaFormatada = (" " + linha).padEnd(largura - 1) + " ";
-    resultado += v_line + linhaFormatada + v_line + "\n";
-  }
-
-  resultado += canto_bl + h_line.repeat(largura - 2) + canto_br;
-  return resultado;
-}
-
-/**
- * Layout GRADIENT: Barra colorida no topo com conteúdo fluído
- */
-function gerarLayoutGradient(titulo, conteudo, largura) {
-  let resultado = "";
-
-  // Barra de gradient com caracteres progressivos
-  const gradientChars = ["░", "▒", "▓", "█"];
-  const barra = gradientChars
-    .map((c) => c.repeat(Math.floor(largura / 4)))
-    .join("");
-
-  resultado += barra.substring(0, largura - 2) + "\n";
-  resultado += "█ " + titulo.padEnd(largura - 4) + " █\n";
-  resultado += barra.substring(0, largura - 2) + "\n";
-  resultado += "\n";
-
-  // Conteúdo com espaçamento elegante
-  for (const linha of conteudo.split("\n")) {
-    resultado += "  " + linha + "\n";
-  }
-
-  resultado += "\n" + "▔".repeat(largura - 2);
-  return resultado;
-}
-
-/**
- * Layout MINIMAL: Sem bordas, apenas separadores elegantes
- */
-function gerarLayoutMinimal(titulo, conteudo, largura) {
-  let resultado = "";
-
-  // Título simples mas elegante
-  resultado += "  ▸ " + titulo + "\n";
-  resultado += "  " + "─".repeat(titulo.length + 2) + "\n";
-  resultado += "\n";
-
-  // Conteúdo com indentação suave
-  for (const linha of conteudo.split("\n")) {
-    resultado += "  " + linha + "\n";
-  }
-
-  resultado += "\n  " + "⋯ ".repeat(Math.floor((largura - 4) / 2));
-  return resultado;
-}
-
-/**
- * Layout MODERN: Painéis com cantos arredondados e divisores
- */
-function gerarLayoutModern(titulo, conteudo, largura) {
-  let resultado = "";
-
-  // Top bar decorativo
-  resultado += "  ┏" + "━".repeat(largura - 4) + "┓\n";
-  resultado += "  ┃ " + titulo.padEnd(largura - 5) + " ┃\n";
-  resultado += "  ┣" + "━".repeat(largura - 4) + "┫\n";
-
-  // Conteúdo com linhas laterais
-  for (const linha of conteudo.split("\n")) {
-    const linhaFormatada = (" " + linha).padEnd(largura - 3) + " ";
-    resultado += "  ┃ " + linhaFormatada + "┃\n";
-  }
-
-  resultado += "  ┗" + "━".repeat(largura - 4) + "┛";
-  return resultado;
-}
-
-/**
- * Layout MODERN-SPLIT: Duas colunas com divisor central
- */
-function gerarLayoutModernSplit(titulo, conteudo, largura) {
-  const linhas = conteudo.split("\n");
-  const divisor = Math.floor(linhas.length / 2);
-
-  let resultado = "";
-
-  // Header completo
-  resultado += "  ╔" + "═".repeat(largura - 4) + "╗\n";
-  resultado += "  ║ " + titulo.padEnd(largura - 5) + " ║\n";
-  resultado += "  ╠" + "═".repeat(largura - 4) + "╣\n";
-
-  // Renderizar em split
-  for (let i = 0; i < Math.max(divisor, linhas.length - divisor); i++) {
-    const esq = linhas[i] || "";
-    const dir = linhas[divisor + i] || "";
-    const metade = Math.floor((largura - 6) / 2);
-
-    const esqFormatado = (" " + esq).padEnd(metade);
-    const dirFormatado = (" " + dir).padEnd(metade);
-
-    resultado += "  ║" + esqFormatado + "║" + dirFormatado + "║\n";
-  }
-
-  resultado += "  ╚" + "═".repeat(largura - 4) + "╝";
-  return resultado;
-}
-
-/**
- * Layout PROFESSIONAL: Estilo neofetch/professional system info
- */
-function gerarLayoutProfessional(titulo, conteudo, largura) {
-  let resultado = "";
-
-  // Header decorativo tipo "== SECTION =="
-  const padding = Math.floor((largura - titulo.length - 6) / 2);
-  resultado +=
-    "  " +
-    "═".repeat(padding) +
-    "  " +
-    titulo +
-    "  " +
-    "═".repeat(padding) +
-    "\n\n";
-
-  // Conteúdo com bullet points elegantes
-  for (const linha of conteudo.split("\n")) {
-    if (linha.trim().length === 0) {
-      resultado += "\n";
-    } else if (linha.includes("[")) {
-      // Linhas com status (já formatadas)
-      resultado += "    " + linha + "\n";
-    } else {
-      // Outras linhas
-      resultado += "    ► " + linha + "\n";
-    }
-  }
-
-  resultado += "\n" + "  " + "═".repeat(largura - 4);
-  return resultado;
-}
-
-/**
- * Função legada - redireciona para novo sistema
- */
-function gerarMoldura(titulo, conteudo, autoWrap = true) {
-  return gerarLayout(titulo, conteudo, "modern");
-}
-
-/**
- * Logos ASCII dos Sistemas Operacionais (Tema-Dinâmicos)
- */
-const OS_LOGOS = {
-  ubuntu: `
-    ___
-    \\u| \\u|
-     \\u| \\u|
-  `,
-  arch: `
-    /\\
-   /  \\
-  /    \\
-  `,
-  matrix: `
-    [  ]
-    [ ]
-    []
-  `,
-  dracula: `
-    /  \\
-   { oo }
-    \\ u /
-  `,
-};
-
-/**
- * Personalidades ASCII por Tema
- */
-const PERSONALITIES = {
-  ubuntu: {
-    name: "Ubuntu",
-    ascii: `
-    _______
-   / O   O \\
-  |    L    |
-   \\ \\___/ /
-    \\_____/
-  `,
-  },
-  arch: {
-    name: "Arch Linux",
-    ascii: `
-    ^____^
-     ^   ^
-      ^_^
-    `,
-  },
-  matrix: {
-    name: "Matrix",
-    ascii: `
-    |||
-    |||
-    |||
-    `,
-  },
-  dracula: {
-    name: "Dracula",
-    ascii: `
-    /\\___/\\
-    (     )
-    (  o  )
-    (     )
-    `,
-  },
-};
-
-/**
- * Objeto com definição de temas disponíveis
- */
 const THEMES = {
-  ubuntu: {
-    name: "Ubuntu",
-    colors: {
-      "--bg-color": "#300a24",
-      "--text-color": "#ffffff",
-      "--prompt-color": "#df4814",
-      "--suggestion-color": "#888888",
-      "--header-bg-start": "#2d0a22",
-      "--header-border": "rgba(255, 165, 0, 0.2)",
-      "--secondary-color": "#ffa500",
-    },
-  },
-  arch: {
-    name: "Arch Linux",
-    colors: {
-      "--bg-color": "#0f1419",
-      "--text-color": "#e6e1cf",
-      "--prompt-color": "#1793d1",
-      "--suggestion-color": "#5c6773",
-      "--header-bg-start": "#0a0e14",
-      "--header-border": "rgba(23, 147, 209, 0.2)",
-      "--secondary-color": "#1793d1",
-    },
-  },
-  matrix: {
-    name: "Matrix",
-    colors: {
-      "--bg-color": "#000000",
-      "--text-color": "#00ff41",
-      "--prompt-color": "#008f11",
-      "--suggestion-color": "#003b00",
-      "--header-bg-start": "#000000",
-      "--header-border": "rgba(0, 255, 65, 0.2)",
-      "--secondary-color": "#00ff41",
-    },
-  },
-  dracula: {
-    name: "Dracula",
-    colors: {
-      "--bg-color": "#282a36",
-      "--text-color": "#f8f8f2",
-      "--prompt-color": "#ff79c6",
-      "--suggestion-color": "#6272a4",
-      "--header-bg-start": "#21222c",
-      "--header-border": "rgba(255, 121, 198, 0.2)",
-      "--secondary-color": "#ff79c6",
-    },
-  },
+  ubuntu: { name: "Ubuntu", browserColor: "#100b11" },
+  arch: { name: "Arch", browserColor: "#071016" },
+  matrix: { name: "Matrix", browserColor: "#010603" },
+  dracula: { name: "Dracula", browserColor: "#171822" },
 };
 
-/**
- * Classe Terminal - Gerencia toda a lógica do terminal
- */
+const COMMANDS = [
+  "help",
+  "about",
+  "experience",
+  "education",
+  "certifications",
+  "achievements",
+  "skills",
+  "projects",
+  "fetch",
+  "theme",
+  "clear",
+  "ls",
+  "cd",
+  "pwd",
+  "ssh",
+  "git",
+  "cv",
+  "resume",
+  "contact",
+  "whoami",
+  "sudo",
+];
+
 class Terminal {
   constructor() {
-    this.terminalContent = document.getElementById("terminalContent");
-    this.commandInput = document.getElementById("commandInput");
-    this.commandSuggestion = document.getElementById("commandSuggestion");
+    this.content = document.getElementById("terminalContent");
+    this.form = document.getElementById("commandForm");
+    this.input = document.getElementById("commandInput");
+    this.suggestion = document.getElementById("commandSuggestion");
+    this.livePrompt = document.getElementById("livePrompt");
+    this.container = document.querySelector(".terminal-container");
+    this.pageLoadTime = Date.now();
     this.commandHistory = [];
     this.historyIndex = -1;
-    this.currentSuggestion = null; // Armazena a sugestão completa para Tab
-    this.pageLoadTime = Date.now(); // Momento que a página foi carregada
-    this.currentTheme = "ubuntu"; // Tema atual
+    this.currentSuggestion = "";
+    this.activeCommand = "";
+    this.currentPath = "/home/igornunes";
+    this.homeDir = "/home/igornunes";
+    this.sudoAttempts = 0;
+    this.sudoLocked = false;
+    this.typingTimers = new Set();
 
-    // Sistema de arquivos fictício
     this.fileSystem = {
-      "/": {
-        type: "dir",
-        contents: ["home", "usr", "var", "etc"],
-      },
-      "/home": {
-        type: "dir",
-        contents: ["igornunes"],
-      },
-      "/home/igornunes": {
-        type: "dir",
-        contents: ["projetos", "documentos", "downloads"],
-      },
-      "/home/igornunes/projetos": {
-        type: "dir",
-        contents: ["power-sales-2", "barbershop-saas", "portfolio-website"],
-      },
-      "/home/igornunes/documentos": {
-        type: "dir",
-        contents: ["cv.pdf", "certificados"],
-      },
-      "/home/igornunes/downloads": {
-        type: "dir",
-        contents: [],
-      },
-      "/usr": {
-        type: "dir",
-        contents: ["bin", "local"],
-      },
-      "/var": {
-        type: "dir",
-        contents: ["log", "cache"],
-      },
+      "/": ["home", "usr", "var", "etc"],
+      "/home": ["igornunes"],
+      "/home/igornunes": ["projects", "certifications", "documents"],
+      "/home/igornunes/projects": ["api-task", "front-task", "rent-api", "coffee-api"],
+      "/home/igornunes/projects/api-task": ["README.md", "pom.xml", "Dockerfile", "src"],
+      "/home/igornunes/projects/front-task": ["README.md", "package.json", "src"],
+      "/home/igornunes/projects/rent-api": ["README.md", "pom.xml", "src"],
+      "/home/igornunes/projects/coffee-api": ["README.md", "pom.xml", "src"],
+      "/home/igornunes/certifications": ["java", "spring-cloud", "flutter", "golang"],
+      "/home/igornunes/documents": [],
+      "/home/igornunes/downloads": [],
+      "/usr": ["bin", "local"],
+      "/usr/bin": [],
+      "/usr/local": [],
+      "/var": ["log", "cache"],
+      "/var/log": [],
+      "/var/cache": [],
+      "/etc": [],
     };
 
-    this.currentPath = "/home/igornunes"; // Diretório atual
-    this.homeDir = "/home/igornunes"; // Diretório home
-
-    // Social networks para SSH
     this.socialNetworks = {
       github: "https://github.com/nun-es",
       linkedin: "https://www.linkedin.com/in/igor-nunes-1392782b4/",
     };
+    this.email = "igornunesle@gmail.com";
 
-    // Lista de comandos disponíveis
-    this.availableCommands = [
-      "help",
-      "about",
-      "skills",
-      "projetos",
-      "fetch",
-      "theme",
-      "clear",
-      "ls",
-      "cd",
-      "pwd",
-      "ssh",
-      "git",
-      "cv",
-      "whoami",
-      "sudo",
-    ];
-
-    // Estado para controlar modo sudo
-    this.sudoMode = false;
-    this.sudoAttempts = 0;
-    this.sudoLocked = false;
-
-    // Carrega o tema salvo do localStorage
     this.loadTheme();
-
-    // Inicializa os event listeners
-    this.initEventListeners();
-
-    // Focus no input quando clica no terminal
-    this.terminalContent.addEventListener("click", () => {
-      this.commandInput.focus();
-    });
+    this.bindEvents();
+    this.renderWelcome();
+    this.updatePrompt();
+    this.input.focus({ preventScroll: true });
   }
 
-  /**
-   * Inicializa todos os event listeners
-   */
-  initEventListeners() {
-    // Enter to execute command
-    this.commandInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        this.executeCommand();
-      }
-      // Arrow keys to navigate history
-      else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        this.navigateHistory("up");
-      } else if (e.key === "ArrowDown") {
-        e.preventDefault();
-        this.navigateHistory("down");
-      }
-      // Tab to accept suggestion
-      else if (e.key === "Tab") {
-        e.preventDefault();
+  bindEvents() {
+    this.form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      this.executeCommand();
+    });
+
+    this.input.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+        event.preventDefault();
+        this.navigateHistory(event.key === "ArrowUp" ? "up" : "down");
+      } else if (event.key === "Tab") {
+        event.preventDefault();
         this.acceptSuggestion();
+      } else if (event.key === "Escape") {
+        this.input.value = "";
+        this.updateSuggestion();
       }
     });
 
-    // Input to update suggestions in real time
-    this.commandInput.addEventListener("input", () => {
-      this.updateSuggestion();
+    this.input.addEventListener("input", () => this.updateSuggestion());
+
+    this.content.addEventListener("click", (event) => {
+      const chip = event.target.closest("[data-command]");
+      if (chip) {
+        this.input.value = chip.dataset.command;
+        this.executeCommand();
+      } else {
+        this.input.focus({ preventScroll: true });
+      }
     });
+
+    document.querySelectorAll("[data-action]").forEach((button) => {
+      button.addEventListener("click", () => this.handleWindowAction(button.dataset.action));
+    });
+
+    window.addEventListener("resize", () => this.updateSuggestion());
   }
 
-  /**
-   * Update visual suggestion based on typed text
-   * Implements ghost text like zsh-autosuggestions
-   */
+  renderWelcome() {
+    const welcome = document.createElement("section");
+    welcome.className = "boot-screen";
+    welcome.setAttribute("aria-labelledby", "portfolioName");
+    welcome.innerHTML = `
+      <div class="boot-copy">
+        <p class="eyebrow">&gt;_ software-developer.profile</p>
+        <h1 id="portfolioName">Igor Nunes</h1>
+        <p class="role">Software Developer <span>/</span> Java &amp; Spring Boot <span>/</span> Backend Development</p>
+        <p class="intro">Software developer with professional experience building and maintaining web and mobile applications, REST APIs, integrations, databases, and production systems — currently specializing in backend development with Java and Spring Boot.</p>
+        <div class="hero-stack" aria-label="Primary technologies">
+          <span>Java</span><span>Spring Boot</span><span>REST APIs</span><span>PostgreSQL</span><span>Docker</span>
+        </div>
+        <div class="quick-actions" aria-label="Command shortcuts">
+          <button class="command-chip" type="button" data-command="experience">experience</button>
+          <button class="command-chip" type="button" data-command="projects">projects</button>
+          <button class="command-chip" type="button" data-command="skills">skills</button>
+        </div>
+        <nav class="hero-links" aria-label="Professional profiles">
+          <a href="https://github.com/nun-es" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a href="https://www.linkedin.com/in/igor-nunes-1392782b4/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href="mailto:${this.email}">Email <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>`;
+
+    const note = document.createElement("p");
+    note.className = "welcome-note";
+    note.innerHTML = `<span aria-hidden="true">✓</span> system ready — use a shortcut or type <code>help</code>`;
+    this.content.append(welcome, note);
+  }
+
+  handleWindowAction(action) {
+    if (action === "clear") {
+      this.cmdClear();
+    } else if (action === "minimize") {
+      this.container.classList.toggle("is-minimized");
+    } else if (action === "maximize") {
+      if (!document.fullscreenElement) {
+        this.container.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+  }
+
   updateSuggestion() {
-    const input = this.commandInput.value;
-    const inputLower = input.toLowerCase();
+    const typed = this.input.value;
+    const normalized = typed.toLowerCase();
+    let completion = "";
 
-    // Clear suggestion if no input
-    if (!inputLower) {
-      this.commandSuggestion.innerHTML = "";
-      return;
-    }
-
-    // Store complete suggestion to use in Tab
-    this.currentSuggestion = null;
-    let suggestionText = null;
-    let restLength = 0;
-
-    // First, try to find a command that starts with typed text
-    let suggestion = this.availableCommands.find((cmd) =>
-      cmd.startsWith(inputLower),
-    );
-
-    // If found simple command suggestion
-    if (suggestion) {
-      const rest = suggestion.slice(inputLower.length);
-      this.currentSuggestion = suggestion;
-      suggestionText = rest;
-      restLength = rest.length;
-    }
-
-    // Try to suggest arguments for specific commands
-    if (!suggestionText && inputLower.startsWith("cd ")) {
-      const currentDirContents =
-        this.fileSystem[this.currentPath]?.contents || [];
-      if (currentDirContents.length > 0) {
-        const typed = inputLower.slice(3);
-        const match = currentDirContents.find((d) => d.startsWith(typed));
-        if (match) {
-          this.currentSuggestion = input.slice(0, 3) + match;
-          suggestionText = match.slice(typed.length);
-          restLength = suggestionText.length;
-        }
+    if (normalized) {
+      if (normalized.startsWith("theme ")) {
+        const partial = normalized.slice(6);
+        const match = Object.keys(THEMES).find((theme) => theme.startsWith(partial));
+        completion = match ? `theme ${match}` : "";
+      } else if (normalized.startsWith("ssh ")) {
+        const partial = normalized.slice(4);
+        const match = Object.keys(this.socialNetworks).find((network) => network.startsWith(partial));
+        completion = match ? `ssh ${match}` : "";
+      } else if (normalized.startsWith("git ")) {
+        completion = "log".startsWith(normalized.slice(4)) ? "git log" : "";
+      } else if (normalized.startsWith("cd ")) {
+        const partial = normalized.slice(3);
+        const match = (this.fileSystem[this.currentPath] || []).find((item) => item.startsWith(partial));
+        completion = match ? `cd ${match}` : "";
+      } else {
+        completion = COMMANDS.find((command) => command.startsWith(normalized)) || "";
       }
     }
 
-    if (!suggestionText && inputLower.startsWith("ssh ")) {
-      const typed = inputLower.slice(4);
-      const networks = Object.keys(this.socialNetworks);
-      const match = networks.find((n) => n.startsWith(typed));
-      if (match) {
-        this.currentSuggestion = input.slice(0, 4) + match;
-        suggestionText = match.slice(typed.length);
-        restLength = suggestionText.length;
-      }
-    }
-
-    if (!suggestionText && inputLower.startsWith("git ")) {
-      const typed = inputLower.slice(4);
-      const subcommands = ["log"];
-      const match = subcommands.find((s) => s.startsWith(typed));
-      if (match) {
-        this.currentSuggestion = input.slice(0, 4) + match;
-        suggestionText = match.slice(typed.length);
-        restLength = suggestionText.length;
-      }
-    }
-
-    if (!suggestionText && inputLower.startsWith("theme ")) {
-      const typed = inputLower.slice(6);
-      const themes = Object.keys(THEMES);
-      const match = themes.find((t) => t.startsWith(typed));
-      if (match) {
-        this.currentSuggestion = input.slice(0, 6) + match;
-        suggestionText = match.slice(typed.length);
-        restLength = suggestionText.length;
-      }
-    }
-
-    // Render ghost text (only the suggested part in gray)
-    if (suggestionText) {
-      this.commandSuggestion.innerHTML = `<span class="ghost-text">${this.escapeHtml(suggestionText)}</span>`;
-      // Add padding for correct cursor positioning
-      this.commandSuggestion.style.marginLeft = `${this.getTextWidth(input)}px`;
-    } else {
-      // If no suggestion found, clear
-      this.commandSuggestion.innerHTML = "";
-      this.currentSuggestion = null;
-    }
+    this.currentSuggestion = completion;
+    const remaining = completion.slice(typed.length);
+    this.suggestion.textContent = remaining;
+    this.suggestion.style.transform = `translateX(${this.measureText(typed)}px)`;
   }
 
-  /**
-   * Calculate text width in pixels to position ghost text
-   */
-  getTextWidth(text) {
-    const canvas = document.createElement("canvas");
+  measureText(text) {
+    if (!text) return 0;
+    const canvas = this.measureCanvas || (this.measureCanvas = document.createElement("canvas"));
     const context = canvas.getContext("2d");
-    context.font = window.getComputedStyle(this.commandInput).font;
+    context.font = getComputedStyle(this.input).font;
     return context.measureText(text).width;
   }
 
-  /**
-   * Escape special HTML characters
-   */
-  escapeHtml(text) {
-    const div = document.createElement("div");
-    div.textContent = text;
-    return div.innerHTML;
-  }
-
-  /**
-   * Accept current suggestion (called when pressing Tab)
-   */
   acceptSuggestion() {
-    if (this.currentSuggestion) {
-      // Transfer complete suggestion to input
-      this.commandInput.value = this.currentSuggestion;
-      // Update suggestion (which will be cleared)
-      this.updateSuggestion();
-      // Move cursor to end
-      this.commandInput.focus();
-    }
-  }
-
-  /**
-   * Navigate through command history
-   */
-  navigateHistory(direction) {
-    const historyLength = this.commandHistory.length;
-
-    if (historyLength === 0) return;
-
-    if (direction === "up") {
-      this.historyIndex = Math.min(this.historyIndex + 1, historyLength - 1);
-    } else if (direction === "down") {
-      this.historyIndex = Math.max(this.historyIndex - 1, -1);
-    }
-
-    if (this.historyIndex === -1) {
-      this.commandInput.value = "";
-    } else {
-      this.commandInput.value = this.commandHistory[this.historyIndex];
-    }
-
-    // Update suggestion after navigating history
+    if (!this.currentSuggestion) return;
+    this.input.value = this.currentSuggestion;
+    this.input.setSelectionRange(this.input.value.length, this.input.value.length);
     this.updateSuggestion();
   }
 
-  /**
-   * Execute typed command
-   */
+  navigateHistory(direction) {
+    if (!this.commandHistory.length) return;
+    this.historyIndex = direction === "up"
+      ? Math.min(this.historyIndex + 1, this.commandHistory.length - 1)
+      : Math.max(this.historyIndex - 1, -1);
+    this.input.value = this.historyIndex === -1 ? "" : this.commandHistory[this.historyIndex];
+    this.updateSuggestion();
+  }
+
   executeCommand() {
-    const command = this.commandInput.value.trim();
+    const rawCommand = this.input.value.trim();
+    if (!rawCommand) return;
 
-    // If command is empty, just render the prompt
-    if (command === "") {
-      this.displayCommand("");
-      return;
-    }
-
-    // Add to history
-    this.commandHistory.unshift(command);
+    this.activeCommand = rawCommand;
+    this.commandHistory.unshift(rawCommand);
     this.historyIndex = -1;
-
-    // Display typed command
-    this.displayCommand(command);
-
-    // Process command
-    const output = this.processCommand(command);
-
-    // Clear input and suggestion
-    this.commandInput.value = "";
-    this.commandSuggestion.textContent = "";
-  }
-
-  /**
-   * Display command in screen history
-   */
-  displayCommand(command) {
-    const commandLine = document.createElement("div");
-    commandLine.className = "command-line";
-
-    const inputDisplay = document.createElement("div");
-    inputDisplay.className = "command-input-display";
-
-    const prompt = document.createElement("span");
-    prompt.className = "command-prompt";
-
-    // Format path for prompt (e.g., ~/projects$)
-    let displayPath = this.currentPath;
-    if (this.currentPath.startsWith(this.homeDir)) {
-      displayPath = "~" + this.currentPath.slice(this.homeDir.length);
-    }
-    if (displayPath === "~") {
-      displayPath = "~";
-    }
-
-    prompt.textContent = `igornunes@portfolio:${displayPath}$ `;
-
-    const commandText = document.createElement("span");
-    commandText.className = "command-text";
-    commandText.textContent = command;
-
-    inputDisplay.appendChild(prompt);
-    inputDisplay.appendChild(commandText);
-    commandLine.appendChild(inputDisplay);
-
-    this.terminalContent.appendChild(commandLine);
-
-    // Scroll to end
-    this.scrollToBottom();
-
-    return commandLine;
-  }
-
-  /**
-   * Process typed command
-   */
-  processCommand(command) {
-    const cmd = command.toLowerCase().trim();
-
-    // Map available commands
-    switch (cmd) {
-      case "help":
-        return this.cmdHelp();
-      case "about":
-        return this.cmdAbout();
-      case "skills":
-        return this.cmdSkills();
-      case "projetos":
-        return this.cmdProjetos();
-      case "fetch":
-        return this.cmdFetch();
-      case "theme":
-        return this.cmdTheme("");
-      case "clear":
-        return this.cmdClear();
-      case "pwd":
-        return this.cmdPwd();
-      case "ls":
-        return this.cmdLs("");
-      case "cv":
-        return this.cmdCv();
-      case "whoami":
-        return this.cmdWhoami();
-      case "sudo":
-        return this.cmdSudo("");
-      default:
-        // Check if command starts with "theme"
-        if (cmd.startsWith("theme ")) {
-          const themeName = cmd.slice(6).trim();
-          return this.cmdTheme(themeName);
-        }
-        // Check if command starts with "cd"
-        if (cmd.startsWith("cd ")) {
-          const dirName = cmd.slice(3).trim();
-          return this.cmdCd(dirName);
-        }
-        // Check if command starts with "ls"
-        if (cmd.startsWith("ls")) {
-          const args = cmd.slice(2).trim();
-          return this.cmdLs(args);
-        }
-        // Check if command starts with "ssh"
-        if (cmd.startsWith("ssh ")) {
-          const network = cmd.slice(4).trim();
-          return this.cmdSsh(network);
-        }
-        // Check if command starts with "git"
-        if (cmd.startsWith("git ")) {
-          const subcommand = cmd.slice(4).trim();
-          return this.cmdGit(subcommand);
-        }
-        // Check if command starts with "sudo"
-        if (cmd.startsWith("sudo ")) {
-          const args = cmd.slice(5).trim();
-          return this.cmdSudo(args);
-        }
-        return this.cmdNotFound();
-    }
-  }
-
-  /**
-   * Command: help
-   * Display available commands
-   */
-  cmdHelp() {
-    // [ASCII_ART_PLACEHOLDER_HELP]
-    // Place your ASCII art here for the HELP section
-    // Example: Book/Question Mark/Information Symbol
-    // Tip: Use characters like: █ ▓ ▒ ░ ▄ ▀ ▌ ▐ ? ◆ ● ○ ◇ ┌─┐│└┘
-    const asciiHelp = `
-        ██╗  ██╗███████╗██╗     ██████╗ 
-        ██║  ██║██╔════╝██║     ██╔══██╗
-        ███████║█████╗  ██║     ██████╔╝
-        ██╔══██║██╔══╝  ██║     ██╔═══╝ 
-        ██║  ██║███████╗███████╗██║     
-        ╚═╝  ╚═╝╚══════╝╚══════╝╚═╝     
-    `;
-
-    const output = `${asciiHelp}
-  [?]  help          -> Display this command list
-  [?]  about         -> Information about me
-  [#]  skills        -> Technologies I master
-  [*]  projects      -> My developed projects
-  [!]  fetch         -> Display system information
-  [*]  theme         -> Change terminal theme
-  [-]  clear         -> Clear screen
-  [e]  cv            -> Download your resume/curriculum
-  [?]  whoami        -> Display current user information
-
-  [*] FILE NAVIGATION:
-     pwd            -> Show current directory
-     ls             -> List files and directories
-     ls -la         -> Detailed list
-     cd <dir>       -> Change directory
-     cd ..          -> Go up one level
-     cd ~           -> Go to home
-
-  [~] CONNECTIONS:
-     ssh <network>  -> Connect to social network (github, linkedin)
-
-  [*] GIT:
-     git log        -> Display professional journey as commits
-  
-  [!] SECRET:
-     sudo -i        -> Attempt to escalate privileges (has easter egg!)
-     sudo su        -> Request superuser access (password protected)
-  
-  [i] TIPS:
-     ↑ ↓  -> Navigate command history
-     Tab  -> Accept suggestions (autocomplete)
-     Type "theme" to see available themes
-
-  [e] LAYOUTS:
-     Each command uses a unique elegant design:
-     • about     -> Professional format
-     • skills    -> Professional format
-     • projects  -> Professional format
-     • theme     -> Professional format
-`;
-    this.typeOutput(output);
-  }
-
-  /**
-   * Command: about
-   * Present the developer
-   */
-  cmdAbout() {
-    // [ASCII_ART_PLACEHOLDER_ABOUT]
-    // Place your ASCII art here for the ABOUT ME section
-    // Example: Avatar/Emoji/Symbol representing the developer
-    // Tip: Use characters like: █ ▓ ▒ ░ ▄ ▀ ▌ ▐ ◆ ● ○ ◇
-    const asciiAbout = `
-       █████╗ ██████╗  ██████╗ ██╗   ██╗████████╗
-      ██╔══██╗██╔══██╗██╔═══██╗██║   ██║╚══██╔══╝
-      ███████║██████╔╝██║   ██║██║   ██║   ██║   
-      ██╔══██║██╔══██╗██║   ██║██║   ██║   ██║   
-      ██║  ██║██████╔╝╚██████╔╝╚██████╔╝   ██║   
-      ╚═╝  ╚═╝╚═════╝  ╚═════╝  ╚═════╝    ╚═╝   
-    `;
-
-    const conteudoAbout = `${asciiAbout}
-Hi! My name is Igor Nunes and I'm a
-Full Stack Developer with passion
-for backend and Linux.
-
-======================================
-
-[+] Solid experience in:
-    - Development of robust applications
-    - Backend systems architecture
-    - Performance optimization
-    - DevOps best practices
-
-[+] Enthusiast of:
-    - Linux and open-source technologies
-    - Exploration of new tools
-    - Code quality and efficiency
-    - Impactful challenges
-
-[e] Contact me:
-    igor.nunes@example.com`;
-
-    const moldura = gerarLayout("[*] ABOUT ME", conteudoAbout, "professional");
-    this.typeOutput(moldura);
-  }
-
-  /**
-   * Command: skills
-   * List the technologies I master
-   */
-  cmdSkills() {
-    // [ASCII_ART_PLACEHOLDER_SKILLS]
-    // Place your ASCII art here for the SKILLS section
-    // Example: Terminal/Computer/Code symbol
-    // Tip: Use characters like: █ ▓ ▒ ░ ▄ ▀ ▌ ▐ ◆ ● ○ ◇ ░▒▓
-    const asciiSkills = `
-      ███████╗██╗  ██╗██╗██╗     ██╗     ███████╗
-      ██╔════╝██║ ██╔╝██║██║     ██║     ██╔════╝
-      ███████╗█████╔╝ ██║██║     ██║     ███████╗
-      ╚════██║██╔═██╗ ██║██║     ██║     ╚════██║
-      ███████║██║  ██╗██║███████╗███████╗███████║
-      ╚══════╝╚═╝  ╚═╝╚═╝╚══════╝╚══════╝╚══════╝
-    `;
-
-    const conteudoSkills = `${asciiSkills}
-[*] LANGUAGES:
-    [+] Kotlin         -> Android Development
-    [+] Python         -> Scripts and Automation
-    [+] Java           -> Enterprise Applications
-    [+] Go             -> Microservices
-    [+] JavaScript     -> Web (Frontend & Backend)
-
-[*] FRAMEWORKS & PLATFORMS:
-    [#] Flutter        -> Mobile (iOS/Android)
-    [#] React          -> Modern Web Interfaces
-    [#] Laravel        -> PHP Applications
-    [#] Spring Boot    -> Java Microservices
-    [#] Node.js        -> JavaScript Backend
-
-[*] TECHNOLOGIES:
-    [~] Docker         -> Containerization & DevOps
-    [~] PostgreSQL     -> Relational Database
-    [~] MongoDB        -> NoSQL Database
-    [~] Redis          -> Cache & Sessions
-    [~] Linux          -> Systems Administration
-    [~] Git            -> Version Control
-    [~] REST APIs      -> Scalable API Design
-    [~] AWS/GCP        -> Cloud Computing`;
-
-    const moldura = gerarLayout(
-      "[#] MY SKILLS",
-      conteudoSkills,
-      "professional",
-    );
-    this.typeOutput(moldura);
-  }
-
-  /**
-   * Command: projects
-   * List developed projects
-   */
-  cmdProjetos() {
-    // [ASCII_ART_PLACEHOLDER_PROJECTS]
-    // Place your ASCII art here for the PROJECTS section
-    // Example: Block/Server/Box representing projects
-    // Tip: Use characters like: █ ▓ ▒ ░ ▄ ▀ ▌ ▐ ◆ ● ○ ◇ ┌─┐│└┘
-    const asciiProjetos = `
-      ██████╗ ██████╗  ██████╗      ██╗███████╗ ██████╗████████╗███████╗
-      ██╔══██╗██╔══██╗██╔═══██╗     ██║██╔════╝██╔════╝╚══██╔══╝██╔════╝
-      ██████╔╝██████╔╝██║   ██║     ██║█████╗  ██║        ██║   ███████╗
-      ██╔═══╝ ██╔══██╗██║   ██║██   ██║██╔══╝  ██║        ██║   ╚════██║
-      ██║     ██║  ██║╚██████╔╝╚█████╔╝███████╗╚██████╗   ██║   ███████║
-      ╚═╝     ╚═╝  ╚═╝ ╚═════╝  ╚════╝ ╚══════╝ ╚═════╝   ╚═╝   ╚══════╝
-    `;
-
-    const conteudoProjetos = `${asciiProjetos}
-================================================================
- [1] POWER SALES 2
-================================================================
-
-Intelligent sales platform with real-time
-analytics. Microservices architecture.
-
-Stack: Java + Spring Boot | React | PostgreSQL
-       Docker | Redis
-
-[+] Real-time sales dashboard
-[+] Sales pipeline management
-[+] Customizable reports
-[+] CRM integration
-
-================================================================
- [2] BARBERSHOP MANAGEMENT SAAS
-================================================================
-
-Complete SaaS system for managing
-barbershops with mobile app and backend.
-
-Stack: Flutter | Laravel | MySQL | Redis
-       Docker
-
-[+] Appointment scheduling
-[+] Cash control
-[+] Client management and history
-[+] Mobile app for queries
-[+] Administrative dashboard`;
-
-    const moldura = gerarLayout(
-      "[*] MY PROJECTS",
-      conteudoProjetos,
-      "professional",
-    );
-    this.typeOutput(moldura);
-  }
-
-  /**
-   * Command: fetch
-   * Display system information neofetch style
-   */
-  cmdFetch() {
-    // Calculate uptime (time since page was loaded)
-    const uptimeMs = Date.now() - this.pageLoadTime;
-    const uptimeSeconds = Math.floor(uptimeMs / 1000);
-    const uptimeMinutes = Math.floor(uptimeSeconds / 60);
-    const uptimeHours = Math.floor(uptimeMinutes / 60);
-
-    let uptimeStr = "";
-    if (uptimeHours > 0) {
-      uptimeStr = `${uptimeHours}h ${uptimeMinutes % 60}m ${uptimeSeconds % 60}s`;
-    } else if (uptimeMinutes > 0) {
-      uptimeStr = `${uptimeMinutes}m ${uptimeSeconds % 60}s`;
-    } else {
-      uptimeStr = `${uptimeSeconds}s`;
-    }
-
-    // Calculate window resolution
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-    const resolution = `${width}x${height}`;
-
-    // Refined ASCII art with HIGH DENSITY DITHERING
-    // Technique: Using █ ▓ ▒ ░ ▄ ▀ ▌ ▐ to create progressive shading
-    const asciiArt = `
-    ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
-    █▓░  ░░░░░░  ░▓█  
-    █░▓▄▄░░░░░░▄▄▓░█  
-    █░░▓░●░░░●░▓░░░█  
-    █░░░▓───▒───▓░░░█  
-    █░▒░░▀▀▒▒▒▀▀░░▒░█  
-    █░▒░░░░░░░░░░░░▒█  
-    ██░▄░░░░░░░░░▄░░██
-    ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
-      ██████████████
-      █░░░░░░░░░░░█
-      █░▓██░░▐██░░█
-      █░▓██░░▓██░░█
-      █░░░░░░░░░░░█
-      █░░██░░▌█░░░█
-      ██████████████
-      █░░░░▓░░░░░░█
-       ╰────👍────╯
-    `;
-
-    // Informacoes tecnicas formatadas
-    const info = `igornunes@portfolio
----------------------------------------
-[*] OS: Arch Linux (btw) / Ubuntu
-[*] Host: Web Browser
-[*] Kernel: JS Engine v8
-[*] Shell: zsh (simulated)
-[*] Uptime: ${uptimeStr}
-[*] Packages: Spring Boot, React, Flutter
-              Python, Go, Docker, PHP
-[*] Resolution: ${resolution}
-[*] Location: Crato, CE, Brazil
-[*] Motto: "Semper Fidelis ad Codicem"`;
-
-    // Create container element for neofetch layout
-    const commandLine = document.createElement("div");
-    commandLine.className = "command-line";
-
-    const neofetchContainer = document.createElement("div");
-    neofetchContainer.className = "neofetch-container";
-
-    // ASCII Art section
-    const asciiSection = document.createElement("pre");
-    asciiSection.className = "neofetch-ascii";
-    asciiSection.textContent = asciiArt;
-
-    // Information section
-    const infoSection = document.createElement("pre");
-    infoSection.className = "neofetch-info";
-    infoSection.textContent = info;
-
-    // Assemble container
-    neofetchContainer.appendChild(asciiSection);
-    neofetchContainer.appendChild(infoSection);
-    commandLine.appendChild(neofetchContainer);
-    this.terminalContent.appendChild(commandLine);
-
-    // Scroll to end
-    this.scrollToBottom();
-  }
-
-  /**
-   * Apply a theme by changing CSS variables
-   * @param {string} themeName - Name of theme to apply
-   */
-  applyTheme(themeName) {
-    if (!THEMES[themeName]) {
-      return false;
-    }
-
-    const theme = THEMES[themeName];
-    const root = document.documentElement;
-
-    // Apply theme colors
-    Object.keys(theme.colors).forEach((key) => {
-      root.style.setProperty(key, theme.colors[key]);
-    });
-
-    // Save theme to localStorage
-    localStorage.setItem("terminalTheme", themeName);
-    this.currentTheme = themeName;
-
-    return true;
-  }
-
-  /**
-   * Load saved theme from localStorage
-   */
-  loadTheme() {
-    const savedTheme = localStorage.getItem("terminalTheme") || "ubuntu";
-    if (THEMES[savedTheme]) {
-      this.applyTheme(savedTheme);
-    }
-  }
-
-  /**
-   * Command: theme
-   * Allow changing terminal theme
-   */
-  cmdTheme(themeName) {
-    if (!themeName || themeName === "help") {
-      // [ASCII_ART_PLACEHOLDER_THEME]
-      // Place your ASCII art here for the THEME section
-      // Example: Palette/Colors/Brush
-      // Tip: Use characters like: █ ▓ ▒ ░ ▄ ▀ ▌ ▐ ◆ ● ○ ◇ ◉ ◎
-      const asciiTheme = `
-        ████████╗██╗  ██╗███████╗███╗   ███╗███████╗
-        ╚══██╔══╝██║  ██║██╔════╝████╗ ████║██╔════╝
-          ██║   ███████║█████╗  ██╔████╔██║█████╗  
-          ██║   ██╔══██║██╔══╝  ██║╚██╔╝██║██╔══╝  
-          ██║   ██║  ██║███████╗██║ ╚═╝ ██║███████╗
-          ╚═╝   ╚═╝  ╚═╝╚══════╝╚═╝     ╚═╝╚══════╝
-      `;
-
-      // List available themes
-      const themeList = Object.keys(THEMES)
-        .map((key) => `    [*] ${key.padEnd(12)} -> ${THEMES[key].name}`)
-        .join("\n");
-
-      const conteudoTheme = `${asciiTheme}
-
-${themeList}
-
-Use: theme <name> to change theme
-Example: theme dracula`;
-
-      const moldura = gerarLayout(
-        "[*] AVAILABLE THEMES",
-        conteudoTheme,
-        "professional",
-      );
-      this.typeOutput(moldura);
-    } else if (THEMES[themeName]) {
-      // Valid theme
-      this.applyTheme(themeName);
-      const output = `[+] Theme changed to "${THEMES[themeName].name}" successfully!`;
-      this.typeOutput(output);
-    } else {
-      // Theme not found
-      const output = `[x] Theme "${themeName}" not found. Type "theme" or "theme help" to see available themes.`;
-      this.typeOutput(output, true);
-    }
-  }
-
-  /**
-   * Command: clear
-   * Clear terminal screen
-   */
-  cmdClear() {
-    // [ASCII_ART_PLACEHOLDER_CLEAR]
-    // Place your ASCII art here for the CLEAR animation (optional)
-    // Example: Broom/Sound/Visual cleaning effect
-    // Tip: Use characters like: █ ▓ ▒ ░ ▄ ▀ ▌ ▐ ◆ ● ○ ◇ ✧ ✨
-    const asciiClear = `INSIRA_ASCII_ART_AQUI`; // Descomente para mostrar animacao ao limpar\n    // this.typeOutput(asciiClear);\n    \n    this.terminalContent.innerHTML = "";
-  }
-
-  /**
-   * Command: pwd
-   * Print Working Directory - show current directory
-   */
-  cmdPwd() {
-    // [ASCII_ART_PLACEHOLDER_PWD]
-    // Place your ASCII art here for the PWD section (Print Working Directory)
-    // Example: Folder/Path/Location
-    // Tip: Use characters like: █ ▓ ▒ ░ ▄ ▀ ▌ ▐ ◆ ● ○ ◇ 📁 ➜ >
-    const asciiPwd = `INSIRA_ASCII_ART_AQUI → `;
-
-    const output = `${asciiPwd}${this.currentPath}`;
-    this.typeOutput(output);
-  }
-
-  /**
-   * Command: ls
-   * List Directory - list files and directories
-   */
-  cmdLs(args) {
-    // [ASCII_ART_PLACEHOLDER_LS]
-    // Place your ASCII art here for the LS section (List)
-    // Example: Directory/Files/List
-    // Tip: Use characters like: █ ▓ ▒ ░ ▄ ▀ ▌ ▐ ◆ ● ○ ◇ 📄 └─
-    const asciiLs = `INSIRA_ASCII_ART_AQUI\n`;
-
-    const dir = this.fileSystem[this.currentPath];
-
-    if (!dir || dir.type !== "dir") {
-      const output = `ls: cannot access '${this.currentPath}': Not a directory`;
-      this.typeOutput(output, true);
-      return;
-    }
-
-    if (dir.contents.length === 0) {
-      return;
-    }
-
-    let output = asciiLs;
-    if (args === "-la") {
-      // Detailed format
-      output = "total " + dir.contents.length + "\n";
-      output +=
-        "drwxr-xr-x  4 igornunes igornunes  " +
-        dir.contents.length * 20 +
-        " Mar 24  2026 .\n";
-      output += "drwxr-xr-x  3 igornunes igornunes  4096 Mar 24  2026 ..\n";
-
-      for (const item of dir.contents) {
-        const itemPath =
-          this.currentPath === "/" ? "/" + item : this.currentPath + "/" + item;
-        const itemType = this.fileSystem[itemPath]?.type || "file";
-
-        if (itemType === "dir") {
-          output += `drwxr-xr-x  2 igornunes igornunes  4096 Mar 24  2026 ${item}\n`;
-        } else {
-          output += `-rw-r--r--  1 igornunes igornunes  1024 Mar 24  2026 ${item}\n`;
-        }
-      }
-    } else {
-      // Simple format
-      output = dir.contents.join("  ");
-    }
-
-    this.typeOutput(output);
-  }
-
-  /**
-   * Command: cd
-   * Change Directory - navigate between directories
-   */
-  cmdCd(dirName) {
-    if (!dirName || dirName === "~") {
-      this.currentPath = this.homeDir;
-      return;
-    }
-
-    if (dirName === "..") {
-      // Go up one level
-      const parts = this.currentPath.split("/").filter((p) => p);
-      if (parts.length > 0) {
-        parts.pop();
-        this.currentPath = "/" + parts.join("/");
-        if (this.currentPath === "/") {
-          this.currentPath = "/";
-        }
-      }
-      return;
-    }
-
-    // Try to navigate to specific directory
-    let targetPath;
-    if (dirName.startsWith("/")) {
-      targetPath = dirName;
-    } else {
-      targetPath =
-        this.currentPath === "/"
-          ? "/" + dirName
-          : this.currentPath + "/" + dirName;
-    }
-
-    if (
-      this.fileSystem[targetPath] &&
-      this.fileSystem[targetPath].type === "dir"
-    ) {
-      this.currentPath = targetPath;
-    } else {
-      const output = `cd: no such file or directory: ${dirName}`;
-      this.typeOutput(output, true);
-    }
-  }
-
-  /**
-   * Command: ssh
-   * Simulate SSH connection with social networks
-   */
-  cmdSsh(network) {
-    // [ASCII_ART_PLACEHOLDER_SSH]
-    // Place your ASCII art here for the SSH section
-    // Example: Network/Connection/Security
-    // Tip: Use characters like: █ ▓ ▒ ░ ▄ ▀ ▌ ▐ ◆ ● ○ ◇ 🔐 ↔ ≡
-    const asciiSsh = `
-      ███████╗███████╗██╗  ██╗
-      ██╔════╝██╔════╝██║  ██║
-      ███████╗███████╗███████║
-      ╚════██║╚════██║██╔══██║
-      ███████║███████║██║  ██║
-      ╚══════╝╚══════╝╚═╝  ╚═╝
-    `;
-
-    const networkLower = network.toLowerCase();
-
-    if (!this.socialNetworks[networkLower]) {
-      const available = Object.keys(this.socialNetworks).join(", ");
-      const output = `ssh: error connecting to '${network}'\nAvailable networks: ${available}`;
-      this.typeOutput(output, true);
-      return;
-    }
-
-    // Handshake animation
-    let output = `${asciiSsh}Connecting to ${networkLower}...\n`;
-    output += `SSH-2.0-OpenSSH_8.2p1 Ubuntu 4ubuntu0.5\n`;
-    output += `debug1: Reading configuration data ${this.homeDir}/.ssh/config\n`;
-    output += `debug1: Offering public key: ${this.homeDir}/.ssh/id_rsa\n`;
-    output += `debug1: Server host key: ECDSA ${this.generateFakeKey()}\n`;
-    output += `debug1: Server host key verification ok\n`;
-    output += `debug1: Authentications that can continue: publickey\n`;
-    output += `Authenticated to ${networkLower} using ${this.homeDir}/.ssh/id_rsa\n`;
-    output += `debug1: pledge: network\n`;
-    output += `\n[+] Connection established!\n`;
-
-    this.typeOutput(output);
-
-    // Após a animação, abre o link
-    setTimeout(() => {
-      window.open(this.socialNetworks[networkLower], "_blank");
-    }, 2000);
-  }
-
-  /**
-   * Generate a fake SSH key for display
-   */
-  generateFakeKey() {
-    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    let key = "";
-    for (let i = 0; i < 32; i++) {
-      key += chars.charAt(Math.floor(Math.random() * chars.length));
-    }
-    return key;
-  }
-
-  /**
-   * Command: git
-   * Display professional journey as Git commits
-   */
-  cmdGit(subcommand) {
-    // [ASCII_ART_PLACEHOLDER_GIT]
-    // Place your ASCII art here for the GIT section
-    // Example: Branch/History/Commits
-    // Tip: Use characters like: █ ▓ ▒ ░ ▄ ▀ ▌ ▐ ◆ ● ○ ◇ ◉ ✦ ⎇
-    const asciiGit = `
-       ██████╗ ██╗████████╗
-      ██╔════╝ ██║╚══██╔══╝
-      ██║  ███╗██║   ██║   
-      ██║   ██║██║   ██║   
-      ╚██████╔╝██║   ██║   
-      ╚═════╝ ╚═╝   ╚═╝   
-    `;
-
-    if (subcommand !== "log") {
-      const output = `git: subcommand '${subcommand}' not found`;
-      this.typeOutput(output, true);
-      return;
-    }
-
-    const gitLog = `${asciiGit}commit 7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a
-Author: Igor Nunes <igor.nunes@example.com>
-Date:   Apr 02 2026 10:00:00 +0000
-
-    [+] Web & Mobile Developer (2025 - Present)
-    - Building robust web and mobile applications
-    - Working with Laravel, Flutter, and Delphi
-    - Developing scalable full-stack solutions
-    - Contributing to production systems daily
-
-commit 6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f
-Author: Igor Nunes <igor.nunes@example.com>
-Date:   Jan 15 2025 14:30:00 +0000
-
-    [#] Full Stack Developer Intern (2024 - 2025)
-    - Completed internship at Nexti
-    - Contributed to 4 different projects
-    - Developed with Python, Go, and React
-    - Gained hands-on full stack experience
-
-commit 5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e
-Author: Igor Nunes <igor.nunes@example.com>
-Date:   Aug 10 2024 11:15:00 +0000
-
-    [*] Systems Analysis and Development Degree (2024 - 2026)
-    - Pursuing academic degree in Systems Analysis
-    - Focus on software engineering and logic
-    - Understanding scalable system architectures
-    - Deepening knowledge in developer fundamentals
-
-commit 4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d
-Author: Igor Nunes <igor.nunes@example.com>
-Date:   May 12 2023 09:45:00 +0000
-
-    [~] IT Support Intern (2023 - 2023)
-    - Worked at MOBIT in Juazeiro do Norte
-    - Performed hardware maintenance tasks
-    - Cleaned and maintained computers
-    - Maintained security camera systems
-
-commit 3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c
-Author: Igor Nunes <igor.nunes@example.com>
-Date:   Jan 20 2023 08:00:00 +0000
-
-    [i] IT Vocational Course (2021 - 2023)
-    - Completed comprehensive IT vocational program
-    - Built solid foundation in computer fundamentals
-    - Learned basic technical skills
-    - Started journey in the technology field`;
-
-    this.typeOutput(gitLog);
-  }
-
-  /**
-   * Command: cv
-   * Download resume/curriculum
-   */
-  cmdCv() {
-    // Display download message
-    this.typeOutput("[+] Iniciando o download do seu currículo...");
-
-    // Create a temporary anchor element
-    const link = document.createElement("a");
-
-    // Set href to curriculum file path
-    link.href = "/curriculo.pdf";
-
-    // Set download attribute with custom filename
-    link.setAttribute("download", "curriculo_igornunes.pdf");
-
-    // Append to DOM (required for some browsers)
-    document.body.appendChild(link);
-
-    // Trigger the download
-    link.click();
-
-    // Remove the element from DOM
-    document.body.removeChild(link);
-  }
-
-  /**
-   * Command: whoami
-   * Display current user information with professional title
-   */
-  cmdWhoami() {
-    const output = "igornunes - Web & Mobile Developer";
-    this.typeOutput(output);
-  }
-
-  /**
-   * Command: sudo
-   * Simulate super user access with password
-   * Easter egg: Correct password unlocks secret terminal mode
-   */
-  cmdSudo(args) {
-    // Check if too many failed attempts
-    if (this.sudoLocked) {
-      const output = `[x] sudo: 3 incorrect password attempts\n[x] This incident will be reported.`;
-      this.typeOutput(output, true);
-      return;
-    }
-
-    // If no arguments, return permission denied
-    if (!args) {
-      const output = `[x] sudo: command not found`;
-      this.typeOutput(output, true);
-      return;
-    }
-
-    // If valid arguments (-i or su), request password
-    if (args === "-i" || args === "su") {
-      this.promptSudoPassword();
-    } else {
-      // Invalid arguments
-      const output = `sudo: ${args}: command not found`;
-      this.typeOutput(output, true);
-    }
-  }
-
-  /**
-   * Interactive password prompt for sudo
-   */
-  promptSudoPassword() {
-    const output = document.createElement("div");
-    output.className = "command-line";
-
-    const inputDisplay = document.createElement("div");
-    inputDisplay.className = "command-input-display";
-    const promptSpan = document.createElement("span");
-    promptSpan.className = "command-prompt";
-    promptSpan.textContent = "[sudo] password for igornunes: ";
-    inputDisplay.appendChild(promptSpan);
-    output.appendChild(inputDisplay);
-    this.terminalContent.appendChild(output);
-    this.scrollToBottom();
-
-    // Create hidden password input
-    const passwordInput = document.createElement("input");
-    passwordInput.type = "password";
-    passwordInput.style.position = "absolute";
-    passwordInput.style.left = "-9999px";
-    document.body.appendChild(passwordInput);
-
-    // Focus on hidden input and capture password
-    passwordInput.focus();
-    let password = "";
-
-    const handleKeydown = (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        // Remove listeners
-        passwordInput.removeEventListener("keydown", handleKeydown);
-        document.body.removeChild(passwordInput);
-
-        // Verify password
-        this.verifySudoPassword(password);
-      } else if (e.key === "Backspace") {
-        password = password.slice(0, -1);
-      } else if (e.key.length === 1) {
-        password += e.key;
-      }
+    this.displayCommand(rawCommand);
+    this.input.value = "";
+    this.updateSuggestion();
+
+    const [rawName, ...argumentParts] = rawCommand.split(/\s+/);
+    const name = rawName.toLowerCase();
+    const args = argumentParts.join(" ").toLowerCase();
+
+    const aliases = {
+      projetos: "projects",
+      contato: "contact",
+      work: "experience",
+      career: "experience",
+      certificates: "certifications",
+      awards: "achievements",
+      resume: "cv",
+      cls: "clear",
+    };
+    const command = aliases[name] || name;
+    const handlers = {
+      help: () => this.cmdHelp(),
+      about: () => this.cmdAbout(),
+      experience: () => this.cmdExperience(),
+      education: () => this.cmdEducation(),
+      certifications: () => this.cmdCertifications(),
+      achievements: () => this.cmdAchievements(),
+      skills: () => this.cmdSkills(),
+      projects: () => this.cmdProjects(),
+      fetch: () => this.cmdFetch(),
+      theme: () => this.cmdTheme(args),
+      clear: () => this.cmdClear(),
+      ls: () => this.cmdLs(args),
+      cd: () => this.cmdCd(args),
+      pwd: () => this.typeOutput(`⌁  ${this.currentPath}`),
+      ssh: () => this.cmdSsh(args),
+      git: () => this.cmdGit(args),
+      cv: () => this.cmdCv(),
+      contact: () => this.cmdContact(),
+      whoami: () => this.typeOutput("Igor Nunes — Software Developer | Java & Spring Boot | Backend Development | REST APIs | Docker | SQL"),
+      sudo: () => this.cmdSudo(args),
     };
 
-    passwordInput.addEventListener("keydown", handleKeydown);
+    if (handlers[command]) handlers[command]();
+    else this.typeOutput(`command not found: ${rawName}\nType "help" to see the available commands.`, "error");
+
+    this.input.focus({ preventScroll: true });
   }
 
-  /**
-   * Verify sudo password and activate easter egg if correct
-   */
-  verifySudoPassword(password) {
-    // List of valid passwords for easter egg
-    const validPasswords = [
-      "1337",
-      "igornunes",
-      "admin123",
-      "permissiongranted",
-      "linux",
-    ];
-
-    if (validPasswords.includes(password)) {
-      // Correct password - activate easter egg!
-      this.activateSudoEasterEgg();
-      this.sudoAttempts = 0; // Reset attempts
-    } else {
-      // Wrong password
-      this.sudoAttempts++;
-
-      if (this.sudoAttempts >= 3) {
-        this.sudoLocked = true;
-        const output = `[x] Sorry, try again.\n[x] sudo: 3 incorrect password attempts`;
-        this.typeOutput(output, true);
-      } else {
-        const output = `[x] Sorry, try again.`;
-        this.typeOutput(output, true);
-      }
-    }
+  displayCommand(command) {
+    const row = document.createElement("div");
+    row.className = "command-line";
+    const line = document.createElement("div");
+    line.className = "command-input-display";
+    const prompt = document.createElement("span");
+    prompt.className = "command-prompt";
+    prompt.textContent = `igornunes@portfolio:${this.displayPath()}$ `;
+    const text = document.createElement("span");
+    text.className = "command-text";
+    text.textContent = command;
+    line.append(prompt, text);
+    row.append(line);
+    this.content.append(row);
+    this.scrollToBottom();
   }
 
-  /**
-   * Activate sudo easter egg
-   * Changes to Matrix theme and displays secret message
-   */
-  activateSudoEasterEgg() {
-    // Switch to Matrix theme
-    this.applyTheme("matrix");
+  typeOutput(text, state = "", animate = true) {
+    const row = document.createElement("div");
+    row.className = "command-line has-rich-response";
 
-    // Easter egg message
-    const easterEgg = `
-╔══════════════════════════════════════════════════════╗
-║                                                      ║
-║  [+] Access Granted! Welcome to the secret layer.   ║
-║                                                      ║
-║  ████████████████████████████████████████████████████  
-║  ██ Matrix Theme Activated - You have unlocked... ██
-║  ████████████████████████████████████████████████████  
-║                                                      ║
-║  "The only true way to learn is by breaking things" ║
-║                         - A Developer               ║
-║                                                      ║
-║  hint: try other commands with easter eggs too! 🔓  ║
-║                                                      ║
-╚══════════════════════════════════════════════════════╝
-`;
-    this.typeOutput(easterEgg);
-  }
+    const panel = document.createElement("section");
+    panel.className = `terminal-response terminal-response--plain${state ? ` is-${state}` : ""}`;
 
-  /**
-   * Type output with typewriter effect
-   */
-  typeOutput(text, isError = false) {
-    const commandLine = document.createElement("div");
-    commandLine.className = "command-line";
+    const header = document.createElement("header");
+    header.className = "response-header response-header--compact";
+    const prompt = document.createElement("span");
+    prompt.className = "response-prompt";
+    prompt.textContent = `$ ${this.activeCommand || "output"}`;
+    header.append(prompt);
 
-    const output = document.createElement("div");
-    output.className = "command-output";
-    if (isError) {
-      output.style.color = "var(--error-color, #ff6b6b)";
-    }
-    output.textContent = "";
+    const output = document.createElement("pre");
+    output.className = `command-output${state ? ` is-${state}` : ""}`;
+    const content = text.trim();
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    output.textContent = animate && !reduceMotion ? "" : content;
+    panel.append(header, output);
+    row.append(panel);
+    this.content.append(row);
 
-    commandLine.appendChild(output);
-    this.terminalContent.appendChild(commandLine);
-
-    let index = 0;
-    const typeInterval = setInterval(() => {
-      if (index < text.length) {
-        output.textContent += text[index];
-        index++;
+    if (animate && !reduceMotion) {
+      output.classList.add("is-typing");
+      const characters = Array.from(content);
+      let index = 0;
+      const timer = window.setInterval(() => {
+        output.textContent += characters[index] ?? "";
+        index += 1;
         this.scrollToBottom();
-      } else {
-        clearInterval(typeInterval);
-      }
-    }, 3); // Typing speed: 3ms per character (very fast)
+
+        if (index >= characters.length) {
+          window.clearInterval(timer);
+          this.typingTimers.delete(timer);
+          output.classList.remove("is-typing");
+        }
+      }, 4);
+      this.typingTimers.add(timer);
+    }
+
+    this.scrollToBottom();
   }
 
-  /**
-   * Automatically scroll to the end of content
-   */
+  renderResponse(markup, variant) {
+    const row = document.createElement("div");
+    row.className = "command-line has-rich-response";
+
+    const panel = document.createElement("section");
+    panel.className = `terminal-response terminal-response--${variant}`;
+    panel.innerHTML = markup;
+    row.append(panel);
+    this.content.append(row);
+
+    const elements = panel.querySelectorAll("[data-reveal]");
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    elements.forEach((element, index) => {
+      if (reduceMotion) {
+        element.classList.add("is-visible");
+        return;
+      }
+
+      const timer = window.setTimeout(() => {
+        element.classList.add("is-visible");
+        this.typingTimers.delete(timer);
+        this.scrollToBottom();
+      }, 60 + index * 55);
+      this.typingTimers.add(timer);
+    });
+
+    this.scrollToBottom();
+  }
+
+  cmdHelp() {
+    this.renderResponse(`
+      <header class="response-header" data-reveal>
+        <span class="response-prompt">$ help</span>
+        <h2>Available commands</h2>
+        <p>Start with the sections recruiters usually need first.</p>
+      </header>
+      <div class="command-grid">
+        <div class="command-item" data-reveal><code>experience</code><span>Professional web, mobile, and backend work</span></div>
+        <div class="command-item" data-reveal><code>projects</code><span>Verified Java and Spring Boot projects</span></div>
+        <div class="command-item" data-reveal><code>skills</code><span>Technical skills organized by domain</span></div>
+        <div class="command-item" data-reveal><code>about</code><span>Profile and current career direction</span></div>
+        <div class="command-item" data-reveal><code>education</code><span>Degree and academic achievement</span></div>
+        <div class="command-item" data-reveal><code>certifications</code><span>Java, Spring, Flutter, and Go training</span></div>
+        <div class="command-item" data-reveal><code>achievements</code><span>Academic recognition</span></div>
+        <div class="command-item" data-reveal><code>contact</code><span>GitHub, LinkedIn, and professional email</span></div>
+        <div class="command-item" data-reveal><code>fetch</code><span>Quick system-style profile</span></div>
+        <div class="command-item" data-reveal><code>theme &lt;name&gt;</code><span>Switch the terminal color scheme</span></div>
+        <div class="command-item" data-reveal><code>clear</code><span>Clear the current terminal session</span></div>
+      </div>
+      <footer class="response-footer" data-reveal>
+        <span><kbd>Tab</kbd> autocomplete</span>
+        <span><kbd>↑</kbd><kbd>↓</kbd> command history</span>
+        <span><code>ls</code> · <code>cd</code> · <code>pwd</code> · <code>git log</code> · <code>ssh</code> · <code>cv</code></span>
+      </footer>`, "help");
+  }
+
+  cmdAbout() {
+    this.renderResponse(`
+      <header class="response-header" data-reveal>
+        <span class="response-prompt">$ about --me</span>
+        <h2>Professional experience across web and mobile.<br><em>A clear direction toward Java backend.</em></h2>
+      </header>
+      <p class="about-lead" data-reveal>
+        I'm a software developer with hands-on experience building and maintaining web and mobile applications. My work has involved interfaces, business rules, REST APIs, integrations, databases, infrastructure, deployments, and production maintenance.
+      </p>
+      <p class="about-lead about-lead--secondary" data-reveal>
+        That cross-stack foundation now supports my main professional direction: backend development with Java and Spring Boot, with an emphasis on API design, software architecture, testing, SQL, and maintainable code.
+      </p>
+      <div class="about-facts">
+        <div class="fact" data-reveal><span class="fact-label">location</span><strong>Crato, Ceará, Brazil</strong></div>
+        <div class="fact fact--primary" data-reveal><span class="fact-label">current focus</span><strong>Java · Spring Boot · Backend</strong></div>
+        <div class="fact" data-reveal><span class="fact-label">professional base</span><strong>PHP/Laravel · Flutter/Dart</strong></div>
+        <div class="fact" data-reveal><span class="fact-label">core interests</span><strong>REST APIs · Architecture · Databases</strong></div>
+      </div>`, "about");
+  }
+
+  cmdExperience() {
+    this.renderResponse(`
+      <header class="response-header" data-reveal>
+        <span class="response-prompt">$ experience --professional</span>
+        <h2>Experience that transfers directly to backend engineering</h2>
+        <p>Production work across application layers, languages, and delivery environments.</p>
+      </header>
+      <div class="timeline-list">
+        <article class="timeline-item" data-reveal>
+          <div class="timeline-marker" aria-hidden="true"></div>
+          <div class="timeline-body">
+            <div class="timeline-heading"><div><h3>Full Stack Mobile &amp; Web Developer</h3><p>Eres Informática</p></div><span>Professional experience</span></div>
+            <ul class="detail-list">
+              <li>Develop and maintain web applications with PHP/Laravel and mobile applications with Flutter/Dart.</li>
+              <li>Implement REST APIs, system integrations, business rules, and SQL/MySQL data access.</li>
+              <li>Maintain and evolve existing Delphi systems, applying Java and Kotlin when relevant to project needs.</li>
+              <li>Work with Git, Docker, Linux, deployment, and infrastructure using tools such as Coolify and Hostinger.</li>
+              <li>Apply SOLID principles, code organization, and application architecture to production systems.</li>
+            </ul>
+            <div class="tag-list"><span>PHP</span><span>Laravel</span><span>Flutter</span><span>Dart</span><span>Delphi</span><span>MySQL</span><span>Docker</span><span>Linux</span></div>
+          </div>
+        </article>
+        <article class="timeline-item" data-reveal>
+          <div class="timeline-marker" aria-hidden="true"></div>
+          <div class="timeline-body">
+            <div class="timeline-heading"><div><h3>Web Developer</h3><p>NexTI / UniFAP</p></div><span>Professional experience</span></div>
+            <ul class="detail-list">
+              <li>Contributed to an internship management system using Python and Django.</li>
+              <li>Implemented functionality, business rules, APIs, database access, maintenance, and system evolution.</li>
+              <li>Built backend endpoints for a medicine donation/disposal project using Go and Gin.</li>
+              <li>Worked with REST APIs, JSON payloads, data integration, and backend business logic across different ecosystems.</li>
+            </ul>
+            <div class="tag-list"><span>Python</span><span>Django</span><span>Go</span><span>Gin</span><span>REST APIs</span><span>JSON</span><span>Databases</span></div>
+          </div>
+        </article>
+      </div>
+      <footer class="response-footer" data-reveal>Current direction: applying this production experience to Java and Spring Boot backend development.</footer>`, "experience");
+  }
+
+  cmdSkills() {
+    const groups = [
+      ["backend", [["Java", true], ["Spring Boot", true], ["PHP"], ["Laravel"], ["Python"], ["Django"], ["Go"], ["Gin"], ["Kotlin"]]],
+      ["mobile", [["Flutter"], ["Dart"]]],
+      ["databases", [["PostgreSQL", true], ["SQL", true], ["MySQL"], ["MongoDB"]]],
+      ["infra / devops", [["Docker", true], ["Linux"], ["Git"], ["Coolify"], ["Hostinger"]]],
+      ["engineering", [["REST APIs", true], ["OOP"], ["SOLID"], ["Clean Architecture"], ["Automated Testing"], ["Software Architecture"]]],
+    ];
+    const stack = groups.map(([name, skills]) => `
+      <div class="stack-group" data-reveal>
+        <span class="stack-label">${name}</span>
+        <div class="tag-list">${skills.map(([skill, primary]) => `<span${primary ? ' class="tag--primary"' : ""}>${skill}</span>`).join("")}</div>
+      </div>`).join("");
+
+    this.renderResponse(`
+      <header class="response-header" data-reveal>
+        <span class="response-prompt">$ skills --stack</span>
+        <h2>Technical toolkit</h2>
+        <p>Professional and practical experience, organized by domain. Highlighted items represent my current backend focus.</p>
+      </header>
+      <div class="stack-list">${stack}</div>
+      <footer class="response-footer" data-reveal>Primary direction: Java · Spring Boot · REST APIs · PostgreSQL / SQL · Docker</footer>`, "skills");
+  }
+
+  cmdProjects() {
+    this.renderResponse(`
+      <header class="response-header" data-reveal>
+        <span class="response-prompt">$ projects --featured</span>
+        <h2>Java backend projects</h2>
+        <p>Selected public repositories reviewed from their source structure and documentation.</p>
+      </header>
+      <div class="project-list">
+        <article class="project-card project-card--featured" data-reveal>
+          <div class="project-topline"><span class="project-number">01 / FEATURED</span><span class="project-kind">Full Stack</span></div>
+          <div class="project-body">
+            <h3>Task Manager</h3>
+            <p class="project-summary">A secure task management application for creating, organizing, filtering, and tracking work through a Spring Boot REST API and an Angular interface.</p>
+            <ul class="detail-list project-highlights">
+              <li>Layered backend with controllers, services, repositories, DTOs, and MapStruct mapping.</li>
+              <li>JWT authentication, Spring Security, task ownership, validation, filtering, and pagination.</li>
+              <li>PostgreSQL persistence with Spring Data JPA and Flyway database migrations.</li>
+              <li>JUnit/Mockito test suites plus Docker and Docker Compose configuration.</li>
+              <li>Angular 17 frontend with route guards, token interceptor, services, reusable components, and tests.</li>
+            </ul>
+            <div class="tag-list"><span class="tag--primary">Java 21</span><span class="tag--primary">Spring Boot</span><span class="tag--primary">REST API</span><span class="tag--primary">PostgreSQL</span><span>Angular 17</span><span>JWT</span><span>Flyway</span><span>Docker</span><span>JUnit</span></div>
+            <div class="project-links">
+              <a href="https://github.com/nun-es/api-task" target="_blank" rel="noopener noreferrer">Backend repository <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/nun-es/front-task" target="_blank" rel="noopener noreferrer">Frontend repository <span aria-hidden="true">↗</span></a>
+            </div>
+            <figure class="project-preview">
+              <img src="https://github.com/user-attachments/assets/57d48a83-5e71-4a44-b204-08d978b096c9" alt="Task Manager dashboard with task filters, search, completion status, and add-task controls" loading="lazy" decoding="async">
+            </figure>
+          </div>
+        </article>
+        <article class="project-card project-card--featured" data-reveal>
+          <div class="project-topline"><span class="project-number">02 / FEATURED</span><span class="project-kind">Backend API</span></div>
+          <div class="project-body">
+            <h3>Rent Management API</h3>
+            <p class="project-summary">A REST API that models the property rental lifecycle across owners, tenants, properties, contracts, and monthly payments.</p>
+            <ul class="detail-list project-highlights">
+              <li>Business rules cover contract lifecycle, property availability, installment generation, and payment confirmation.</li>
+              <li>Layered controllers, services, repositories, entities, DTOs, and MapStruct mappers.</li>
+              <li>PostgreSQL persistence with JPA/Hibernate and versioned Flyway migrations.</li>
+              <li>Hypermedia responses with HATEOAS and interactive documentation with OpenAPI/Swagger.</li>
+              <li>Service-level tests implemented with JUnit and Mockito.</li>
+            </ul>
+            <div class="tag-list"><span class="tag--primary">Java 21</span><span class="tag--primary">Spring Boot 3</span><span class="tag--primary">REST API</span><span class="tag--primary">PostgreSQL</span><span>JPA</span><span>HATEOAS</span><span>OpenAPI</span><span>Flyway</span><span>JUnit</span></div>
+            <div class="project-links"><a href="https://github.com/nun-es/rent-api" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+        <article class="project-card project-card--compact" data-reveal>
+          <div class="project-topline"><span class="project-number">03</span><span class="project-kind">Backend API</span></div>
+          <div class="project-body">
+            <h3>Coffee API</h3>
+            <p class="project-summary">A Spring Boot REST API for users, coffee catalog data, and purchases, with stock and account-balance business rules.</p>
+            <div class="tag-list"><span class="tag--primary">Java</span><span class="tag--primary">Spring Boot</span><span class="tag--primary">PostgreSQL</span><span>JPA</span><span>MapStruct</span><span>Maven</span></div>
+            <div class="project-links"><a href="https://github.com/nun-es/coffee-api" target="_blank" rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a></div>
+          </div>
+        </article>
+      </div>
+      <footer class="response-footer" data-reveal>Repositories are presented as public technical projects; no live demo is claimed where none was verified.</footer>`, "projects");
+  }
+
+  cmdEducation() {
+    this.renderResponse(`
+      <header class="response-header" data-reveal>
+        <span class="response-prompt">$ education</span>
+        <h2>Information Systems</h2>
+        <p>Centro Universitário Paraíso · 2024–2026 · Near completion</p>
+      </header>
+      <div class="education-body" data-reveal>
+        <p>The degree supports my professional foundation in software development, systems analysis, application architecture, and problem solving.</p>
+        <div class="achievement-inline"><span>Achievement</span><strong>2nd Place — UNIFAP Internal Competition</strong></div>
+      </div>`, "education");
+  }
+
+  cmdCertifications() {
+    this.renderResponse(`
+      <header class="response-header" data-reveal>
+        <span class="response-prompt">$ certifications --relevant</span>
+        <h2>Continuous backend development</h2>
+        <p>Java and Spring learning receive priority while complementary technologies remain part of the journey.</p>
+      </header>
+      <div class="certification-list">
+        <article class="certification-item certification-item--primary" data-reveal><span>Rocketseat</span><h3>Microservices with Spring Cloud</h3><p>Java · Spring · Spring Boot · Spring Cloud · Microservices · Distributed architecture</p></article>
+        <article class="certification-item certification-item--primary" data-reveal><span>DIO</span><h3>GFT Start #7 — Java</h3><p>Java development track</p></article>
+        <article class="certification-item certification-item--primary" data-reveal><span>Udemy</span><h3>Complete Java — Object-Oriented Programming + Projects</h3><p>Java · OOP · Practical projects</p></article>
+        <article class="certification-item" data-reveal><span>Alura</span><h3>Flutter: NFC Integrations</h3><p>Flutter · Mobile integrations · NFC</p></article>
+        <article class="certification-item" data-reveal><span>Udemy</span><h3>Golang with a Complete Application</h3><p>Go · Backend development</p></article>
+      </div>`, "certifications");
+  }
+
+  cmdAchievements() {
+    this.renderResponse(`
+      <header class="response-header" data-reveal>
+        <span class="response-prompt">$ achievements</span>
+        <h2>Academic achievement</h2>
+      </header>
+      <div class="achievement-card" data-reveal><span class="achievement-rank">02</span><div><h3>2nd Place</h3><p>UNIFAP Internal Competition</p></div></div>`, "achievements");
+  }
+
+  cmdFetch() {
+    const totalSeconds = Math.floor((Date.now() - this.pageLoadTime) / 1000);
+    const minutes = Math.floor(totalSeconds / 60);
+    const uptime = minutes ? `${minutes}m ${totalSeconds % 60}s` : `${totalSeconds}s`;
+    const info = `igor@portfolio\n────────────────────────────────\nRole       Software Developer\nFocus      Java & Spring Boot Backend\nCore       REST APIs · SQL · PostgreSQL\nDelivery   Docker · Linux · Git\nExperience PHP/Laravel · Flutter/Dart\nTheme      ${THEMES[this.currentTheme].name}\nUptime     ${uptime}\nViewport   ${window.innerWidth} × ${window.innerHeight}\nLocation   Crato · CE · Brazil`;
+
+    this.typeOutput(info);
+  }
+
+  cmdTheme(themeName) {
+    if (!themeName || themeName === "help") {
+      const list = Object.entries(THEMES)
+        .map(([key, theme]) => `  ◉ ${key.padEnd(9)} ${theme.name}${key === this.currentTheme ? "  [active]" : ""}`)
+        .join("\n");
+      this.typeOutput(`AVAILABLE THEMES\n────────────────────\n${list}\n\nUsage: theme <name>`);
+      return;
+    }
+
+    if (!THEMES[themeName]) {
+      this.typeOutput(`theme not found: ${themeName}\nUse "theme" to see the available options.`, "error");
+      return;
+    }
+
+    this.applyTheme(themeName);
+    this.typeOutput(`✓ ${THEMES[themeName].name} theme applied.`, "success");
+  }
+
+  applyTheme(themeName) {
+    this.currentTheme = themeName;
+    document.body.classList.remove(...Object.keys(THEMES).map((name) => `theme-${name}`));
+    document.body.classList.add(`theme-${themeName}`);
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEMES[themeName].browserColor);
+    try {
+      localStorage.setItem("terminalTheme", themeName);
+    } catch (_) {
+      // The theme still works when browser storage is unavailable.
+    }
+  }
+
+  loadTheme() {
+    let savedTheme = "ubuntu";
+    try {
+      savedTheme = localStorage.getItem("terminalTheme") || savedTheme;
+    } catch (_) {
+      // Use the default theme when localStorage is unavailable.
+    }
+    this.applyTheme(THEMES[savedTheme] ? savedTheme : "ubuntu");
+  }
+
+  cmdClear() {
+    this.typingTimers.forEach((timer) => window.clearInterval(timer));
+    this.typingTimers.clear();
+    this.content.replaceChildren();
+    this.scrollToBottom();
+  }
+
+  cmdLs(args) {
+    const items = this.fileSystem[this.currentPath];
+    if (!items) {
+      this.typeOutput(`ls: cannot access '${this.currentPath}'`, "error");
+      return;
+    }
+    if (!items.length) {
+      this.typeOutput("(empty directory)");
+      return;
+    }
+
+    if (args && args !== "-la") {
+      this.typeOutput(`ls: invalid option: ${args}\nSupported options: ls, ls -la`, "error");
+      return;
+    }
+
+    if (args === "-la") {
+      const rows = items.map((item) => {
+        const path = this.joinPath(this.currentPath, item);
+        const isDirectory = Object.hasOwn(this.fileSystem, path);
+        return `${isDirectory ? "drwxr-xr-x" : "-rw-r--r--"}  igornunes  ${item}${isDirectory ? "/" : ""}`;
+      });
+      this.typeOutput(`total ${items.length + 2}\ndrwxr-xr-x  igornunes  ./\ndrwxr-xr-x  igornunes  ../\n${rows.join("\n")}`);
+    } else {
+      const rows = items.map((item) => {
+        const isDirectory = Object.hasOwn(this.fileSystem, this.joinPath(this.currentPath, item));
+        return `${isDirectory ? "▸" : "·"} ${item}${isDirectory ? "/" : ""}`;
+      });
+      this.typeOutput(rows.join("\n"));
+    }
+  }
+
+  cmdCd(target) {
+    const destination = target || this.homeDir;
+    const nextPath = this.resolvePath(destination);
+    if (!Object.hasOwn(this.fileSystem, nextPath)) {
+      this.typeOutput(`cd: directory not found: ${destination}`, "error");
+      return;
+    }
+    this.currentPath = nextPath;
+    this.updatePrompt();
+  }
+
+  resolvePath(target) {
+    if (target === "~") return this.homeDir;
+    const base = target.startsWith("/") ? [] : this.currentPath.split("/").filter(Boolean);
+    const relativeTarget = target.startsWith("/") ? target.slice(1) : target;
+    const parts = relativeTarget.split("/").filter(Boolean);
+    for (const part of parts) {
+      if (part === ".") continue;
+      if (part === "..") base.pop();
+      else base.push(part);
+    }
+    return `/${base.join("/")}` || "/";
+  }
+
+  joinPath(base, item) {
+    return base === "/" ? `/${item}` : `${base}/${item}`;
+  }
+
+  displayPath() {
+    return this.currentPath.startsWith(this.homeDir)
+      ? `~${this.currentPath.slice(this.homeDir.length)}`
+      : this.currentPath;
+  }
+
+  updatePrompt() {
+    this.livePrompt.textContent = `igornunes@portfolio:${this.displayPath()}$`;
+    document.querySelector(".terminal-title").textContent = `igornunes@portfolio: ${this.displayPath()}`;
+  }
+
+  cmdSsh(network) {
+    if (!this.socialNetworks[network]) {
+      this.typeOutput(`usage: ssh <github|linkedin>`, "error");
+      return;
+    }
+    this.typeOutput(`◇ resolving ${network}...\n◇ authenticating public key...\n✓ connection established; opening profile.`, "success");
+    const externalWindow = window.open(this.socialNetworks[network], "_blank", "noopener,noreferrer");
+    if (externalWindow) externalWindow.opener = null;
+  }
+
+  cmdGit(subcommand) {
+    if (subcommand !== "log") {
+      this.typeOutput('usage: git log', "error");
+      return;
+    }
+    this.cmdExperience();
+  }
+
+  cmdContact() {
+    this.renderResponse(`
+      <header class="response-header" data-reveal>
+        <span class="response-prompt">$ contact</span>
+        <h2>Let's talk about software and backend opportunities</h2>
+        <p>Professional channels for recruiting, collaboration, and technical conversations.</p>
+      </header>
+      <div class="contact-list">
+        <a href="https://www.linkedin.com/in/igor-nunes-1392782b4/" target="_blank" rel="noopener noreferrer" data-reveal><span>LinkedIn</span><strong>Professional profile</strong><b aria-hidden="true">↗</b></a>
+        <a href="https://github.com/nun-es" target="_blank" rel="noopener noreferrer" data-reveal><span>GitHub</span><strong>Public repositories</strong><b aria-hidden="true">↗</b></a>
+        <a href="mailto:${this.email}" data-reveal><span>Email</span><strong>${this.email}</strong><b aria-hidden="true">↗</b></a>
+      </div>`, "contact");
+  }
+
+  cmdCv() {
+    this.typeOutput(`A résumé file is not currently available in this portfolio.\nPlease use LinkedIn or email ${this.email} to request the latest version.`);
+  }
+
+  cmdSudo(args) {
+    if (this.sudoLocked) {
+      this.typeOutput("sudo: access locked after 3 attempts.", "error");
+      return;
+    }
+    if (args !== "-i" && args !== "su") {
+      this.typeOutput('usage: sudo -i', "error");
+      return;
+    }
+
+    const password = window.prompt("[sudo] password for igornunes (hint: linux):");
+    if (password === null) return;
+    if (["linux", "1337", "igornunes"].includes(password)) {
+      this.sudoAttempts = 0;
+      this.applyTheme("matrix");
+      this.typeOutput(String.raw`
+╔════════════════════════════════════════╗
+║  ACCESS GRANTED                       ║
+║  secret layer unlocked_               ║
+║                                        ║
+║  $ whoami                              ║
+║  someone who learns by building       ║
+╚════════════════════════════════════════╝`, "success");
+      return;
+    }
+
+    this.sudoAttempts += 1;
+    this.sudoLocked = this.sudoAttempts >= 3;
+    this.typeOutput(this.sudoLocked ? "sudo: 3 incorrect attempts; access locked." : "sudo: incorrect password.", "error");
+  }
+
   scrollToBottom() {
-    setTimeout(() => {
-      this.terminalContent.scrollTop = this.terminalContent.scrollHeight;
-    }, 0);
+    requestAnimationFrame(() => {
+      this.content.scrollTop = this.content.scrollHeight;
+    });
   }
 }
 
-/**
- * Inicializa o terminal quando o DOM estiver pronto
- */
-document.addEventListener("DOMContentLoaded", () => {
-  const terminal = new Terminal();
-
-  // Focus automático no input
-  document.getElementById("commandInput").focus();
-});
+document.addEventListener("DOMContentLoaded", () => new Terminal());
