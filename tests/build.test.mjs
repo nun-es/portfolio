@@ -148,7 +148,10 @@ for (const siteUrl of [
       assert.match(home, /Tecnólogo em Análise e Desenvolvimento de Sistemas/);
       assert.match(home, /Dezembro de 2025 — Atual/);
       assert.match(home, /Mobit Tecnologia/);
-      assert.match(home, /Caio Tarso Alencar Piancó/);
+      assert.doesNotMatch(
+        home,
+        /class="recommendation"|RECOMENDAÇÃO PROFISSIONAL/,
+      );
       assert.doesNotMatch(
         home,
         /Crato|Buscando inserção no mercado|Disponível para estágio/,

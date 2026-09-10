@@ -34,6 +34,10 @@ Os commits abaixo documentam o que foi consultado anteriormente, não o estado a
 - **Todos os projetos:** presença de testes não comprova aprovação, cobertura ou confiabilidade em produção. Diagramas representam responsabilidades lógicas, não uma infraestrutura implantada. “Repositório público” descreve disponibilidade do código; não significa projeto concluído ou serviço online.
 - **Experiência e formação:** vínculos, datas e responsabilidades agora foram confirmados pelo autor. A formação superior é Tecnólogo em Análise e Desenvolvimento de Sistemas (janeiro de 2024 a dezembro de 2026), sem alegação de conclusão. Não há arquivo de currículo nem URLs de certificados disponíveis. São apresentados apenas os seis cursos conhecidos, sem inventar os demais certificados citados no LinkedIn.
 
+## Preferência de apresentação
+
+A recomendação profissional foi removida a pedido do autor. A identidade visual agora utiliza preto, branco e cinza nos dois temas, incluindo favicon e imagem de compartilhamento.
+
 ## Manutenção dos campos
 
 - Mantenha `slug` estável para preservar os endereços das páginas. Use `repositories` para links do código e instruções de execução.
