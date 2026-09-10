@@ -1,0 +1,56 @@
+import { projects } from "../data/projects.js";
+import { profile } from "../data/profile.js";
+import { escape, icon, tags, externalLink, json, layout } from "./shared.js";
+
+export function projectPage(project, config) {
+  const index = projects.indexOf(project);
+  const next = projects[(index + 1) % projects.length];
+  const path = `projetos/${project.slug}/`;
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Início",
+        item: config.siteUrl,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: project.name,
+        item: new URL(path, config.siteUrl).href,
+      },
+    ],
+  };
+  const content = `<div class="container project-page"><nav class="breadcrumbs" aria-label="Localização"><a href="${config.base}">Início</a><span aria-hidden="true">/</span><a href="${config.base}#projetos">Projetos</a><span aria-hidden="true">/</span><span aria-current="page">${escape(project.name)}</span></nav>
+    <header class="project-hero"><p class="eyebrow"><span>0${index + 1}</span> ${escape(project.category)}</p><div class="project-title-row"><h1>${escape(project.name)}</h1><span class="project-status"><span class="tiny-dot" aria-hidden="true"></span>${escape(project.status)}</span></div><p class="project-lead">${escape(project.summary)}</p>${tags(project.tags)}<div class="project-repositories">${project.repositories.map((repository, position) => externalLink(repository.url, repository.label, `button ${position ? "button-secondary" : "button-primary"}`)).join("")}${project.demo ? externalLink(project.demo, "Abrir demonstração", "button button-secondary") : ""}</div></header>
+    <div class="project-detail-layout"><nav class="project-toc" aria-label="Nesta página"><span class="eyebrow">NESTA PÁGINA</span><a href="#contexto">Contexto</a><a href="#funcionalidades">Funcionalidades</a><a href="#arquitetura">Arquitetura</a><a href="#decisoes">Decisões técnicas</a>${project.quality.length ? '<a href="#qualidade">Qualidade</a>' : ""}${project.image ? '<a href="#interface">Interface</a>' : ""}</nav>
+    <div class="project-sections"><section id="contexto"><p class="eyebrow">O PROBLEMA</p><h2>Contexto e objetivo</h2><p>${escape(project.context)}</p></section>
+    <section id="funcionalidades"><p class="eyebrow">O QUE FOI CONSTRUÍDO</p><h2>Principais funcionalidades</h2><ul class="feature-list">${project.features.map((feature) => `<li>${icon("check")}<span>${escape(feature)}</span></li>`).join("")}</ul></section>
+    <section id="arquitetura"><p class="eyebrow">COMO SE ORGANIZA</p><h2>Arquitetura em perspectiva</h2><p>Visão simplificada das responsabilidades presentes no código.</p><ol class="architecture-flow">${project.architecture.map((layer, position) => `<li><span class="architecture-number">0${position + 1}</span><div><h3>${escape(layer.name)}</h3><p>${escape(layer.detail)}</p></div>${position < project.architecture.length - 1 ? '<span class="architecture-arrow" aria-hidden="true">↓</span>' : ""}</li>`).join("")}</ol></section>
+    <section id="decisoes"><p class="eyebrow">POR TRÁS DA IMPLEMENTAÇÃO</p><h2>Decisões técnicas</h2><div class="decision-list">${project.decisions.map((decision) => `<article><h3>${escape(decision.title)}</h3><p>${escape(decision.description)}</p></article>`).join("")}</div></section>
+    ${project.quality.length ? `<section id="qualidade"><p class="eyebrow">ENGENHARIA</p><h2>Qualidade da implementação</h2><ul class="feature-list">${project.quality.map((item) => `<li>${icon("check")}<span>${escape(item)}</span></li>`).join("")}</ul></section>` : ""}
+    ${project.image ? `<section id="interface"><p class="eyebrow">A APLICAÇÃO</p><h2>Interface em contexto</h2><figure class="project-screenshot"><img src="${config.base}${escape(project.image.src)}" alt="${escape(project.image.alt)}" width="${project.image.width}" height="${project.image.height}" loading="lazy" decoding="async"><figcaption>${escape(project.image.caption || project.image.alt)}</figcaption></figure></section>` : ""}
+    <div class="source-note">${icon("code")}<p>Implementação e instruções de execução: ${project.repositories.map((repository) => `<a href="${escape(repository.url)}" target="_blank" rel="noopener noreferrer">${escape(repository.label)}<span class="sr-only"> (abre em nova aba)</span></a>`).join(" e ")}.</p></div></div></div>
+    <nav class="next-project" aria-label="Outros projetos"><a class="text-link" href="${config.base}#projetos">← Todos os projetos</a><a href="${config.base}projetos/${next.slug}/"><span class="eyebrow">PRÓXIMO PROJETO</span><strong>${escape(next.name)} ${icon("arrow")}</strong></a></nav></div><script type="application/ld+json">${json(breadcrumbs)}</script>`;
+  return layout({
+    ...config,
+    content,
+    title: `${project.name} | ${profile.name} · Backend Developer`,
+    description: project.summary,
+    path,
+    active: "projetos",
+  });
+}
+
+export function notFoundPage(config) {
+  return layout({
+    ...config,
+    title: `Página não encontrada | ${profile.name}`,
+    noindex: true,
+    path: "404.html",
+    content: `<section class="not-found container"><p class="eyebrow">HTTP 404 · PÁGINA NÃO ENCONTRADA</p><span class="error-code" aria-hidden="true">404<span>_</span></span><h1>Essa rota não existe.</h1><p>O endereço pode ter mudado. Meus projetos e contatos continuam na página inicial.</p><a class="button button-primary" href="${config.base}">Voltar ao início ${icon("arrow")}</a></section>`,
+  });
+}
