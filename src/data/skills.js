@@ -1,5 +1,3 @@
-// As categorias incluem experiência profissional, projetos e conhecimentos
-// informados pelo autor. Não representam níveis ou anos de experiência.
 export const skills = [
   {
     name: "Java & Backend",
@@ -17,42 +15,50 @@ export const skills = [
     primary: true,
   },
   {
-    name: "Dados & Infraestrutura",
-    description: "Armazenamento, ambientes e entrega de aplicações.",
-    technologies: [
-      "PostgreSQL",
-      "MySQL",
-      "MongoDB",
-      "Docker",
-      "Linux",
-      "Git",
-      "Deploy",
-    ],
+    name: "Banco de dados",
+    description: "Modelagem, persistência e manipulação de dados.",
+    technologies: ["PostgreSQL", "MySQL", "MongoDB"],
     primary: false,
   },
   {
-    name: "Qualidade & Arquitetura",
-    description: "Testes, contratos de API e comunicação entre serviços.",
+    name: "Testes e qualidade",
+    description: "Testes e princípios para organizar e manter aplicações.",
+    technologies: ["JUnit", "Mockito", "SOLID", "Clean Architecture"],
+    primary: false,
+  },
+  {
+    name: "Infraestrutura",
+    description: "Ambientes, publicação e manutenção em produção.",
+    technologies: ["Docker", "Linux", "Git", "Coolify", "Deploy", "Hostinger"],
+    primary: false,
+  },
+  {
+    name: "Experiência complementar",
+    description: "Tecnologias utilizadas no trabalho com web e mobile.",
+    technologies: ["Kotlin", "PHP", "Laravel", "Flutter", "Dart", "Delphi"],
+    primary: false,
+  },
+  {
+    name: "Outras experiências backend",
+    description: "Ecossistemas utilizados na minha trajetória profissional.",
+    technologies: ["Python", "Django", "Go", "Gin"],
+    primary: false,
+  },
+  {
+    name: "Mensageria",
+    description: "Estudo de brokers e comunicação por mensagens.",
+    technologies: ["RabbitMQ"],
+    primary: false,
+  },
+  {
+    name: "Ecossistema Java",
+    description: "Ferramentas utilizadas nos projetos Java.",
     technologies: [
-      "JUnit",
-      "Mockito",
+      "Flyway",
+      "MapStruct",
       "Swagger / OpenAPI",
-      "RabbitMQ",
+      "HATEOAS",
       "Spring Cloud",
-      "SOLID",
-    ],
-    primary: false,
-  },
-  {
-    name: "Outros ecossistemas",
-    description:
-      "Experiência e conhecimentos que complementam minha base em backend.",
-    technologies: [
-      "PHP / Laravel",
-      "Python / Django",
-      "Go / Gin",
-      "Flutter / Dart",
-      "Kotlin",
     ],
     primary: false,
   },

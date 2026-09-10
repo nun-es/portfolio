@@ -1,3 +1,4 @@
+import { projects } from "../../src/data/projects.js";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -9,13 +10,13 @@ test("idioma e tema persistem de forma independente entre páginas", async ({
   await page.goto("/");
   await page.getByRole("button", { name: "English", exact: true }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.locator("h1")).toContainText("Focused on backend.");
+  await expect(page.locator("h1")).toContainText("Software Developer");
   await expect(
     page.getByRole("button", { name: "English", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     "content",
-    /Software developer with professional/,
+    /software developer with professional/,
   );
   await page.getByRole("button", { name: "Copy email" }).click();
   await expect(page.getByRole("status")).toHaveText("Email copied!");
@@ -49,9 +50,7 @@ test("inglês mantém acessibilidade e layout em todas as páginas", async ({
   );
   for (const route of [
     "/",
-    "/projetos/task-manager/",
-    "/projetos/rent-api/",
-    "/projetos/coffee-api/",
+    ...projects.map(({ slug }) => `/projetos/${slug}/`),
     "/missing/",
   ]) {
     await page.goto(route);
@@ -98,7 +97,7 @@ test("tradução funciona sem storage e preserva o teclado", async ({
     await expect(page.getByRole("button", { name: "Open menu" })).toBeFocused();
   }
   await page.getByRole("button", { name: "Português", exact: true }).click();
-  await expect(page.locator("h1")).toContainText("Foco em backend.");
+  await expect(page.locator("h1")).toContainText("Software Developer");
 });
 
 test("falha no download mantém português e permite tentar novamente", async ({

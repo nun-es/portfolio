@@ -1,11 +1,8 @@
+import { projects } from "../../src/data/projects.js";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const projectRoutes = [
-  "/projetos/task-manager/",
-  "/projetos/rent-api/",
-  "/projetos/coffee-api/",
-];
+const projectRoutes = projects.map(({ slug }) => `/projetos/${slug}/`);
 
 test("o preview serve assets e diretórios sem expor arquivos fora da publicação", async ({
   request,

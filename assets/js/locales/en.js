@@ -1,5 +1,3 @@
-// Source-based English catalog. Keep keys aligned with the Portuguese copy.
-// Product names, company names, code identifiers and screenshots stay original.
 export default {
   Idioma: "Language",
   "(abre em nova aba)": "(opens in a new tab)",
@@ -10,23 +8,12 @@ export default {
   Experiência: "Experience",
   Sobre: "About",
   "Vamos conversar": "Let's talk",
-  "Ativar tema escuro": "Switch to dark mode",
   "Ativar tema claro": "Switch to light mode",
+  "Ativar tema escuro": "Switch to dark mode",
   "Abrir menu": "Open menu",
   "Fechar menu": "Close menu",
-  "Experiência em software.": "Experience in software.",
-  "Foco em backend.": "Focused on backend.",
-  "Sou Igor Nunes, desenvolvedor com experiência profissional em aplicações web e mobile. Hoje, meu foco é":
-    "I'm Igor Nunes, a software developer with professional experience in web and mobile applications. Today, I focus on",
-  "Backend com Java e Spring Boot": "backend with Java and Spring Boot",
-  ": APIs, regras de negócio e sistemas bem estruturados.":
-    ": APIs, business logic and well-structured systems.",
-  "Explorar projetos": "Explore projects",
   "Conheça minha experiência": "Explore my experience",
-  "Crato, Ceará · Brasil": "Crato, Ceará · Brazil",
   "Foco técnico": "Technical focus",
-  "Ir para projetos": "Go to projects",
-  "Continue explorando": "Keep exploring",
   "uma requisição, várias responsabilidades":
     "one request, several responsibilities",
   "APIs · validação · regras de negócio": "APIs · validation · business logic",
@@ -56,8 +43,6 @@ export default {
     "JWT authentication and user-specific access",
   "Testes, migrações e ambiente Docker":
     "Tests, migrations and a Docker environment",
-  "Modelagem do ciclo de locação: proprietários, inquilinos, imóveis, contratos e geração de parcelas mensais.":
-    "Modeling the rental lifecycle: owners, tenants, properties, contracts and monthly payment generation.",
   "Uma API Java para usuários, catálogo de cafés e compras, com regras de saldo, quantidade e estoque.":
     "A Java API for users, a coffee catalog and purchases, with rules for balances, quantities and stock.",
   "Interface do Task Manager com lista de tarefas, filtros por situação e categorias.":
@@ -72,26 +57,7 @@ export default {
   "ao deploy.": "to deployment.",
   "Experiência em diferentes camadas do desenvolvimento, aplicada ao meu caminho em backend.":
     "Experience across different application layers, applied to my path in backend development.",
-  "Desenvolvedor Full Stack · Web e Mobile":
-    "Full-stack Developer · Web and Mobile",
-  "Desenvolvimento e manutenção de aplicações, da interface às regras de negócio e à publicação em produção.":
-    "Application development and maintenance, from interfaces and business logic to production deployment.",
-  "Aplicações web com PHP e Laravel e mobile com Flutter e Dart.":
-    "Web applications with PHP and Laravel, and mobile applications with Flutter and Dart.",
-  "APIs REST, integrações entre sistemas e acesso a dados com SQL e MySQL.":
-    "REST APIs, system integrations and data access with SQL and MySQL.",
-  "Evolução de sistemas em Delphi e uso de Git, Docker e Linux na entrega e manutenção de aplicações.":
-    "Maintenance and evolution of Delphi systems, using Git, Docker and Linux for application delivery and upkeep.",
   "Desenvolvedor Web": "Web Developer",
-  "Desenvolvimento de sistemas com diferentes domínios de negócio e tecnologias de backend.":
-    "Developing systems across different business domains and backend technologies.",
-  "Contribuição em um sistema de gestão de estágios com Python e Django.":
-    "Contributed to an internship management system built with Python and Django.",
-  "Desenvolvimento de endpoints para um projeto de doação e descarte de medicamentos com Go e Gin.":
-    "Developed endpoints for a medicine donation and disposal project using Go and Gin.",
-  "Implementação de regras de negócio, APIs, integrações e acesso a bancos de dados.":
-    "Implemented business logic, APIs, integrations and database access.",
-  "Bancos de dados": "Databases",
   "STACK & ENGENHARIA": "STACK & ENGINEERING",
   "Ferramentas com contexto.": "Tools in context.",
   "Meu foco atual e as tecnologias que fazem parte da minha experiência e formação.":
@@ -100,29 +66,11 @@ export default {
   "Meu foco profissional: APIs, regras de negócio e persistência.":
     "My professional focus: APIs, business logic and persistence.",
   "construir · testar · evoluir": "build · test · improve",
-  "Dados & Infraestrutura": "Data & Infrastructure",
-  "Armazenamento, ambientes e entrega de aplicações.":
-    "Storage, environments and application delivery.",
   Deploy: "Deployment",
-  "Qualidade & Arquitetura": "Quality & Architecture",
-  "Testes, contratos de API e comunicação entre serviços.":
-    "Testing, API contracts and communication between services.",
-  "Outros ecossistemas": "Other ecosystems",
-  "Experiência e conhecimentos que complementam minha base em backend.":
-    "Experience and skills that complement my backend foundation.",
-  "SOBRE & FORMAÇÃO": "ABOUT & EDUCATION",
   "Uma visão ampla.": "A broad perspective.",
   "Uma direção clara.": "A clear direction.",
-  "Sou Igor, desenvolvedor de software em Crato, no Ceará. Minha experiência com web e mobile me colocou em contato com diferentes partes de uma aplicação: interfaces, APIs, integrações, bancos de dados e infraestrutura.":
-    "I'm Igor, a software developer based in Crato, Ceará, Brazil. My experience in web and mobile development has involved different parts of an application: interfaces, APIs, integrations, databases and infrastructure.",
-  "É essa visão do conjunto que levo para minha especialização em Java e Spring Boot, com atenção à organização do código, aos testes e às decisões que tornam um sistema mais fácil de manter.":
-    "I bring that broader perspective to my specialization in Java and Spring Boot, paying attention to code organization, testing and decisions that make systems easier to maintain.",
   "Mais sobre minha trajetória": "More about my background",
   "FORMAÇÃO ACADÊMICA": "EDUCATION",
-  "Sistemas de Informação": "Information Systems",
-  "2º lugar na competição interna da UniFAP":
-    "2nd place in UniFAP's internal competition",
-  "Cursos e formação complementar": "Courses and additional training",
   "Microsserviços com Spring Cloud": "Microservices with Spring Cloud",
   "Java completo · Orientação a objetos e projetos":
     "Complete Java · Object-oriented programming and projects",
@@ -138,11 +86,7 @@ export default {
   "E-mail copiado!": "Email copied!",
   "Não foi possível copiar automaticamente. Selecione e copie o e-mail acima.":
     "Automatic copying was unavailable. Select and copy the email address above.",
-  "Software Developer · Crato, Ceará · Brasil":
-    "Software Developer · Crato, Ceará · Brazil",
   "Voltar ao topo": "Back to top",
-  "Desenvolvedor com experiência profissional em aplicações web e mobile. Meu foco é backend com Java e Spring Boot: APIs REST, regras de negócio, bancos de dados e entrega de aplicações com Docker.":
-    "Software developer with professional web and mobile experience, focused on Java and Spring Boot backend development: REST APIs, business logic, databases and application delivery with Docker.",
   "Igor Nunes — Software Developer. Backend com Java e Spring Boot.":
     "Igor Nunes — Software Developer. Backend with Java and Spring Boot.",
   Localização: "Breadcrumbs",
@@ -271,4 +215,176 @@ export default {
     "The address may have changed. You can still find my projects and contact details on the home page.",
   "Voltar ao início": "Back to home",
   "Página não encontrada | Igor Nunes": "Page not found | Igor Nunes",
+  "Ceará, Brasil": "Ceará, Brazil",
+  "Desenvolvedor de software com experiência na construção e manutenção de aplicações web e mobile, APIs, integrações, bancos de dados e infraestrutura. Atualmente direciono minha carreira para Backend com Java e Spring Boot.":
+    "Software developer with professional experience building and maintaining web and mobile applications, APIs, integrations, databases and infrastructure. I am currently focusing my career on backend development with Java and Spring Boot.",
+  "Portfólio de Igor Nunes, desenvolvedor de software com experiência em aplicações web, mobile e backend, com foco em Java, Spring Boot, REST APIs, SQL e Docker.":
+    "Portfolio of Igor Nunes, a software developer with professional experience in web, mobile and backend applications, focused on Java, Spring Boot, REST APIs, SQL and Docker.",
+  "Atuo em diferentes etapas do desenvolvimento de software: interfaces, regras de negócio, APIs, integrações, persistência de dados e infraestrutura. Hoje, trabalho com Java, Kotlin, PHP/Laravel, Flutter/Dart e, pontualmente, Delphi em soluções utilizadas em ambiente real.":
+    "I work across different stages of software development: interfaces, business logic, APIs, integrations, data persistence and infrastructure. Today, I use Java, Kotlin, PHP/Laravel, Flutter/Dart and, occasionally, Delphi in applications used in real environments.",
+  "Direciono minha carreira para backend com Java e Spring Boot, aprofundando APIs REST, SQL, PostgreSQL, MySQL, MongoDB, arquitetura, testes, SOLID e Clean Architecture. Meus projetos próprios aplicam esse foco em modelagem de domínio e construção de APIs.":
+    "I am focusing my career on backend development with Java and Spring Boot, deepening my knowledge of REST APIs, SQL, PostgreSQL, MySQL, MongoDB, architecture, testing, SOLID and Clean Architecture. My personal projects apply this focus to domain modeling and API development.",
+  "Também acompanho aplicações até a produção: containerização com Docker, servidores Linux, deploy e manutenção com Coolify e hospedagem na Hostinger.":
+    "I also work on applications through to production: Docker containers, Linux servers, deployment and maintenance with Coolify and Hostinger hosting.",
+  "Juazeiro do Norte, Ceará, Brasil": "Juazeiro do Norte, Ceará, Brazil",
+  "Desenvolvedor Full Stack Mobile e Web":
+    "Full-stack Mobile and Web Developer",
+  "Tempo integral": "Full-time",
+  "Dezembro de 2025 — Atual": "December 2025 — Present",
+  Presencial: "On-site",
+  "Desenvolvimento e manutenção de aplicações web e mobile, das funcionalidades e regras de negócio às integrações, APIs, bancos de dados e deploy em produção.":
+    "Development and maintenance of web and mobile applications, from features and business logic to integrations, APIs, databases and production deployment.",
+  "Aplicações com Java, Kotlin, PHP/Laravel e Flutter/Dart, além de manutenção pontual de sistemas em Delphi.":
+    "Applications using Java, Kotlin, PHP/Laravel and Flutter/Dart, alongside occasional maintenance of Delphi systems.",
+  "Backend, APIs REST e integração entre sistemas, com regras de negócio e persistência em SQL e MySQL.":
+    "Backend development, REST APIs and system integration, with business logic and SQL/MySQL persistence.",
+  "Desenvolvimento mobile com Flutter e Kotlin e integração das aplicações com serviços e APIs.":
+    "Mobile development with Flutter and Kotlin, integrating applications with services and APIs.",
+  "Organização de código, testes, SOLID e Clean Architecture na evolução e manutenção das aplicações.":
+    "Code organization, testing, SOLID and Clean Architecture in application maintenance and evolution.",
+  "Docker, ambientes Linux, Coolify e Hostinger para deploy e manutenção em produção.":
+    "Docker, Linux environments, Coolify and Hostinger for deployment and production maintenance.",
+  Estágio: "Internship",
+  "Novembro de 2024 — Dezembro de 2025": "November 2024 — December 2025",
+  "Desenvolvimento de software para problemas reais no ambiente acadêmico e social, com atuação em diferentes ecossistemas de backend.":
+    "Software development for real problems in academic and social settings, working with different backend ecosystems.",
+  "Sistema de gestão de estágios com backend em Python e Django.":
+    "Internship management system with a Python and Django backend.",
+  "APIs REST com Go e Gin para gestão de doações e descartes de medicamentos.":
+    "REST APIs with Go and Gin for managing medicine donations and disposal.",
+  "Endpoints, regras de negócio, integração entre componentes e persistência de dados com PostgreSQL e MongoDB.":
+    "Endpoints, business logic, component integration and data persistence with PostgreSQL and MongoDB.",
+  "Organização do código e evolução e manutenção das aplicações.":
+    "Code organization and application maintenance and evolution.",
+  "Suporte Técnico": "Technical Support",
+  "Agosto de 2023 — Dezembro de 2023": "August 2023 — December 2023",
+  "Suporte técnico e manutenção de equipamentos, incluindo clonagem de HDs, manutenção de câmeras e testes de funcionamento para verificar qualidade e desempenho.":
+    "Technical support and equipment maintenance, including hard drive cloning, camera maintenance and functional testing to check quality and performance.",
+  "Tecnólogo em Análise e Desenvolvimento de Sistemas":
+    "Degree in Systems Analysis and Development",
+  "Janeiro de 2024 — Dezembro de 2026": "January 2024 — December 2026",
+  "Formação em desenvolvimento e engenharia de software, bancos de dados e backend. Projetos com Java, Spring Boot, SQL e PostgreSQL aplicam APIs REST, orientação a objetos, arquitetura e testes.":
+    "Studies in software development and engineering, databases and backend development. Projects with Java, Spring Boot, SQL and PostgreSQL apply REST APIs, object-oriented programming, architecture and testing.",
+  "Formação em Tecnologia da Informação / Informática":
+    "Education in Information Technology / Computing",
+  "Janeiro de 2020 — Dezembro de 2023": "January 2020 — December 2023",
+  "Conhecimentos práticos de programação, redes de computadores, manutenção de computadores e tecnologia da informação.":
+    "Practical knowledge of programming, computer networks, computer maintenance and information technology.",
+  "Flutter · Dominando testes de integração":
+    "Flutter · Mastering integration testing",
+  "2º lugar na competição interna da UNIFAP":
+    "2nd place in UNIFAP's internal competition",
+  "Conquista acadêmica": "Academic achievement",
+  "Reconhecimento em uma competição interna da universidade.":
+    "Recognition in an internal university competition.",
+  "Workshop de Linux · NexTI UniFAP": "Linux Workshop · NexTI UniFAP",
+  "Conhecimento compartilhado": "Knowledge sharing",
+  "Workshop ministrado sobre Linux e suas distribuições, software livre, uso no mercado de tecnologia e em servidores, além de comandos essenciais de terminal.":
+    "Delivered a workshop covering Linux and its distributions, free software, its use in the technology industry and servers, and essential terminal commands.",
+  "Trabalhou comigo na mesma equipe": "Worked with me on the same team",
+  "Igor é um desenvolvedor excepcional! Suas habilidades vão além da programação, se estendendo também para organização de projetos e dinâmica em equipe.":
+    "Igor is an exceptional developer! His skills go beyond programming, extending to project organization and team dynamics.",
+  "Banco de dados": "Databases",
+  "Modelagem, persistência e manipulação de dados.":
+    "Data modeling, persistence and manipulation.",
+  "Testes e qualidade": "Testing and quality",
+  "Testes e princípios para organizar e manter aplicações.":
+    "Testing and principles for organizing and maintaining applications.",
+  Infraestrutura: "Infrastructure",
+  "Ambientes, publicação e manutenção em produção.":
+    "Environments, deployment and production maintenance.",
+  "Experiência complementar": "Complementary experience",
+  "Tecnologias utilizadas no trabalho com web e mobile.":
+    "Technologies used in professional web and mobile development.",
+  "Outras experiências backend": "Other backend experience",
+  "Ecossistemas utilizados na minha trajetória profissional.":
+    "Ecosystems used throughout my professional experience.",
+  Mensageria: "Messaging",
+  "Estudo de brokers e comunicação por mensagens.":
+    "Study of brokers and message-based communication.",
+  "Ecossistema Java": "Java ecosystem",
+  "Ferramentas utilizadas nos projetos Java.": "Tools used in Java projects.",
+  "API de Gestão de Aluguéis": "Rental Management API",
+  "Projeto pessoal · Backend": "Personal project · Backend",
+  "API Java com Spring Boot para o ciclo de locação: proprietários, inquilinos, imóveis, contratos, pagamentos mensais e autorização por papéis.":
+    "A Java and Spring Boot API for the rental lifecycle: owners, tenants, properties, contracts, monthly payments and role-based authorization.",
+  "Contratos, pagamentos e estados do ciclo de locação":
+    "Contracts, payments and rental lifecycle states",
+  "Autorização por papéis e validações de negócio":
+    "Role-based authorization and business validation",
+  "Autenticação baseada em papéis e autorização das operações.":
+    "Role-based authentication and operation authorization.",
+  "Estados do ciclo de locação, como ativos, expirados, pagos, vencidos e cancelados.":
+    "Rental lifecycle states, including active, expired, paid, overdue and canceled.",
+  "Segurança e regras de acesso": "Security and access rules",
+  "Autenticação baseada em papéis e validações das regras de negócio organizam o acesso às operações do ciclo de locação.":
+    "Role-based authentication and business rule validation organize access to rental lifecycle operations.",
+  "Projeto pessoal · Full Stack": "Personal project · Full Stack",
+  "Julho de 2025 — Agosto de 2025": "July 2025 — August 2025",
+  "Streak de produtividade para acompanhar a continuidade do uso.":
+    "Productivity streak to track consistent use.",
+  "Estudo de mensageria": "Messaging study",
+  "Projeto de estudo técnico": "Technical study project",
+  "Exploração prática do funcionamento de brokers como RabbitMQ, acompanhando uma mensagem do producer até o consumer.":
+    "A hands-on exploration of how brokers such as RabbitMQ work, following a message from producer to consumer.",
+  "Brokers de mensagens": "Message brokers",
+  Conceitos: "Concepts",
+  "Estudo técnico": "Technical study",
+  "Após um workshop de sistemas de mensageria na NexTI UniFAP, desenvolvi o MiniMQ para compreender, na prática, o funcionamento de brokers como RabbitMQ. O foco é entender o caminho das mensagens e a responsabilidade de cada componente.":
+    "After a messaging systems workshop at NexTI UniFAP, I developed MiniMQ to gain a practical understanding of brokers such as RabbitMQ. The focus is on understanding the message flow and each component’s responsibility.",
+  "Producers enviam mensagens para exchanges.":
+    "Producers send messages to exchanges.",
+  "Exchanges roteiam mensagens para queues.":
+    "Exchanges route messages to queues.",
+  "Queues armazenam mensagens para processamento por consumers.":
+    "Queues store messages for processing by consumers.",
+  "Envia mensagens": "Sends messages",
+  "Roteia mensagens": "Routes messages",
+  "Armazena mensagens": "Stores messages",
+  "Processa mensagens": "Processes messages",
+  "Fluxo de mensagens": "Message flow",
+  "O estudo acompanha a responsabilidade de cada etapa, do envio ao processamento.":
+    "The study follows each stage’s responsibility, from sending to processing.",
+  "Avaliação de Projetos Integradores": "Integrative Project Assessment",
+  "Avaliação digital": "Digital assessment",
+  "Projeto acadêmico": "Academic project",
+  "Solução para digitalizar a avaliação de Projetos Integradores dos cursos de ADS e Sistemas de Informação por meio de QR Code.":
+    "A solution to digitize Integrative Project assessments for Systems Analysis and Development and Information Systems courses using QR codes.",
+  "A avaliação dos Projetos Integradores precisava de um processo mais ágil, transparente e digital. A solução permite que o avaliador escaneie um QR Code, acesse os critérios e registre a avaliação digitalmente.":
+    "Integrative Project assessment needed a faster, more transparent digital process. The solution lets an evaluator scan a QR code, access the criteria and record the assessment digitally.",
+  "Acesso aos critérios de avaliação por QR Code.":
+    "Access to assessment criteria through a QR code.",
+  "Avaliação digital com critérios de clareza, originalidade, impacto e execução.":
+    "Digital assessment using clarity, originality, impact and execution criteria.",
+  Avaliador: "Evaluator",
+  "Inicia a avaliação": "Starts the assessment",
+  "QR Code": "QR code",
+  "Acessa o formulário": "Opens the form",
+  Critérios: "Criteria",
+  "Clareza, originalidade, impacto e execução":
+    "Clarity, originality, impact and execution",
+  "Registra a avaliação": "Records the assessment",
+  "Fluxo da solução": "Solution workflow",
+  "A jornada do avaliador, do acesso aos critérios até a avaliação digital.":
+    "The evaluator’s journey, from accessing criteria to submitting a digital assessment.",
+  "Ver projetos": "View projects",
+  Contato: "Contact",
+  SOBRE: "ABOUT",
+  "DO DESENVOLVIMENTO À PRODUÇÃO": "FROM DEVELOPMENT TO PRODUCTION",
+  "Backend, mobile e infraestrutura.": "Backend, mobile and infrastructure.",
+  "Atuação atual": "Current role",
+  "Base técnica e formação.": "Technical foundations and education.",
+  "DESTAQUES & ATIVIDADES": "HIGHLIGHTS & ACTIVITIES",
+  "Além da implementação.": "Beyond implementation.",
+  "RECOMENDAÇÃO PROFISSIONAL": "PROFESSIONAL RECOMMENDATION",
+  "Ver perfil no LinkedIn": "View LinkedIn profile",
+  "Cursos e certificações": "Courses and certifications",
+  "Software Developer · Ceará, Brasil": "Software Developer · Ceará, Brazil",
+  "Responsabilidades no código de API de Gestão de Aluguéis":
+    "Code responsibilities in Rental Management API",
+  "API DE GESTÃO DE ALUGUÉIS": "RENTAL MANAGEMENT API",
+  "API de Gestão de Aluguéis | Igor Nunes · Backend Developer":
+    "Rental Management API | Igor Nunes · Backend Developer",
+  "Avaliação de Projetos Integradores | Igor Nunes · Backend Developer":
+    "Integrative Project Assessment | Igor Nunes · Backend Developer",
 };
