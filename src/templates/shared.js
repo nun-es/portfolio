@@ -34,8 +34,10 @@ const paths = {
 };
 export const icon = (name, className = "") =>
   `<svg class="icon ${className}" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.code}</svg>`;
-export const tags = (items) =>
-  `<ul class="tags" aria-label="Tecnologias">${items.map((item) => `<li>${escape(item)}</li>`).join("")}</ul>`;
+export const tags = (items, label = "Tecnologias") =>
+  items.length
+    ? `<ul class="tags" aria-label="${escape(label)}">${items.map((item) => `<li>${escape(item)}</li>`).join("")}</ul>`
+    : "";
 export const externalLink = (url, label, className = "text-link") =>
   `<a class="${className}" href="${escape(url)}" target="_blank" rel="noopener noreferrer">${escape(label)}${icon("external")}<span class="sr-only"> (abre em nova aba)</span></a>`;
 export const sectionHeading = (number, eyebrow, title, description = "") =>
@@ -69,16 +71,14 @@ export function layout({
     ],
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Crato",
-      addressRegion: "Ceará",
-      addressCountry: "BR",
+      ...profile.address,
     },
   };
   const nav = [
-    ["projetos", "Projetos"],
-    ["experiencia", "Experiência"],
-    ["competencias", "Stack"],
     ["sobre", "Sobre"],
+    ["experiencia", "Experiência"],
+    ["projetos", "Projetos"],
+    ["competencias", "Stack"],
   ];
   return `<!doctype html>
 <html lang="pt-BR">

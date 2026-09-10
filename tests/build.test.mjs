@@ -1,3 +1,4 @@
+import { projects } from "../src/data/projects.js";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import {
@@ -14,12 +15,7 @@ import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const routes = [
-  "",
-  "projetos/task-manager/",
-  "projetos/rent-api/",
-  "projetos/coffee-api/",
-];
+const routes = ["", ...projects.map(({ slug }) => `projetos/${slug}/`)];
 
 describe("Proteção do diretório de publicação", () => {
   let temporary;
@@ -144,6 +140,43 @@ for (const siteUrl of [
       );
       assert.match(pages.get(""), /Java/);
       assert.match(pages.get(""), /Spring Boot/);
+    });
+
+    it("publica o perfil confirmado e preserva a prioridade do conteúdo", () => {
+      const home = pages.get("");
+      assert.match(home, /linkedin.com\/in\/igorn-unes/);
+      assert.match(home, /Tecnólogo em Análise e Desenvolvimento de Sistemas/);
+      assert.match(home, /Dezembro de 2025 — Atual/);
+      assert.match(home, /Mobit Tecnologia/);
+      assert.match(home, /Caio Tarso Alencar Piancó/);
+      assert.doesNotMatch(
+        home,
+        /Crato|Buscando inserção no mercado|Disponível para estágio/,
+      );
+      const sections = [
+        "sobre",
+        "experiencia",
+        "projetos",
+        "competencias",
+        "formacao",
+        "destaques",
+        "contato",
+      ];
+      const positions = sections.map((id) => home.indexOf(`id="${id}"`));
+      assert.ok(
+        positions.every(
+          (position, index) =>
+            position >= 0 && (!index || position > positions[index - 1]),
+        ),
+      );
+      for (const slug of ["minimq", "avaliacao-projetos-integradores"]) {
+        const html = pages.get(`projetos/${slug}/`);
+        assert.doesNotMatch(
+          html,
+          /github.com\/nun-es\/(?:minimq|avaliacao-projetos-integradores)/,
+        );
+        assert.doesNotMatch(html, /id="decisoes"|id="qualidade"/);
+      }
     });
 
     it("gera links, imagens e fragmentos internos que apontam para destinos existentes", async () => {

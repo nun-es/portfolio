@@ -2,7 +2,7 @@
 
 Portfólio profissional com foco em backend Java e Spring Boot, disponível em **https://portfolio-cm5v.vercel.app/**.
 
-A interface usa HTML estático, CSS e JavaScript nativo. Um pequeno gerador em Node.js monta a Home, três páginas de projetos e a página 404 a partir dos dados em `src/data/`. O navegador não precisa de framework, chamadas ao GitHub ou JavaScript para acessar o conteúdo principal.
+A interface usa HTML estático, CSS e JavaScript nativo. Um pequeno gerador em Node.js monta a Home, cinco páginas de projetos e a página 404 a partir dos dados em `src/data/`. O navegador não precisa de framework, chamadas ao GitHub ou JavaScript para acessar o conteúdo principal.
 
 ## Executar localmente
 
@@ -50,7 +50,7 @@ tests/
 
 ## Atualizar o conteúdo
 
-Edite `src/data/profile.js` para atualizar perfil, contato, textos da apresentação, experiência, cursos ou formação. Sem datas de emprego confirmadas, as experiências são apresentadas sem períodos ou alegação de vínculo atual.
+Edite `src/data/profile.js` para atualizar perfil, contato, textos da apresentação, experiência, cursos ou formação. Experiências, períodos, vínculo atual, formação, atividades e recomendação refletem os dados confirmados pelo autor em setembro de 2026. Formação é uma lista; não se presume conclusão antes da data informada.
 
 Para adicionar um projeto, inclua um objeto em `src/data/projects.js`. O tipo `Project`, documentado com JSDoc nesse arquivo, descreve os campos. O build cria a página, os links e a entrada no sitemap automaticamente.
 
@@ -119,4 +119,4 @@ As traduções ficam em `assets/js/locales/en.js`, usando o texto original em po
 
 ## Próximas atualizações de conteúdo
 
-Vale acrescentar um currículo PDF atualizado, períodos das experiências e links verificáveis de certificados quando esses dados estiverem disponíveis. Novas demonstrações, resultados e decisões dos projetos devem ser adicionados com evidências ou informações do autor.
+Vale acrescentar um currículo PDF atualizado, links verificáveis de certificados e repositórios do MiniMQ e da avaliação acadêmica quando esses dados estiverem disponíveis. Novas demonstrações, resultados e decisões dos projetos devem ser adicionados com evidências ou informações do autor.

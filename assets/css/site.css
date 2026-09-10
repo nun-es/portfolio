@@ -2563,3 +2563,260 @@ main:focus {
     display: none;
   }
 }
+
+/* Professional profile: chronology, delivery and complementary activities. */
+.hero-headline {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--accent);
+  margin: 0 0 20px;
+  max-width: 540px;
+  font-weight: 500;
+}
+.hero-socials {
+  display: flex;
+  gap: 24px;
+  margin-top: 20px;
+}
+.delivery-note {
+  align-self: center;
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.delivery-note > .icon {
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+.delivery-note > .eyebrow {
+  font-size: 0.6rem;
+  color: var(--muted);
+  margin-bottom: 15px;
+}
+.delivery-note h3 {
+  font-size: 1.5rem;
+  line-height: 1.3;
+  margin-bottom: 18px;
+}
+.delivery-note > p:not(.eyebrow) {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 24px;
+}
+.experience-company {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.experience-company .company-name {
+  margin: 0;
+}
+.current-label {
+  font: 400 0.64rem var(--mono);
+  padding: 5px 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 4px;
+  white-space: nowrap;
+}
+.experience-current .experience-marker {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+.experience-period {
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: var(--accent);
+}
+.experience-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 17px;
+}
+.experience-compact h3 {
+  font-size: 1.15rem;
+}
+.project-kind,
+.project-period {
+  font-size: 0.72rem !important;
+  line-height: 1.65;
+  color: var(--accent) !important;
+  margin-bottom: 12px !important;
+}
+.project-period {
+  color: var(--muted) !important;
+}
+.primary-skill {
+  align-self: start;
+}
+.skills-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 25px;
+}
+.skill-group,
+.skill-group:first-child,
+.skill-group:last-child {
+  padding: 20px 0 20px 30px;
+  border-bottom: 1px solid var(--border);
+}
+.skill-index,
+.skill-group:first-child .skill-index {
+  top: 24px;
+}
+.education-grid,
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.education-block {
+  margin-top: 0;
+}
+.education-block > .eyebrow {
+  color: var(--accent);
+  margin-bottom: 17px;
+}
+.education-block h3 {
+  font-size: 1.4rem;
+  line-height: 1.3;
+}
+.education-block .education-period {
+  margin-block: 14px;
+}
+.education-block > p:not(.eyebrow) {
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+.trajectory-section {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+.activity-item {
+  padding: 24px 0;
+  border-block: 1px solid var(--border);
+}
+.activity-item .eyebrow {
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.activity-item h3 {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  margin-bottom: 13px;
+}
+.activity-item > p:last-child {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.8;
+  max-width: 470px;
+}
+.recommendation {
+  padding: 34px;
+  margin-top: 40px;
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+}
+.recommendation > .eyebrow {
+  color: var(--accent);
+}
+.recommendation blockquote {
+  margin: 22px 0;
+  font-size: clamp(1.1rem, 2vw, 1.5rem);
+  line-height: 1.65;
+  max-width: 860px;
+  letter-spacing: -0.015em;
+}
+.recommendation figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.8rem;
+}
+.recommendation figcaption > span {
+  color: var(--text);
+}
+.recommendation .text-link {
+  margin-top: 12px;
+  font-size: 0.75rem;
+}
+.trajectory-section .courses {
+  margin-top: 35px;
+}
+.trajectory-section .courses summary {
+  font-size: 1rem;
+}
+.trajectory-section .courses ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 28px;
+}
+@media (max-width: 900px) {
+  .skills-layout {
+    grid-template-columns: 1fr;
+  }
+  .primary-skill h3 > span {
+    display: inline;
+  }
+  .primary-skill > p {
+    max-width: none;
+  }
+  .primary-skill h3 {
+    margin-block: 24px;
+  }
+  .primary-skill > .mono {
+    margin-top: 0;
+  }
+  .primary-skill .tags {
+    margin-bottom: 20px;
+  }
+}
+@media (max-width: 700px) {
+  .hero-headline {
+    font-size: 0.96rem;
+  }
+  .hero-socials .text-link {
+    min-height: 40px;
+  }
+  .delivery-note {
+    padding: 24px;
+  }
+  .education-grid,
+  .activity-grid,
+  .skills-grid,
+  .trajectory-section .courses ul {
+    grid-template-columns: 1fr;
+  }
+  .experience-company {
+    align-items: start;
+    flex-wrap: wrap;
+  }
+  .experience-period {
+    font-size: 0.8rem;
+  }
+  .experience-meta {
+    font-size: 0.69rem;
+  }
+  .current-label {
+    font-size: 0.58rem;
+  }
+  .recommendation {
+    padding: 24px;
+  }
+  .education-block h3 {
+    font-size: 1.25rem;
+  }
+  .activity-grid {
+    gap: 20px;
+  }
+  .skill-group .tags li {
+    font-size: 0.64rem;
+  }
+}
