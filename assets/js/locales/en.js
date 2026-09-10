@@ -281,9 +281,6 @@ export default {
   "Conhecimento compartilhado": "Knowledge sharing",
   "Workshop ministrado sobre Linux e suas distribuições, software livre, uso no mercado de tecnologia e em servidores, além de comandos essenciais de terminal.":
     "Delivered a workshop covering Linux and its distributions, free software, its use in the technology industry and servers, and essential terminal commands.",
-  "Trabalhou comigo na mesma equipe": "Worked with me on the same team",
-  "Igor é um desenvolvedor excepcional! Suas habilidades vão além da programação, se estendendo também para organização de projetos e dinâmica em equipe.":
-    "Igor is an exceptional developer! His skills go beyond programming, extending to project organization and team dynamics.",
   "Banco de dados": "Databases",
   "Modelagem, persistência e manipulação de dados.":
     "Data modeling, persistence and manipulation.",
@@ -376,8 +373,6 @@ export default {
   "Base técnica e formação.": "Technical foundations and education.",
   "DESTAQUES & ATIVIDADES": "HIGHLIGHTS & ACTIVITIES",
   "Além da implementação.": "Beyond implementation.",
-  "RECOMENDAÇÃO PROFISSIONAL": "PROFESSIONAL RECOMMENDATION",
-  "Ver perfil no LinkedIn": "View LinkedIn profile",
   "Cursos e certificações": "Courses and certifications",
   "Software Developer · Ceará, Brasil": "Software Developer · Ceará, Brazil",
   "Responsabilidades no código de API de Gestão de Aluguéis":

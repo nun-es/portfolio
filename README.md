@@ -50,7 +50,7 @@ tests/
 
 ## Atualizar o conteúdo
 
-Edite `src/data/profile.js` para atualizar perfil, contato, textos da apresentação, experiência, cursos ou formação. Experiências, períodos, vínculo atual, formação, atividades e recomendação refletem os dados confirmados pelo autor em setembro de 2026. Formação é uma lista; não se presume conclusão antes da data informada.
+Edite `src/data/profile.js` para atualizar perfil, contato, textos da apresentação, experiência, cursos ou formação. Experiências, períodos, vínculo atual, formação e atividades refletem os dados confirmados pelo autor em setembro de 2026. Formação é uma lista; não se presume conclusão antes da data informada.
 
 Para adicionar um projeto, inclua um objeto em `src/data/projects.js`. O tipo `Project`, documentado com JSDoc nesse arquivo, descreve os campos. O build cria a página, os links e a entrada no sitemap automaticamente.
 

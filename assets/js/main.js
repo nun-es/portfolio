@@ -10,7 +10,7 @@ function updateThemeLabel() {
     "aria-label",
     t(`Ativar tema ${dark ? "claro" : "escuro"}`),
   );
-  themeMeta.content = dark ? "#111a17" : "#f7f8f5";
+  themeMeta.content = dark ? "#111111" : "#fafafa";
 }
 
 themeButton.hidden = false;

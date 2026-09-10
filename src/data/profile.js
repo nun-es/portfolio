@@ -154,10 +154,3 @@ export const activities = [
       "Workshop ministrado sobre Linux e suas distribuições, software livre, uso no mercado de tecnologia e em servidores, além de comandos essenciais de terminal.",
   },
 ];
-
-export const recommendation = {
-  author: "Caio Tarso Alencar Piancó",
-  relationship: "Trabalhou comigo na mesma equipe",
-  quote:
-    "Igor é um desenvolvedor excepcional! Suas habilidades vão além da programação, se estendendo também para organização de projetos e dinâmica em equipe.",
-};

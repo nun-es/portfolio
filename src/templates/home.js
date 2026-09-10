@@ -4,7 +4,6 @@ import {
   education,
   courses,
   activities,
-  recommendation,
 } from "../data/profile.js";
 import { projects } from "../data/projects.js";
 import { skills } from "../data/skills.js";
@@ -97,7 +96,7 @@ function educationSection() {
 }
 
 function communitySection() {
-  return `<section class="section trajectory-section" id="destaques" aria-labelledby="highlights-title"><div class="container">${sectionHeading("06", "DESTAQUES & ATIVIDADES", '<span id="highlights-title">Além da implementação.</span>')}<div class="activity-grid">${activities.map((activity) => `<article class="activity-item"><p class="eyebrow">${escape(activity.label)}</p><h3>${escape(activity.title)}</h3><p>${escape(activity.description)}</p></article>`).join("")}</div><figure class="recommendation"><p class="eyebrow">RECOMENDAÇÃO PROFISSIONAL</p><blockquote><p>${escape(recommendation.quote)}</p></blockquote><figcaption><strong>${escape(recommendation.author)}</strong><span>${escape(recommendation.relationship)}</span>${externalLink(profile.linkedin, "Ver perfil no LinkedIn")}</figcaption></figure><details class="courses"><summary>Cursos e certificações<span aria-hidden="true">+</span></summary><ul>${courses.map((course) => `<li><strong>${escape(course.name)}</strong><span>${escape(course.provider)}</span></li>`).join("")}</ul></details></div></section>`;
+  return `<section class="section trajectory-section" id="destaques" aria-labelledby="highlights-title"><div class="container">${sectionHeading("06", "DESTAQUES & ATIVIDADES", '<span id="highlights-title">Além da implementação.</span>')}<div class="activity-grid">${activities.map((activity) => `<article class="activity-item"><p class="eyebrow">${escape(activity.label)}</p><h3>${escape(activity.title)}</h3><p>${escape(activity.description)}</p></article>`).join("")}</div><details class="courses"><summary>Cursos e certificações<span aria-hidden="true">+</span></summary><ul>${courses.map((course) => `<li><strong>${escape(course.name)}</strong><span>${escape(course.provider)}</span></li>`).join("")}</ul></details></div></section>`;
 }
 
 function contactSection() {

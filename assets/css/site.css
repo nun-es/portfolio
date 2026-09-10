@@ -15,18 +15,18 @@
 
 :root {
   color-scheme: light;
-  --bg: #f7f8f5;
+  --bg: #fafafa;
   --surface: #ffffff;
-  --surface-soft: #eef1ec;
-  --text: #202d27;
-  --muted: #647067;
-  --accent: #24654d;
-  --accent-strong: #194f3a;
-  --accent-soft: #e7eee6;
-  --border: #dce2da;
-  --dark: #1d342a;
-  --on-dark: #f3f6ef;
-  --dark-muted: #bccbc0;
+  --surface-soft: #f1f1f1;
+  --text: #202020;
+  --muted: #626262;
+  --accent: #333333;
+  --accent-strong: #171717;
+  --accent-soft: #ededed;
+  --border: #dddddd;
+  --dark: #171717;
+  --on-dark: #fafafa;
+  --dark-muted: #c7c7c7;
   --font: "DM Sans", Arial, sans-serif;
   --mono: "IBM Plex Mono", monospace;
   --radius: 12px;
@@ -34,18 +34,18 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #111a17;
-  --surface: #19241e;
-  --surface-soft: #1d2b23;
-  --text: #eaf0e8;
-  --muted: #a7b6aa;
-  --accent: #a4d8ae;
-  --accent-strong: #c1e8c3;
-  --accent-soft: #21392b;
-  --border: #344239;
-  --dark: #0b1410;
-  --on-dark: #f3f6ef;
-  --dark-muted: #bccbc0;
+  --bg: #111111;
+  --surface: #1c1c1c;
+  --surface-soft: #252525;
+  --text: #eeeeee;
+  --muted: #b3b3b3;
+  --accent: #dedede;
+  --accent-strong: #f5f5f5;
+  --accent-soft: #2b2b2b;
+  --border: #404040;
+  --dark: #0b0b0b;
+  --on-dark: #fafafa;
+  --dark-muted: #c7c7c7;
 }
 *,
 *::before,
@@ -115,7 +115,7 @@ h3 {
   background: var(--accent-strong);
 }
 [data-theme="dark"] ::selection {
-  color: #15291d;
+  color: #242424;
 }
 :focus-visible {
   outline: 3px solid var(--accent);
@@ -234,7 +234,7 @@ main:focus {
   background: var(--accent);
 }
 [data-theme="dark"] .button-primary {
-  color: #15291d;
+  color: #242424;
 }
 .button-secondary {
   border-color: var(--border);
@@ -300,7 +300,7 @@ main:focus {
   position: absolute;
   right: 5px;
   bottom: 4px;
-  color: #b6d1ad;
+  color: #c9c9c9;
 }
 .brand-dot {
   color: var(--accent);
@@ -524,16 +524,16 @@ main:focus {
   border-radius: 7px;
   color: var(--on-dark);
   background: var(--dark);
-  box-shadow: 0 9px 22px #16291b0b;
+  box-shadow: 0 9px 22px #2424240b;
 }
 .node-icon {
   display: grid;
   place-content: center;
   width: 42px;
   height: 46px;
-  border: 1px solid #526958;
+  border: 1px solid #636363;
   border-radius: 6px;
-  color: #c6dfba;
+  color: #d7d7d7;
 }
 .service-node .mono {
   display: block;
@@ -559,7 +559,7 @@ main:focus {
   right: 16px;
   width: 5px;
   height: 5px;
-  background: #b7d7a8;
+  background: #cdcdcd;
   border-radius: 50%;
 }
 .flow-branches {
@@ -763,13 +763,13 @@ main:focus {
   letter-spacing: 0.04em;
 }
 .browser-frame {
-  border: 1px solid #cbd3c1;
+  border: 1px solid #d0d0d0;
   border-radius: 7px;
   overflow: hidden;
-  box-shadow: 0 12px 22px #1b312d13;
+  box-shadow: 0 12px 22px #2c2c2c13;
   transform: rotate(-2deg);
   transition: transform 240ms ease;
-  background: #eef4e5;
+  background: #f2f2f2;
 }
 .project-featured:hover .browser-frame {
   transform: rotate(0);
@@ -778,15 +778,15 @@ main:focus {
   display: flex;
   gap: 25px;
   padding: 9px 11px;
-  background: #f9faf6;
-  border-bottom: 1px solid #d8ded0;
+  background: #f9f9f9;
+  border-bottom: 1px solid #dcdcdc;
   font-family: var(--mono);
   font-size: 0.45rem;
-  color: #66725c;
+  color: #6e6e6e;
 }
 .browser-bar > span:first-child {
   letter-spacing: 2px;
-  color: #aab59c;
+  color: #b1b1b1;
 }
 .browser-frame img {
   display: block;
@@ -1048,7 +1048,7 @@ main:focus {
 }
 .primary-skill .tags li {
   color: var(--dark-muted);
-  border-color: #496153;
+  border-color: #5b5b5b;
 }
 .primary-skill > p {
   font-size: 0.79rem;
@@ -1060,7 +1060,7 @@ main:focus {
 .primary-skill > .mono {
   padding-top: 23px;
   margin-top: auto;
-  border-top: 1px solid #496153;
+  border-top: 1px solid #5b5b5b;
   color: var(--dark-muted);
   font-size: 0.61rem;
 }
@@ -1245,14 +1245,14 @@ main:focus {
   margin-bottom: 22px;
 }
 .contact-layout .eyebrow > span:first-child {
-  color: #b7d7a8;
+  color: #cdcdcd;
 }
 .contact-layout h2 {
   font-size: clamp(2.5rem, 4vw, 3.5rem);
   margin-bottom: 20px;
 }
 .contact-layout h2 > span {
-  color: #c2d8b4;
+  color: #d1d1d1;
 }
 .contact-layout p:not(.eyebrow) {
   color: var(--dark-muted);
@@ -1264,7 +1264,7 @@ main:focus {
   flex-direction: column;
   gap: 17px;
   padding-bottom: 21px;
-  border-bottom: 1px solid #496153;
+  border-bottom: 1px solid #5b5b5b;
 }
 .contact-email .mono {
   color: var(--dark-muted);
@@ -1281,7 +1281,7 @@ main:focus {
   overflow-wrap: anywhere;
 }
 .contact-email:hover {
-  color: #c2d8b4;
+  color: #d1d1d1;
 }
 .contact-email .icon {
   width: 25px;
@@ -1307,10 +1307,10 @@ main:focus {
   font-size: 0.77rem;
 }
 .contact-section .text-link:hover {
-  color: #c2d8b4;
+  color: #d1d1d1;
 }
 .contact-section :focus-visible {
-  outline-color: #c2d8b4;
+  outline-color: #d1d1d1;
 }
 .site-footer {
   display: flex;
@@ -2523,7 +2523,7 @@ main:focus {
   }
   body {
     background: white;
-    color: #182a20;
+    color: #252525;
     font-size: 11pt;
   }
   .container {
@@ -2718,35 +2718,7 @@ main:focus {
   line-height: 1.8;
   max-width: 470px;
 }
-.recommendation {
-  padding: 34px;
-  margin-top: 40px;
-  background: var(--accent-soft);
-  border-radius: var(--radius);
-}
-.recommendation > .eyebrow {
-  color: var(--accent);
-}
-.recommendation blockquote {
-  margin: 22px 0;
-  font-size: clamp(1.1rem, 2vw, 1.5rem);
-  line-height: 1.65;
-  max-width: 860px;
-  letter-spacing: -0.015em;
-}
-.recommendation figcaption {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 0.8rem;
-}
-.recommendation figcaption > span {
-  color: var(--text);
-}
-.recommendation .text-link {
-  margin-top: 12px;
-  font-size: 0.75rem;
-}
+
 .trajectory-section .courses {
   margin-top: 35px;
 }
@@ -2807,9 +2779,7 @@ main:focus {
   .current-label {
     font-size: 0.58rem;
   }
-  .recommendation {
-    padding: 24px;
-  }
+
   .education-block h3 {
     font-size: 1.25rem;
   }

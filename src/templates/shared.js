@@ -89,7 +89,7 @@ export function layout({
   <meta name="description" content="${escape(description)}">
   <meta name="author" content="${escape(profile.name)}">
   <meta name="robots" content="${noindex ? "noindex, follow" : "index, follow"}">
-  <meta name="theme-color" content="#f7f8f5">
+  <meta name="theme-color" content="#fafafa">
   ${noindex ? "" : `<link rel="canonical" href="${escape(canonical)}">`}
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
@@ -107,7 +107,7 @@ export function layout({
   <meta name="twitter:image" content="${escape(new URL("assets/images/og-image.png", siteUrl).href)}">
   <link rel="icon" href="${base}assets/images/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="${base}assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <script>try{if(localStorage.getItem('portfolio-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#111a17'}}catch{}</script>
+  <script>try{if(localStorage.getItem('portfolio-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#111111'}}catch{}</script>
   <link rel="stylesheet" href="${base}assets/css/site.css">
   <script type="application/ld+json">${json(person)}</script>
   <script type="module" src="${base}assets/js/main.js"></script>
