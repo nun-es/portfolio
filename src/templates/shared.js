@@ -109,6 +109,7 @@ export function layout({
   <link rel="preload" href="${base}assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script>try{if(localStorage.getItem('portfolio-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#111111'}}catch{}</script>
   <link rel="stylesheet" href="${base}assets/css/site.css">
+  <link rel="stylesheet" href="${base}assets/css/professional.css">
   <script type="application/ld+json">${json(person)}</script>
   <script type="module" src="${base}assets/js/main.js"></script>
 </head>

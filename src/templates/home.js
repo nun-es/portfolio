@@ -16,19 +16,14 @@ import {
   layout,
 } from "./shared.js";
 
-function blueprint() {
-  return `<figure class="blueprint" aria-labelledby="blueprint-title">
-    <div class="blueprint-top"><span class="mono">backend / overview</span><span class="blueprint-symbol" aria-hidden="true">${icon("code")}</span></div>
-    <div class="blueprint-body">
-      <div class="request-label"><span class="request-method">HTTP</span><span>uma requisição, várias responsabilidades</span></div>
-      <div class="flow-line" aria-hidden="true"></div>
-      <div class="service-node"><div class="node-icon">${icon("server")}</div><div><span class="mono">APPLICATION LAYER</span><strong>Java + Spring Boot</strong><p>APIs · validação · regras de negócio</p></div><span class="node-dot" aria-hidden="true"></span></div>
-      <div class="flow-branches" aria-hidden="true"><span></span><span></span></div>
-      <div class="support-nodes"><div class="support-node">${icon("database")}<strong>Persistência</strong><span>SQL / PostgreSQL</span></div><div class="support-node">${icon("layers")}<strong>Entrega</strong><span>Docker / Linux</span></div></div>
-      <div class="blueprint-note">${icon("check")}<span>Testes, organização e evolução do código.</span></div>
-    </div>
-    <figcaption id="blueprint-title"><span class="tiny-dot" aria-hidden="true"></span>Meu foco de desenvolvimento<span class="mono" aria-hidden="true">FIG. 01</span></figcaption>
-  </figure>`;
+function profileOverview(base) {
+  const current = experiences.find((experience) => experience.current);
+  return `<aside class="profile-overview" aria-labelledby="overview-title">
+    <div class="overview-top"><span class="mono">PERFIL PROFISSIONAL</span>${icon("code")}</div>
+    <div class="overview-current"><p class="eyebrow"><span class="tiny-dot" aria-hidden="true"></span>ATUALMENTE</p><h2 id="overview-title">${escape(current.company)}</h2><p>${escape(current.role)}</p><span>${escape(current.period)}</span></div>
+    <dl class="overview-facts"><div><dt>Foco de carreira</dt><dd>Backend · Java & Spring Boot</dd></div><div><dt>Experiência prática</dt><dd>APIs, integrações, web e mobile</dd></div><div><dt>Da implementação à produção</dt><dd>Docker, Linux e deploy</dd></div></dl>
+    <a class="overview-link" href="${base}resumo/"><span>Ver currículo</span>${icon("arrow")}</a>
+  </aside>`;
 }
 
 function projectVisual(project, base) {
@@ -37,23 +32,27 @@ function projectVisual(project, base) {
 
   const preview = project.image
     ? `<div class="browser-frame"><div class="browser-bar"><span aria-hidden="true">● ● ●</span><span>${escape(project.slug)} / preview</span></div><img src="${base}${escape(project.image.src)}" alt="${escape(project.image.alt)}" width="${project.image.width}" height="${project.image.height}" loading="lazy" decoding="async"></div>`
-    : `<ol class="architecture-flow" aria-label="Responsabilidades no código de ${escape(project.name)}">${project.architecture.map((layer, index) => `<li><span class="architecture-number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span><div><strong>${escape(layer.name)}</strong><p>${escape(layer.detail)}</p></div>${index < project.architecture.length - 1 ? '<span class="architecture-arrow" aria-hidden="true">↓</span>' : ""}</li>`).join("")}</ol>`;
-  return `<div class="project-visual"><div class="visual-label"><span class="mono">${escape(project.name.toUpperCase())}</span><span class="mono">${project.image ? "INTERFACE" : "ARQUITETURA"}</span></div>${preview}<div class="visual-foot"><span>${icon("code")} ${escape(project.category)}</span></div></div>`;
+    : `<ol class="architecture-flow" aria-label="${project.production ? "Fluxo da solução de" : "Responsabilidades no código de"} ${escape(project.name)}">${project.architecture.map((layer, index) => `<li><span class="architecture-number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span><div><strong>${escape(layer.name)}</strong><p>${escape(layer.detail)}</p></div>${index < project.architecture.length - 1 ? '<span class="architecture-arrow" aria-hidden="true">↓</span>' : ""}</li>`).join("")}</ol>`;
+  return `<div class="project-visual"><div class="visual-label"><span class="mono">${escape(project.name.toUpperCase())}</span><span class="mono">${project.image ? "INTERFACE" : project.production ? "FLUXO DA SOLUÇÃO" : "ARQUITETURA"}</span></div>${preview}<div class="visual-foot"><span>${icon("code")} ${escape(project.category)}</span></div></div>`;
 }
 
 function projectCard(project, index, base) {
   const featured = Boolean(project.featured);
   return `<article class="project-card ${featured ? "project-featured" : "project-compact"}">
-    ${projectVisual(project, base)}<div class="project-content"><div class="project-topline"><span class="mono">${String(index + 1).padStart(2, "0")} / ${escape(project.category)}</span>${featured ? '<span class="featured-label">Em destaque</span>' : ""}</div><p class="project-kind">${escape(project.kind)}</p><h3><a href="${base}projetos/${project.slug}/">${escape(project.name)}</a></h3><p>${escape(project.summary)}</p>${project.cardHighlights?.length ? `<ul class="project-proof">${project.cardHighlights.map((item) => `<li>${icon("check")} ${escape(item)}</li>`).join("")}</ul>` : ""}${tags(project.tags.slice(0, featured ? 6 : 4), project.tagLabel)}<a class="text-link project-link" href="${base}projetos/${project.slug}/">Explorar projeto <span class="sr-only">${escape(project.name)}</span>${icon("arrow")}</a></div>
+    ${projectVisual(project, base)}<div class="project-content"><div class="project-topline"><span class="mono">${String(index + 1).padStart(2, "0")} / ${escape(project.category)}</span>${featured ? `<span class="featured-label">${project.production ? "Em produção" : "Em destaque"}</span>` : ""}</div><p class="project-kind">${escape(project.kind)}</p><h3><a href="${base}projetos/${project.slug}/">${escape(project.name)}</a></h3><p>${escape(project.summary)}</p>${project.cardHighlights?.length ? `<ul class="project-proof">${project.cardHighlights.map((item) => `<li>${icon("check")} ${escape(item)}</li>`).join("")}</ul>` : ""}${tags(project.tags.slice(0, featured ? 6 : 4), project.tagLabel)}<div class="project-actions"><a class="text-link project-link" href="${base}projetos/${project.slug}/">Explorar projeto <span class="sr-only">${escape(project.name)}</span>${icon("arrow")}</a>${project.repositories.length ? externalLink(project.repositories[0].url, "Ver código", "text-link project-source") : ""}</div></div>
   </article>`;
 }
 
-function heroSection() {
+function heroSection(base) {
   return `<section class="hero container" aria-labelledby="hero-title">
-    <div class="hero-copy"><p class="eyebrow"><span class="tiny-dot" aria-hidden="true"></span>${escape(profile.name.toUpperCase())}</p><h1 id="hero-title">${escape(profile.role)}</h1><p class="hero-headline">${escape(profile.headline)}</p><p class="hero-description">${escape(profile.introduction)}</p><div class="hero-actions"><a class="button button-primary" href="#projetos">Ver projetos ${icon("arrow")}</a>${externalLink(profile.linkedin, "LinkedIn", "button button-secondary")}</div><div class="hero-socials">${externalLink(profile.github, "GitHub")}<a class="text-link" href="#contato">Contato ${icon("arrow")}</a></div></div>
-    ${blueprint()}
+    <div class="hero-copy"><p class="eyebrow"><span class="tiny-dot" aria-hidden="true"></span>${escape(profile.name.toUpperCase())} <span class="hero-label">DESENVOLVIMENTO DE SOFTWARE</span></p><h1 id="hero-title">Desenvolvedor de software.<span>Foco em Java<br>& Spring Boot.</span></h1><p class="hero-description">${escape(profile.introduction)}</p><div class="hero-actions"><a class="button button-primary" href="#projetos">Ver projetos ${icon("arrow")}</a><a class="button button-secondary" href="#contato">Entrar em contato ${icon("mail")}</a></div><div class="hero-socials">${externalLink(profile.linkedin, "LinkedIn")}${externalLink(profile.github, "GitHub")}<a class="text-link" href="${base}resumo/">Currículo ${icon("arrow")}</a></div></div>
+    ${profileOverview(base)}
     <div class="hero-bottom"><span>${icon("pin")} ${escape(profile.location)}</span><div class="hero-stack" aria-label="Foco técnico"><span>Java</span><span>Spring Boot</span><span>REST APIs</span><span>SQL</span><span>Docker</span></div><a href="#experiencia" class="scroll-cue">Conheça minha experiência <span aria-hidden="true">↓</span></a></div>
   </section>`;
+}
+
+function evidenceSection(base) {
+  return `<nav class="evidence-strip container" aria-label="Conheça meu trabalho"><a href="${base}projetos/avaliacao-projetos-integradores/"><span class="evidence-icon">${icon("layers")}</span><span><strong>Projeto em uso real</strong><span>Avaliações de ADS e SI, a cada semestre.</span></span>${icon("arrow")}</a><a href="${base}projetos/rent-api/"><span class="evidence-icon">${icon("server")}</span><span><strong>Backend com contexto</strong><span>Contratos, pagamentos e autorização na Rent API.</span></span>${icon("arrow")}</a><a href="${base}projetos/task-manager/"><span class="evidence-icon">${icon("code")}</span><span><strong>Uma solução completa</strong><span>API Spring Boot integrada a uma interface Angular.</span></span>${icon("arrow")}</a></nav>`;
 }
 
 function projectsSection(base) {
@@ -106,7 +105,8 @@ function contactSection() {
 
 export function homePage(config) {
   const content = [
-    heroSection(),
+    heroSection(config.base),
+    evidenceSection(config.base),
     aboutSection(),
     experienceSection(),
     projectsSection(config.base),

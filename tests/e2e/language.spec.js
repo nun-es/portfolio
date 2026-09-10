@@ -45,11 +45,13 @@ test("idioma e tema persistem de forma independente entre páginas", async ({
 test("inglês mantém acessibilidade e layout em todas as páginas", async ({
   page,
 }) => {
+  test.slow(); // Audits every route and four viewport widths in one test.
   await page.addInitScript(() =>
     localStorage.setItem("portfolio-language", "en"),
   );
   for (const route of [
     "/",
+    "/resumo/",
     ...projects.map(({ slug }) => `/projetos/${slug}/`),
     "/missing/",
   ]) {
@@ -97,7 +99,7 @@ test("tradução funciona sem storage e preserva o teclado", async ({
     await expect(page.getByRole("button", { name: "Open menu" })).toBeFocused();
   }
   await page.getByRole("button", { name: "Português", exact: true }).click();
-  await expect(page.locator("h1")).toContainText("Software Developer");
+  await expect(page.locator("h1")).toContainText("Desenvolvedor de software");
 });
 
 test("falha no download mantém português e permite tentar novamente", async ({

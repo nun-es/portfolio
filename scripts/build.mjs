@@ -12,6 +12,7 @@ import { dirname, resolve, relative, isAbsolute, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { projects } from "../src/data/projects.js";
 import { homePage } from "../src/templates/home.js";
+import { resumePage } from "../src/templates/resume.js";
 import { projectPage, notFoundPage } from "../src/templates/project.js";
 import { escape } from "../src/templates/shared.js";
 
@@ -100,6 +101,7 @@ for (const project of projects) {
 // Render before replacing the output so a template failure preserves the last build.
 const pages = [
   { path: "index.html", html: homePage(config) },
+  { path: "resumo/index.html", html: resumePage(config) },
   ...projects.map((project) => ({
     path: `projetos/${project.slug}/index.html`,
     html: projectPage(project, config),
@@ -117,7 +119,7 @@ for (const page of pages) {
   await mkdir(dirname(destination), { recursive: true });
   await writeFile(destination, page.html);
 }
-const routes = ["", ...projects.map((project) => `projetos/${project.slug}/`)];
+const routes = ["", "resumo/", ...projects.map((project) => `projetos/${project.slug}/`)];
 await writeFile(
   resolve(output, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes.map((path) => `  <url><loc>${escape(new URL(path, site).href)}</loc></url>`).join("\n")}\n</urlset>\n`,

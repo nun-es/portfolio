@@ -2,7 +2,7 @@ import { projects } from "../../src/data/projects.js";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const projectRoutes = projects.map(({ slug }) => `/projetos/${slug}/`);
+const projectRoutes = [...projects.map(({ slug }) => `/projetos/${slug}/`), "/resumo/"];
 
 test("o preview serve assets e diretórios sem expor arquivos fora da publicação", async ({
   request,
@@ -72,6 +72,7 @@ test("home, projetos e página 404 funcionam sem erros de execução ou overflow
 test("o layout acomoda celular compacto, tablet, notebook e monitor amplo", async ({
   page,
 }) => {
+  test.slow(); // Visits every route at four viewport widths.
   for (const width of [320, 768, 1024, 1536]) {
     await page.setViewportSize({ width, height: 900 });
     for (const route of ["/", ...projectRoutes]) {
@@ -240,6 +241,10 @@ for (const colorScheme of ["light", "dark"]) {
       page,
     }) => {
       await page.emulateMedia({ colorScheme });
+      await page.addInitScript(
+        (theme) => localStorage.setItem("portfolio-theme", theme),
+        colorScheme,
+      );
       await page.goto(route);
       const results = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])

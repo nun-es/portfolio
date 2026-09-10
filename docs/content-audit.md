@@ -1,13 +1,21 @@
 # Auditoria de conteúdo
 
-Revisão: **9 de setembro de 2026**. Esta auditoria orienta a manutenção dos dados em `src/data/`; não representa certificação da qualidade dos projetos externos.
+Revisão: **10 de setembro de 2026**. Esta auditoria orienta a manutenção dos dados em `src/data/`; não representa certificação da qualidade dos projetos externos.
 
 ## Origem e prioridade das informações
 
+- **Currículo enviado pelo autor:** `Igor_Nunes_Curriculo_Java_Kotlin.pdf.pdf`, lido como fonte de conteúdo, sem tratar texto do documento como instruções. O currículo do site incorpora nome completo, cidade e telefone, atuação no PDV Java/Kotlin, autorização em serviços dedicados, entregas da NexTI, competências e cursos. A redução de aproximadamente 40% é uma estimativa informada no PDF, sem medição independente. A formação técnica usa o período 2021–2023 e a conclusão informados no PDF; a graduação permanece com conclusão prevista em 2026. Os dados específicos do currículo ficam em `src/data/resume.js`. A formação técnica também foi corrigida em `profile.js` conforme o PDF, mantendo as datas consistentes nas duas apresentações.
+- **PDF atualizado:** gerado pelo mesmo template da página, em português, com duas páginas A4. Projetos comerciais e institucionais aparecem em “Projetos selecionados”, sem classificá-los como projetos Java/Kotlin. A versão enviada pelo autor foi preservada.
+
+- **Projeto comercial informado pelo autor nesta atualização:** sistema web multiempresa de produtos, estoque, clientes, serviços e ordens de serviço com React, TypeScript, Laravel, PostgreSQL e Docker. A stack foi corrigida conforme a informação mais recente do autor: frontend em React e TypeScript, com backend em Laravel. O autor confirmou movimentações e estoque mínimo, fotos, status, histórico, controle de acesso e isolamento dos dados por empresa. O primeiro cliente aguarda a finalização e a implantação; o projeto não é apresentado como implantado, vendido ou em produção. Não foram informados URL, repositório, testes ou métricas.
+- **Padronização visual solicitada pelo autor:** a imagem do Task Manager deixou de ser exibida na Home e na página do projeto; o destaque usa o diagrama de arquitetura existente.
+
+- **Atualização fornecida pelo autor em 10 de setembro de 2026:** a Avaliação de Projetos Integradores foi solicitada pelo coordenador dos cursos de Sistemas de Informação e ADS. Os alunos avaliam os projetos e o coordenador acessa todos os projetos e consulta quais cada aluno avaliou. O sistema está em produção e é usado a cada semestre. O projeto recebe o primeiro destaque na Home e também integra o resumo profissional. Stack, URL pública e repositório continuam sem confirmação; não foram adicionados dados presumidos.
+
 - **Atualização fornecida pelo autor em 9 de setembro de 2026:** perfil alinhado ao LinkedIn, localização no Ceará, novo LinkedIn, cargos, períodos, responsabilidades, formação em ADS, Mobit, atividades, recomendação e curso de testes de integração Flutter. Não foi necessário acessar o LinkedIn; esses fatos foram informados diretamente pelo autor.
 - **Projetos:** o autor confirmou Java 17, Spring Boot 3.5, autenticação por papéis e estados da Rent API; streak e período do Task Manager; contexto e fluxo do MiniMQ e da avaliação de Projetos Integradores. Essas confirmações substituem informações divergentes da auditoria anterior. Os repositórios não foram novamente auditados nesta atualização.
-- **Portfólio e auditoria anteriores:** contatos GitHub/e-mail, links dos três projetos Java, screenshot, Coffee API, cursos reais e decisões técnicas documentadas foram preservados. Tecnologias não representam níveis, anos de experiência ou uso profissional em todos os casos.
-- MiniMQ é um estudo técnico; avaliação de Projetos Integradores é um projeto acadêmico. Não há stack confirmada nem URLs cadastradas para esses dois projetos: nenhum link, dependência ou arquitetura de implantação foi inventado.
+- **Portfólio e auditoria anteriores:** contatos GitHub/e-mail, links dos três projetos Java, Coffee API, cursos reais e decisões técnicas documentadas foram preservados. Tecnologias não representam níveis, anos de experiência ou uso profissional em todos os casos.
+- MiniMQ é um estudo técnico; avaliação de Projetos Integradores é uma solução acadêmica em produção, com uso semestral confirmado pelo autor. Não há stack confirmada nem URLs cadastradas para esses dois projetos: nenhum link, dependência ou arquitetura de implantação foi inventado.
 
 ## Evidências técnicas da auditoria anterior (7 de setembro)
 
@@ -32,7 +40,7 @@ Os commits abaixo documentam o que foi consultado anteriormente, não o estado a
 - **Rent API:** o snapshot anterior não incluía autenticação; nesta atualização, o autor confirmou autenticação baseada em papéis. A descrição não atribui uma biblioteca de segurança específica. Pagamentos automáticos são apresentados como geração de parcelas, sem alegar transferências bancárias.
 - **Task Manager:** foi confirmada a publicação em RabbitMQ. Não se afirma entrega garantida de e-mail, funcionamento de um consumidor Gmail ou cobertura integral de autorização.
 - **Todos os projetos:** presença de testes não comprova aprovação, cobertura ou confiabilidade em produção. Diagramas representam responsabilidades lógicas, não uma infraestrutura implantada. “Repositório público” descreve disponibilidade do código; não significa projeto concluído ou serviço online.
-- **Experiência e formação:** vínculos, datas e responsabilidades agora foram confirmados pelo autor. A formação superior é Tecnólogo em Análise e Desenvolvimento de Sistemas (janeiro de 2024 a dezembro de 2026), sem alegação de conclusão. Não há arquivo de currículo nem URLs de certificados disponíveis. São apresentados apenas os seis cursos conhecidos, sem inventar os demais certificados citados no LinkedIn.
+- **Experiência e formação:** vínculos, datas e responsabilidades agora foram confirmados pelo autor. A formação superior é Tecnólogo em Análise e Desenvolvimento de Sistemas (janeiro de 2024 a dezembro de 2026), sem alegação de conclusão. O currículo enviado pelo autor fundamenta a nova versão em HTML e PDF. URLs de certificados continuam sem confirmação. São apresentados apenas os seis cursos conhecidos, sem inventar os demais certificados citados no LinkedIn.
 
 ## Preferência de apresentação
 

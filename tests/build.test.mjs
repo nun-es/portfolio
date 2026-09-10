@@ -15,7 +15,7 @@ import { after, before, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-const routes = ["", ...projects.map(({ slug }) => `projetos/${slug}/`)];
+const routes = ["", "resumo/", ...projects.map(({ slug }) => `projetos/${slug}/`)];
 
 describe("Proteção do diretório de publicação", () => {
   let temporary;

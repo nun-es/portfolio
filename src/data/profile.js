@@ -12,7 +12,7 @@ export const profile = {
     "Java & Spring Boot | Backend Development | REST APIs | Docker | SQL",
   focus: "Backend com Java e Spring Boot",
   introduction:
-    "Desenvolvedor de software com experiência na construção e manutenção de aplicações web e mobile, APIs, integrações, bancos de dados e infraestrutura. Atualmente direciono minha carreira para Backend com Java e Spring Boot.",
+    "Desenvolvo aplicações web e mobile, integro sistemas e acompanho o software até a produção. Meu foco de carreira é backend com Java e Spring Boot: APIs, regras de negócio e dados bem estruturados.",
   github: "https://github.com/nun-es",
   linkedin: "https://www.linkedin.com/in/igorn-unes",
   title: "Igor Nunes | Software Developer | Java & Spring Boot",
@@ -104,11 +104,11 @@ export const education = [
       "Formação em desenvolvimento e engenharia de software, bancos de dados e backend. Projetos com Java, Spring Boot, SQL e PostgreSQL aplicam APIs REST, orientação a objetos, arquitetura e testes.",
   },
   {
-    course: "Formação em Tecnologia da Informação / Informática",
-    institution: "Governador Virgílio Távora",
-    period: "Janeiro de 2020 — Dezembro de 2023",
-    start: "2020-01",
-    end: "2023-12",
+    course: "Técnico em Informática",
+    institution: "Escola Técnica Governador Virgílio Távora",
+    period: "2021 — 2023 · Concluído",
+    start: "2021",
+    end: "2023",
     description:
       "Conhecimentos práticos de programação, redes de computadores, manutenção de computadores e tecnologia da informação.",
   },

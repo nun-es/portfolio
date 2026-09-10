@@ -173,4 +173,9 @@ document.addEventListener("languagechange", () => {
   if (toastMessage && toast.classList.contains("is-visible"))
     toast.textContent = t(toastMessage);
 });
+const printButton = document.querySelector(".print-resume");
+if (printButton) {
+  printButton.hidden = false;
+  printButton.addEventListener("click", () => window.print());
+}
 initLanguage();

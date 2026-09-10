@@ -3,7 +3,7 @@
  * @property {string} slug Endereço estável da página.
  * @property {string} name
  * @property {string} category
- * @property {string} kind Projeto pessoal, acadêmico ou estudo técnico.
+ * @property {string} kind Projeto pessoal, comercial, acadêmico ou estudo técnico.
  * @property {string} summary
  * @property {string} context
  * @property {string} status
@@ -17,6 +17,7 @@
  * @property {string} [architectureIntro]
  * @property {string[]} quality
  * @property {string} [period]
+ * @property {boolean} [production] Uso em produção confirmado pelo autor.
  * @property {boolean} [featured]
  * @property {string[]} [cardHighlights]
  * @property {string} [icon]
@@ -25,6 +26,101 @@
  */
 /** @type {Project[]} */
 export const projects = [
+  {
+    slug: "avaliacao-projetos-integradores",
+    featured: true,
+    production: true,
+    name: "Avaliação de Projetos Integradores",
+    category: "Avaliação digital",
+    kind: "Projeto para a coordenação · Em produção",
+    summary:
+      "Sistema solicitado pela coordenação de ADS e Sistemas de Informação, usado em produção a cada semestre. Alunos avaliam os projetos e o coordenador acompanha quais projetos cada aluno avaliou.",
+    tags: [],
+    status: "Em produção · Uso semestral",
+    repositories: [],
+    context:
+      "O coordenador dos cursos de Sistemas de Informação e Análise e Desenvolvimento de Sistemas solicitou um sistema para organizar a avaliação dos Projetos Integradores. A solução permite que os alunos avaliem os projetos e que a coordenação tenha acesso a todos eles, com visibilidade sobre quais projetos cada aluno avaliou. O sistema está em produção e é utilizado a cada semestre nas avaliações.",
+    features: [
+      "Avaliação dos Projetos Integradores pelos alunos dos cursos de ADS e Sistemas de Informação.",
+      "Acesso aos critérios de avaliação por QR Code.",
+      "Avaliação digital com critérios de clareza, originalidade, impacto e execução.",
+      "Acesso do coordenador a todos os projetos.",
+      "Consulta, pela coordenação, de quais projetos cada aluno avaliou.",
+    ],
+    cardHighlights: [
+      "Solicitado pelo coordenador dos cursos de ADS e Sistemas de Informação",
+      "Em produção, com uso recorrente a cada semestre",
+      "Rastreabilidade das avaliações por aluno para a coordenação",
+    ],
+    decisions: [],
+    architecture: [
+      {
+        name: "Aluno",
+        detail: "Acessa o projeto por QR Code",
+      },
+      {
+        name: "Avaliação",
+        detail: "Registra a avaliação pelos critérios",
+      },
+      {
+        name: "Coordenação",
+        detail: "Consulta os projetos avaliados por cada aluno",
+      },
+    ],
+    architectureTitle: "Fluxo da solução",
+    architectureIntro:
+      "Do acesso do aluno ao acompanhamento das avaliações pela coordenação.",
+    quality: [],
+  },
+  {
+    slug: "gestao-estoque-ordens-servico",
+    featured: true,
+    name: "Sistema de Gestão de Estoque e Serviços Prestados ao Cliente",
+    category: "Gestão de estoque e ordens de serviço",
+    kind: "Projeto comercial · Em finalização",
+    summary:
+      "Sistema web multiempresa para gestão de produtos, estoque, clientes e ordens de serviço. Desenvolvido para comercialização, está em finalização, com o primeiro cliente aguardando a conclusão e a implantação.",
+    tags: ["React", "TypeScript", "Laravel", "PostgreSQL", "Docker"],
+    status: "Em finalização · Implantação pendente",
+    repositories: [],
+    context:
+      "A gestão de serviços prestados ao cliente envolve produtos, estoque, acompanhamento dos atendimentos e o histórico de cada ordem de serviço. Desenvolvi um sistema web multiempresa para reunir essas informações, com controle de acesso e isolamento dos dados de cada empresa. O projeto tem finalidade comercial e está em fase de finalização, com o primeiro cliente aguardando a conclusão e a implantação da solução.",
+    features: [
+      "Gestão de produtos, estoque, clientes, serviços e ordens de serviço.",
+      "Movimentações de estoque e controle de estoque mínimo.",
+      "Acompanhamento dos serviços por status e histórico de atendimentos.",
+      "Registros fotográficos dos serviços prestados.",
+      "Controle de acesso e isolamento dos dados por empresa.",
+    ],
+    cardHighlights: [
+      "Primeiro cliente aguardando a finalização e a implantação",
+      "Operação multiempresa com isolamento de dados e controle de acesso",
+      "Estoque e ordens de serviço com fotos, status e histórico",
+    ],
+    decisions: [
+      {
+        title: "Isolamento dos dados por empresa",
+        description:
+          "O sistema organiza os dados por empresa e aplica controle de acesso para separar as informações de cada operação.",
+      },
+      {
+        title: "Acompanhamento dos serviços",
+        description:
+          "Status, registros fotográficos e histórico de atendimentos permitem acompanhar os serviços prestados ao cliente.",
+      },
+      {
+        title: "Organização para manutenção e evolução",
+        description:
+          "A arquitetura e as regras de negócio foram organizadas para facilitar a manutenção e a evolução do sistema comercial.",
+      },
+    ],
+    architecture: [
+      { name: "React / TypeScript", detail: "Gestão de produtos, clientes e serviços" },
+      { name: "Laravel", detail: "Regras de negócio e controle de acesso" },
+      { name: "PostgreSQL", detail: "Dados organizados por empresa" },
+    ],
+    quality: [],
+  },
   {
     slug: "rent-api",
     icon: "home",
@@ -113,7 +209,7 @@ export const projects = [
   },
   {
     slug: "task-manager",
-    featured: false,
+    featured: true,
     cardHighlights: [
       "Autenticação JWT e acesso por usuário",
       "Testes, migrações e ambiente Docker",
@@ -187,13 +283,6 @@ export const projects = [
       "Migrações de banco versionadas com Flyway.",
       "Dockerfile e Docker Compose para a aplicação e o banco de dados.",
     ],
-    image: {
-      src: "assets/images/task-manager.webp",
-      alt: "Interface do Task Manager com lista de tarefas, filtros por situação e categorias.",
-      caption: "Interface do Task Manager, conectada à API Spring Boot.",
-      width: 1583,
-      height: 754,
-    },
     kind: "Projeto pessoal · Full Stack",
     period: "Julho de 2025 — Agosto de 2025",
   },
@@ -300,44 +389,5 @@ export const projects = [
       "O estudo acompanha a responsabilidade de cada etapa, do envio ao processamento.",
     quality: [],
   },
-  {
-    slug: "avaliacao-projetos-integradores",
-    name: "Avaliação de Projetos Integradores",
-    category: "Avaliação digital",
-    kind: "Projeto acadêmico",
-    summary:
-      "Solução para digitalizar a avaliação de Projetos Integradores dos cursos de ADS e Sistemas de Informação por meio de QR Code.",
-    tags: [],
-    status: "Projeto acadêmico",
-    repositories: [],
-    context:
-      "A avaliação dos Projetos Integradores precisava de um processo mais ágil, transparente e digital. A solução permite que o avaliador escaneie um QR Code, acesse os critérios e registre a avaliação digitalmente.",
-    features: [
-      "Acesso aos critérios de avaliação por QR Code.",
-      "Avaliação digital com critérios de clareza, originalidade, impacto e execução.",
-    ],
-    decisions: [],
-    architecture: [
-      {
-        name: "Avaliador",
-        detail: "Inicia a avaliação",
-      },
-      {
-        name: "QR Code",
-        detail: "Acessa o formulário",
-      },
-      {
-        name: "Critérios",
-        detail: "Clareza, originalidade, impacto e execução",
-      },
-      {
-        name: "Avaliação digital",
-        detail: "Registra a avaliação",
-      },
-    ],
-    architectureTitle: "Fluxo da solução",
-    architectureIntro:
-      "A jornada do avaliador, do acesso aos critérios até a avaliação digital.",
-    quality: [],
-  },
+
 ];
