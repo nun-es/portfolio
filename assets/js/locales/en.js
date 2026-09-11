@@ -1,5 +1,6 @@
 export default {
   "Baixar currículo (PDF · PT)": "Download résumé (PDF · PT)",
+  "Baixar currículo (PDF · EN)": "Download résumé (PDF · EN)",
   "Desenvolvedor Backend · Java, Kotlin e Spring Boot": "Backend Developer · Java, Kotlin and Spring Boot",
   "Crato, Ceará, Brasil": "Crato, Ceará, Brazil",
   "Perfil profissional": "Professional profile",
@@ -24,9 +25,11 @@ export default {
   "Sustentação e modernização gradual de sistemas legados, preservando regras existentes.": "Supported and gradually modernized legacy systems while preserving existing business rules.",
   "Desenvolvimento de sistemas de ordens de serviço com Laravel, PHP, React e TypeScript, utilizando Git e code review.": "Developed work order systems with Laravel, PHP, React and TypeScript, using Git and code review.",
   "Manutenção e evolução de PDV em Java e Kotlin, implementando regras de negócio, correções e melhorias.": "Maintained and improved point-of-sale software in Java and Kotlin, implementing business logic, fixes and enhancements.",
+  "Manutenção e evolução de PDV em Flutter e Dart, implementando novos recursos, correções e melhorias.": "Maintained and improved point-of-sale software in Flutter and Dart, implementing new features, fixes and enhancements.",
   "Criação e otimização de APIs REST, integrações e tratamento centralizado de exceções.": "Created and optimized REST APIs, integrations and centralized exception handling.",
   "Refatoração do controle de acesso para serviços dedicados e modernização gradual de sistemas legados.": "Refactored access control into dedicated services and gradually modernized legacy systems.",
   "Desenvolvimento de sistema de ordens de serviço com Laravel, React e TypeScript, utilizando Git e code review.": "Developed a work order system with Laravel, React and TypeScript, using Git and code review.",
+  "Desenvolvimento de sistema de ordens de serviço com PHP/Laravel, React, TypeScript e Docker.": "Developed a work order system with PHP/Laravel, React, TypeScript and Docker.",
   "Desenvolvimento de plataforma de gestão de estágios, com perfis de acesso, documentos e processos acadêmicos.": "Developed an internship management platform covering access profiles, documents and academic workflows.",
   "Desenvolvimento e consumo de APIs, regras de negócio e integração entre backend e interface, com atuação em Python/Django e Go/Gin.": "Developed and consumed APIs, implemented business logic and integrated backend and user interfaces, working with Python/Django and Go/Gin.",
   "Contribuição para automações que reduziram em aproximadamente 40% o tempo de cadastro e acompanhamento manual.": "Contributed to automations that reduced manual registration and tracking time by approximately 40%.",
@@ -74,7 +77,7 @@ export default {
   "Em produção · Uso semestral": "In production · Used every semester",
   "Projeto para a coordenação · Em produção": "Project for the course coordination · In production",
   "Projeto institucional · Em produção": "Institutional project · In production",
-  "Sistema solicitado pela coordenação de ADS e SI para digitalizar as avaliações semestrais dos Projetos Integradores. Os alunos acessam os critérios por QR Code, enquanto a coordenação centraliza os projetos e rastreia as avaliações realizadas por cada aluno.": "A system requested by the Systems Analysis and Development and Information Systems course coordination to digitize the semesterly Integrative Project assessments. Students access the criteria via QR code, while the coordination team centralizes projects and tracks each student's submitted assessments.",
+  "Sistema solicitado pela coordenação de ADS e SI para digitalizar as avaliações semestrais dos Projetos Integradores. Os alunos acessam os critérios por QR Code, enquanto a coordenação centraliza os projetos e rastreia as avaliações realizadas por cada aluno.": "A system requested by the Systems Analysis and Development and Information Systems course coordination to digitize the Integrative Project assessments held each semester. Students access the criteria via QR code, while the coordination team centralizes projects and tracks each student's submitted assessments.",
   "FLUXO DA SOLUÇÃO": "SOLUTION WORKFLOW",
   "Projeto em uso real": "A project in active use",
   "Avaliações de ADS e SI, a cada semestre.": "Course project evaluations, every semester.",
@@ -371,6 +374,8 @@ export default {
     "Development and maintenance of web and mobile applications, from features and business logic to integrations, APIs, databases and production deployment.",
   "Aplicações com Java, Kotlin, PHP/Laravel e Flutter/Dart, além de manutenção pontual de sistemas em Delphi.":
     "Applications using Java, Kotlin, PHP/Laravel and Flutter/Dart, alongside occasional maintenance of Delphi systems.",
+  "Manutenção e evolução de dois projetos distintos: um sistema de PDV desenvolvido em Java/Kotlin e uma aplicação mobile em Flutter/Dart, com implementação de novos recursos, correções e melhorias contínuas.":
+    "Maintained and improved point-of-sale software in Java/Kotlin and Flutter/Dart, implementing new features, fixes and enhancements.",
   "Backend, APIs REST e integração entre sistemas, com regras de negócio e persistência em SQL e MySQL.":
     "Backend development, REST APIs and system integration, with business logic and SQL/MySQL persistence.",
   "Desenvolvimento mobile com Flutter e Kotlin e integração das aplicações com serviços e APIs.":

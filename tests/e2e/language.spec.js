@@ -2,6 +2,19 @@ import { projects } from "../../src/data/projects.js";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+test("currículo online acompanha o seletor do cabeçalho", async ({ page }) => {
+  await page.goto("/resumo/");
+  await expect(page.getByRole("heading", { name: "Perfil profissional" })).toBeVisible();
+  await page.getByRole("button", { name: "English", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.getByRole("heading", { name: "Professional profile" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /PDF · PT/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /PDF · EN/ })).toBeVisible();
+  await page.getByRole("button", { name: "Português", exact: true }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+  await expect(page.getByRole("heading", { name: "Perfil profissional" })).toBeVisible();
+});
+
 test("idioma e tema persistem de forma independente entre páginas", async ({
   page,
   context,

@@ -40,7 +40,8 @@ export const experiences = [
     summary:
       "Desenvolvimento e manutenção de aplicações web e mobile, das funcionalidades e regras de negócio às integrações, APIs, bancos de dados e deploy em produção.",
     highlights: [
-      "Aplicações com Java, Kotlin, PHP/Laravel e Flutter/Dart, além de manutenção pontual de sistemas em Delphi.",
+      "Manutenção e evolução de dois projetos distintos: um sistema de PDV desenvolvido em Java/Kotlin e uma aplicação mobile em Flutter/Dart, com implementação de novos recursos, correções e melhorias contínuas.",
+      "Desenvolvimento de sistema de ordens de serviço com PHP/Laravel, React, TypeScript e Docker.",
       "Backend, APIs REST e integração entre sistemas, com regras de negócio e persistência em SQL e MySQL.",
       "Desenvolvimento mobile com Flutter e Kotlin e integração das aplicações com serviços e APIs.",
       "Organização de código, testes, SOLID e Clean Architecture na evolução e manutenção das aplicações.",

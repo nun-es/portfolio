@@ -22,9 +22,10 @@ export const resumeSkills = [
 const highlights = {
   "Eres Informática": [
     "Manutenção e evolução de PDV em Java e Kotlin, implementando regras de negócio, correções e melhorias.",
+    "Manutenção e evolução de PDV em Flutter e Dart, implementando novos recursos, correções e melhorias.",
     "Criação e otimização de APIs REST, integrações e tratamento centralizado de exceções.",
     "Refatoração do controle de acesso para serviços dedicados e modernização gradual de sistemas legados.",
-    "Desenvolvimento de sistema de ordens de serviço com Laravel, React e TypeScript, utilizando Git e code review.",
+    "Desenvolvimento de sistema de ordens de serviço com PHP/Laravel, React, TypeScript e Docker.",
   ],
   "NexTI UniFAP": [
     "Desenvolvimento de APIs e regras de negócio com Python/Django e Go/Gin para sistemas acadêmicos e sociais.",
