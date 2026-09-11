@@ -30,9 +30,9 @@ O projeto de **Avaliação de Projetos Integradores** aparece primeiro nos proje
 
 O link **Ver currículo** abre **http://127.0.0.1:4173/resumo/**; a URL anterior foi mantida. O currículo reúne perfil, competências, experiência, projetos, formação e cursos, com conteúdo do PDF enviado pelo autor e das atualizações confirmadas na conversa. O design da página foi preservado.
 
-O botão **Baixar currículo (PDF · PT)** entrega a versão em português, em duas páginas A4. **Imprimir / salvar PDF** usa o idioma atual da página. O download e o conteúdo funcionam sem JavaScript.
+O botão **Baixar currículo (PDF · PT)** entrega a versão em português, em uma página A4. **Imprimir / salvar PDF** usa o idioma atual da página. O download e o conteúdo funcionam sem JavaScript.
 
-Edite `src/data/resume.js` para atualizar os dados específicos do currículo, as competências e os pontos de experiência; projetos e cursos reutilizam os dados do site. O PDF é gerado pelo mesmo template. Após alterar conteúdo ou estilos, atualize o arquivo publicado com:
+Edite `src/data/resume.js` para atualizar os dados específicos do currículo, as competências e os pontos de experiência; projetos, formação e cursos reutilizam os dados do site. O PDF é gerado pelo mesmo template. Após alterar conteúdo ou estilos, atualize o arquivo publicado com:
 
 ```sh
 node scripts/generate-resume.mjs

@@ -116,29 +116,38 @@
   .project-card { transition: none; }
 }
 @media print {
-  @page { margin: 14mm; }
+  @page { margin: 10mm 12mm; }
   :root, :root[data-theme="dark"] { color-scheme: light; --text: #202020; --muted: #454545; --accent: #171717; --surface: #fff; --border: #ccc; }
   .resume-toolbar, body:has(.resume-page) .site-footer, body:has(.resume-page) .skip-link { display: none !important; }
   .resume-page { max-width: none; padding: 0; }
   .resume-document { border: 0; border-radius: 0; padding: 0; }
-  .resume-header h1 { font-size: 26pt; }
-  .resume-header { padding-bottom: 12px; }
-  .resume-document p { font-size: 9pt; line-height: 1.5; }
-  .resume-document section { margin-top: 18px; }
-  .resume-document h2 { font-size: 12pt; break-after: avoid; }
-  .resume-document h3 { font-size: 10pt; }
+  .resume-header .eyebrow { display: none; }
+  .resume-header h1 { font-size: 24pt; margin-bottom: 5px; }
+  .resume-header .resume-focus { margin-bottom: 5px; }
+  .resume-header { padding-bottom: 8px; }
+  .resume-document p { font-size: 8.5pt; line-height: 1.35; }
+  .resume-document section { margin-top: 11px; }
+  .resume-document h2 { font-size: 11pt; margin-bottom: 6px; break-after: avoid; }
+  .resume-document h3 { font-size: 9.5pt; line-height: 1.3; }
   .resume-item { break-inside: avoid; }
-  .resume-item + .resume-item { margin-top: 12px; }
-  .resume-contacts { font-size: 9pt; }
-  .resume-skills { gap: 5px; }
+  .resume-item + .resume-item { margin-top: 7px; }
+  .resume-contacts { font-size: 8.5pt; }
+  .resume-skills { gap: 3px; }
   .resume-skills > div { grid-template-columns: 145px minmax(0, 1fr); gap: 12px; }
-  .resume-skills dt, .resume-skills dd { font-size: 9pt; line-height: 1.4; }
-  .resume-bullets { font-size: 9pt; line-height: 1.45; gap: 4px; }
+  .resume-skills dt, .resume-skills dd { font-size: 8.5pt; line-height: 1.3; }
+  .resume-bullets { margin-top: 4px; font-size: 8.5pt; line-height: 1.35; gap: 2px; }
   .resume-courses li { font-size: 9pt; }
-  .resume-secondary { break-before: page; }
-  .resume-secondary > section:first-child { margin-top: 0; }
+  .resume-secondary { display: block; }
+  .resume-secondary > section, .resume-aside > section { margin-top: 10px; }
+  .resume-projects-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .resume-projects-list .resume-item + .resume-item { margin-top: 0; }
+  .resume-aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .resume-aside .resume-courses { gap: 5px; }
+  .resume-aside .resume-courses li { display: block; }
+  .resume-aside .resume-courses span { display: block; }
   .resume-socials { gap: 5px 15px; margin-top: 4px; }
   .resume-socials .text-link { display: inline; min-height: auto; font-size: 8pt; }
+  .resume-source { margin-top: 8px; padding-top: 6px; }
   .resume-document .sr-only { display: none; }
   .resume-source a::after { content: none; }
   .resume-item h3 a::after { content: none; }

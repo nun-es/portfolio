@@ -1,4 +1,5 @@
 import { experiences, courses, education } from "./profile.js";
+import { projects } from "./projects.js";
 
 // Conteúdo do PDF enviado pelo autor e das atualizações confirmadas na conversa.
 export const resumeProfile = {
@@ -8,37 +9,50 @@ export const resumeProfile = {
   phone: "(88) 99607-5018",
   phoneUrl: "tel:+5588996075018",
   summary:
-    "Desenvolvedor de software com foco em backend Java, Kotlin e Spring Boot. Experiência na manutenção e evolução de sistemas corporativos, incluindo PDV com Java e Kotlin, APIs REST, regras de negócio, controle de acesso e bancos de dados relacionais. Atuação também com Laravel, React e TypeScript em sistemas de serviços, além de Docker e ambientes Linux. Projetos próprios e institucionais conectam essa experiência a demandas reais de gestão e avaliação acadêmica.",
+    "Desenvolvedor backend com experiência em Java, Kotlin e Spring Boot na evolução de sistemas corporativos, APIs REST, regras de negócio, segurança e bancos relacionais. Atuação com Docker e Linux, além de projetos próprios com testes automatizados, mensageria e aplicações em produção.",
 };
 
 export const resumeSkills = [
-  { label: "Backend e linguagens", items: "Java · Kotlin · Spring Boot · Spring Web · Spring Data JPA · Spring Security · PHP · Laravel" },
-  { label: "APIs e segurança", items: "REST · JSON · JWT · RBAC · Validação · Tratamento de exceções" },
-  { label: "Dados e persistência", items: "SQL · PostgreSQL · MySQL · JPA · Hibernate · Flyway" },
-  { label: "Testes e mensageria", items: "JUnit · Mockito · RabbitMQ" },
-  { label: "Frontend", items: "React · TypeScript" },
-  { label: "Ferramentas e práticas", items: "Git · Docker · Docker Compose · Linux · Maven · Gradle · Swagger / OpenAPI · POO · Clean Code · Code review · Scrum" },
+  { label: "Backend", items: "Java · Kotlin · Spring Boot · Spring Web · Spring Data JPA · Spring Security · REST · JWT" },
+  { label: "Dados e qualidade", items: "PostgreSQL · MySQL · Hibernate · Flyway · JUnit · Mockito · RabbitMQ" },
+  { label: "Outras tecnologias", items: "PHP · Laravel · Python · Django · Go · Gin · React · TypeScript" },
+  { label: "Ferramentas", items: "Git · Docker · Linux · Maven · Gradle · Swagger / OpenAPI" },
 ];
 
 const highlights = {
   "Eres Informática": [
-    "Manutenção e evolução de PDV com Java e Kotlin, com correções, melhorias e implementação de regras de negócio.",
-    "Criação e otimização de APIs REST, tratamento centralizado de exceções e integração entre componentes.",
-    "Refatoração do controle de acesso, transferindo regras de autorização para serviços dedicados em Java e Kotlin.",
-    "Sustentação e modernização gradual de sistemas legados, preservando regras existentes.",
-    "Desenvolvimento de sistemas de ordens de serviço com Laravel, PHP, React e TypeScript, utilizando Git e code review.",
+    "Manutenção e evolução de PDV em Java e Kotlin, implementando regras de negócio, correções e melhorias.",
+    "Criação e otimização de APIs REST, integrações e tratamento centralizado de exceções.",
+    "Refatoração do controle de acesso para serviços dedicados e modernização gradual de sistemas legados.",
+    "Desenvolvimento de sistema de ordens de serviço com Laravel, React e TypeScript, utilizando Git e code review.",
   ],
   "NexTI UniFAP": [
-    "Desenvolvimento de plataforma de gestão de estágios, com perfis de acesso, documentos e processos acadêmicos.",
-    "Desenvolvimento e consumo de APIs, regras de negócio e integração entre backend e interface, com atuação em Python/Django e Go/Gin.",
-    "Contribuição para automações que reduziram em aproximadamente 40% o tempo de cadastro e acompanhamento manual.",
-    "Uso de Docker, Docker Compose, Git e code review, com participação em planning, refinamentos, reviews e retrospectivas.",
+    "Desenvolvimento de APIs e regras de negócio com Python/Django e Go/Gin para sistemas acadêmicos e sociais.",
+    "Automação de processos da plataforma de estágios, reduzindo em aproximadamente 40% o trabalho manual de cadastro e acompanhamento.",
+    "Persistência com PostgreSQL e MongoDB, conteinerização com Docker e colaboração via Git e code review.",
   ],
 };
 
 export const resumeExperiences = experiences
   .filter((item) => highlights[item.company])
   .map((item) => ({ ...item, role: "Desenvolvedor Full Stack", highlights: highlights[item.company] }));
+
+const resumeProjectDetails = {
+  "avaliacao-projetos-integradores": {
+    kind: "Projeto institucional · Em produção",
+    summary: "Sistema solicitado pela coordenação de ADS e SI para digitalizar as avaliações semestrais dos Projetos Integradores. Os alunos acessam os critérios por QR Code, enquanto a coordenação centraliza os projetos e rastreia as avaliações realizadas por cada aluno.",
+  },
+  "gestao-estoque-ordens-servico": {
+    kind: "SaaS multiempresa · Em finalização",
+    summary: "SaaS comercial para gestão de produtos, estoque, clientes e ordens de serviço. A solução isola os dados de cada empresa, controla o acesso e acompanha atendimentos por status, fotos e histórico; o primeiro cliente aguarda a implantação.",
+  },
+};
+
+export const resumeProjects = ["avaliacao-projetos-integradores", "gestao-estoque-ordens-servico"]
+  .map((slug) => ({
+    ...projects.find((project) => project.slug === slug),
+    ...resumeProjectDetails[slug],
+  }));
 
 export const resumeEducation = education.map((item, index) => ({
   ...item,
