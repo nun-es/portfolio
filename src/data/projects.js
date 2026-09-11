@@ -35,7 +35,7 @@ export const projects = [
     kind: "Projeto para a coordenação · Em produção",
     summary:
       "Sistema solicitado pela coordenação de ADS e Sistemas de Informação, usado em produção a cada semestre. Alunos avaliam os projetos e o coordenador acompanha quais projetos cada aluno avaliou.",
-    tags: [],
+    tags: ["Laravel", "React", "TypeScript", "PostgreSQL", "Docker"],
     status: "Em produção · Uso semestral",
     repositories: [],
     context:
@@ -55,21 +55,29 @@ export const projects = [
     decisions: [],
     architecture: [
       {
-        name: "Aluno",
-        detail: "Acessa o projeto por QR Code",
+        name: "QR Code",
+        detail: "Entrada do aluno na avaliação",
       },
       {
-        name: "Avaliação",
-        detail: "Registra a avaliação pelos critérios",
+        name: "React / TypeScript",
+        detail: "Interface de avaliação e painel da coordenação",
+      },
+      {
+        name: "Laravel",
+        detail: "API e regras do processo de avaliação",
+      },
+      {
+        name: "PostgreSQL",
+        detail: "Projetos, critérios e avaliações",
       },
       {
         name: "Coordenação",
-        detail: "Consulta os projetos avaliados por cada aluno",
+        detail: "Acompanhamento e rastreabilidade",
       },
     ],
-    architectureTitle: "Fluxo da solução",
+    architectureTitle: "Arquitetura da solução",
     architectureIntro:
-      "Do acesso do aluno ao acompanhamento das avaliações pela coordenação.",
+      "Do acesso por QR Code ao acompanhamento das avaliações no painel da coordenação.",
     quality: [],
   },
   {
