@@ -23,11 +23,16 @@
  * @property {string} [icon]
  * @property {string} [demo]
  * @property {{src: string, alt: string, width: number, height: number, caption?: string}} [image]
+ * @property {string} [repositoryNotice]
+ * @property {{intro: string, sections: {title: string, description: string}[]}} [technicalDocumentation]
  */
 /** @type {Project[]} */
 export const projects = [
   {
     slug: "avaliacao-projetos-integradores",
+    technicalDocumentation: {
+      sections: [{ title: "Fluxo acadêmico implementado", description: "Controllers Laravel integram React e TypeScript via Inertia. A coordenação importa projetos por CSV, gera QR Codes em lote e exporta resultados. O envio do aluno exige dez notas entre 0 e 10, valida o domínio do e-mail institucional e verifica avaliações anteriores do mesmo projeto." }],
+    },
     featured: true,
     production: true,
     name: "Avaliação de Projetos Integradores",
@@ -60,11 +65,11 @@ export const projects = [
       },
       {
         name: "React / TypeScript",
-        detail: "Interface de avaliação e painel da coordenação",
+        detail: "Interface de avaliação e painel com Inertia",
       },
       {
         name: "Laravel",
-        detail: "API e regras do processo de avaliação",
+        detail: "Controllers Laravel e validação de avaliações",
       },
       {
         name: "PostgreSQL",
@@ -91,6 +96,33 @@ export const projects = [
     tags: ["React", "TypeScript", "Laravel", "PostgreSQL", "Docker"],
     status: "Em finalização · Implantação pendente",
     repositories: [],
+    repositoryNotice: "Repositório privado por se tratar de um produto comercial.",
+    technicalDocumentation: {
+      endpoints: [
+        { method: "GET", path: "/products", description: "Listagem paginada de produtos com filtros de estoque." },
+        { method: "PATCH", path: "/service-orders/{orderId}/stage", description: "Atualização da etapa da ordem de serviço." },
+        { method: "POST", path: "/service-orders/{orderId}/payments/{paymentId}/confirm", description: "Confirmação de pagamento vinculada à ordem e à empresa." },
+      ],
+      intro: "Visão pública e resumida do produto, sem exposição de código-fonte, dados de clientes ou configurações privadas. O modelo abaixo representa os conceitos do negócio, não o esquema físico do banco.",
+      sections: [
+        {
+          title: "Responsabilidades por camada",
+          description: "React e TypeScript usam Inertia para integrar a interface ao Laravel 12. Controllers coordenam as requisições, Form Requests validam entradas, Policies autorizam operações e services concentram regras de estoque, ordens de serviço e pagamentos. Models Eloquent e migrations organizam a persistência em PostgreSQL.",
+        },
+        {
+          title: "Modelo de dados conceitual",
+          description: "Empresas agrupam usuários, clientes, produtos e ordens de serviço por company_id. Ordens possuem itens de produtos, serviços e pagamentos; produtos possuem movimentações de estoque. Pagamentos usam chaves de idempotência por empresa e relacionamentos compostos para preservar o vínculo entre empresa e registros financeiros.",
+        },
+        {
+          title: "Controle de acesso e isolamento",
+          description: "Login por e-mail e senha com sessão Laravel, regeneração da sessão e limitação de tentativas. Rotas protegidas por auth e autorização via Gates e Policies verificam empresa e usuário ativo. Consultas são restritas à empresa; operações financeiras exigem perfil de proprietário.",
+        },
+        {
+          title: "Ambiente e estágio de implantação",
+          description: "Dockerfile multi-stage separa dependências Composer, build Vite e aplicação PHP-FPM. Docker Compose define aplicação, worker de fila, Nginx e PostgreSQL, além dos serviços de integração WhatsApp. GitHub Actions configura build e execução do PHPUnit; não há workflow de deploy automático nos arquivos analisados. A implantação do primeiro cliente permanece pendente.",
+        },
+      ],
+    },
     context:
       "A gestão de serviços prestados ao cliente envolve produtos, estoque, acompanhamento dos atendimentos e o histórico de cada ordem de serviço. Desenvolvi um sistema web multiempresa para reunir essas informações, com controle de acesso e isolamento dos dados de cada empresa. O projeto tem finalidade comercial e está em fase de finalização, com o primeiro cliente aguardando a conclusão e a implantação da solução.",
     features: [
@@ -117,27 +149,35 @@ export const projects = [
           "Status, registros fotográficos e histórico de atendimentos permitem acompanhar os serviços prestados ao cliente.",
       },
       {
-        title: "Organização para manutenção e evolução",
+        title: "Transações e concorrência",
         description:
-          "A arquitetura e as regras de negócio foram organizadas para facilitar a manutenção e a evolução do sistema comercial.",
+          "Services de estoque e pagamentos usam DB::transaction e lockForUpdate para coordenar alterações de saldo e registros relacionados. Os testes incluem rollback e prevenção de consumo duplicado de itens.",
       },
     ],
     architecture: [
-      { name: "React / TypeScript", detail: "Gestão de produtos, clientes e serviços" },
-      { name: "Laravel", detail: "Regras de negócio e controle de acesso" },
-      { name: "PostgreSQL", detail: "Dados organizados por empresa" },
+        { name: "React / TypeScript + Inertia", detail: "Interface integrada ao backend Laravel" },
+        { name: "Controllers / Form Requests / Policies", detail: "Requisições, validação e autorização por empresa" },
+        { name: "Services Laravel", detail: "Estoque, ordens de serviço e pagamentos transacionais" },
+        { name: "PostgreSQL", detail: "Dados organizados por empresa" },
     ],
-    quality: [],
+    quality: [
+      "Testes PHPUnit de isolamento entre empresas, acesso de visitantes e restrições de operações financeiras por perfil.",
+      "Testes de estoque insuficiente, rollback, consumo único e devolução de itens de ordens de serviço.",
+      "Suítes para pagamentos, caixa, páginas Inertia, notificações e job de WhatsApp; implementação inspecionada, sem execução nesta análise.",
+    ],
   },
   {
     slug: "rent-api",
+    technicalDocumentation: {
+      sections: [{ title: "Contratos e pagamentos transacionais", description: "ContractService valida proprietário, inquilino e imóvel disponível; cria o contrato, altera o imóvel para alugado e gera parcelas mensais na mesma transação. PaymentService verifica o proprietário informado e aceita confirmação apenas de parcelas pendentes ou vencidas. Há testes JUnit e Mockito para esses services." }],
+    },
     icon: "home",
     name: "API de Gestão de Aluguéis",
     category: "API de gestão de aluguéis",
     summary:
-      "API Java com Spring Boot para o ciclo de locação: proprietários, inquilinos, imóveis, contratos, pagamentos mensais e autorização por papéis.",
+      "API Java com Spring Boot para imóveis, contratos e parcelas mensais, com criação transacional da locação e validações de vínculo na confirmação de pagamentos.",
     tags: [
-      "Java 17",
+      "Java 21",
       "Spring Boot 3.5",
       "Spring Data JPA",
       "Hibernate",
@@ -164,7 +204,7 @@ export const projects = [
       "Geração das parcelas mensais a partir das datas e do valor do contrato.",
       "Confirmação de pagamento com verificação do proprietário vinculado ao contrato.",
       "Respostas com links HATEOAS e documentação interativa OpenAPI / Swagger.",
-      "Autenticação baseada em papéis e autorização das operações.",
+      "Validação de papéis de proprietário e inquilino no domínio de locação.",
       "Estados do ciclo de locação, como ativos, expirados, pagos, vencidos e cancelados.",
     ],
     decisions: [
@@ -184,9 +224,9 @@ export const projects = [
           "DTOs e MapStruct organizam entrada e saída de dados. OpenAPI descreve os endpoints e HATEOAS adiciona links de navegação às respostas.",
       },
       {
-        title: "Segurança e regras de acesso",
+        title: "Papéis e vínculos no domínio",
         description:
-          "Autenticação baseada em papéis e validações das regras de negócio organizam o acesso às operações do ciclo de locação.",
+          "O domínio valida papéis e vínculos das entidades; essas verificações não representam autenticação do solicitante.",
       },
     ],
     architecture: [
@@ -212,11 +252,14 @@ export const projects = [
     kind: "Projeto pessoal · Backend",
     cardHighlights: [
       "Contratos, pagamentos e estados do ciclo de locação",
-      "Autorização por papéis e validações de negócio",
+      "Transações e validações do domínio de locação",
     ],
   },
   {
     slug: "task-manager",
+    technicalDocumentation: {
+      sections: [{ title: "Identidade, paginação e mensageria", description: "TaskService associa tarefas ao usuário do JWT, verifica propriedade na consulta individual, conclusão e exclusão e oferece listagens paginadas por usuário. EmailPublisher publica boas-vindas e lembretes em RabbitMQ; TaskScheduled solicita lembretes periodicamente. Os testes incluem acesso indevido, recursos inexistentes e prevenção de incremento repetido de pontos." }],
+    },
     featured: true,
     cardHighlights: [
       "Autenticação JWT e acesso por usuário",

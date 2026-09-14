@@ -1,5 +1,9 @@
 # Auditoria de conteúdo
 
+## Inspeção local do SaaS — setembro de 2026
+
+Documentação comercial complementada a partir de leitura de `system-shoe`, sem alteração desse projeto e sem leitura de `.env`, logs ou dados de clientes. Evidências: dependências Composer/npm (Laravel 12, React, TypeScript e Inertia), rotas web autenticadas, controllers, Form Requests, Policies, CompanyContext, services transacionais, migrations, testes PHPUnit, Dockerfile/Compose e workflows GitHub Actions. Exemplos HTTP usam identificadores genéricos. As suítes do SaaS não foram executadas: presença de testes e configuração de CI não equivalem a resultados aprovados. Não foi encontrado workflow de deploy automático; uso em produção permanece não confirmado.
+
 Revisão: **10 de setembro de 2026**. Esta auditoria orienta a manutenção dos dados em `src/data/`; não representa certificação da qualidade dos projetos externos.
 
 ## Origem e prioridade das informações

@@ -1,4 +1,6 @@
 /* Profile, evidence and a printable overview for the hiring journey. */
+.technical-routes { list-style: none; padding: 0; display: grid; gap: 14px; margin-top: 16px; }
+.technical-routes code { font-size: 0.78rem; overflow-wrap: anywhere; }
 .hero {
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: 44px 76px;

@@ -144,6 +144,10 @@ for (const siteUrl of [
 
     it("publica o perfil confirmado e preserva a prioridade do conteúdo", () => {
       const home = pages.get("");
+      const commercialProject = pages.get("projetos/gestao-estoque-ordens-servico/");
+      assert.match(commercialProject, /Repositório privado por se tratar de um produto comercial/);
+      assert.match(commercialProject, /id="documentacao"/);
+      assert.match(commercialProject, /Modelo de dados conceitual/);
       assert.match(home, /linkedin.com\/in\/igorn-unes/);
       assert.match(home, /Tecnólogo em Análise e Desenvolvimento de Sistemas/);
       assert.match(home, /Dezembro de 2025 — Atual/);
