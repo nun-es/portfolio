@@ -456,11 +456,11 @@ export default {
     "Practical knowledge of programming, computer networks, computer maintenance and information technology.",
   "Flutter · Dominando testes de integração":
     "Flutter · Mastering integration testing",
-  "2º lugar na competição interna da UNIFAP":
-    "2nd place in UNIFAP's internal competition",
+  "2º lugar na maratona interna de programação da UNIFAP":
+    "2nd place in UNIFAP's internal programming contest",
   "Conquista acadêmica": "Academic achievement",
-  "Reconhecimento em uma competição interna da universidade.":
-    "Recognition in an internal university competition.",
+  "Conquista do 2º lugar na maratona interna de programação da UNIFAP, voltada à resolução de desafios de programação.":
+    "Achieved 2nd place in UNIFAP's internal programming contest, focused on solving programming challenges.",
   "Workshop de Linux · NexTI UniFAP": "Linux Workshop · NexTI UniFAP",
   "Conhecimento compartilhado": "Knowledge sharing",
   "Workshop ministrado sobre Linux e suas distribuições, software livre, uso no mercado de tecnologia e em servidores, além de comandos essenciais de terminal.":

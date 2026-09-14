@@ -144,9 +144,9 @@ export const courses = [
 
 export const activities = [
   {
-    title: "2º lugar na competição interna da UNIFAP",
+    title: "2º lugar na maratona interna de programação da UNIFAP",
     label: "Conquista acadêmica",
-    description: "Reconhecimento em uma competição interna da universidade.",
+    description: "Conquista do 2º lugar na maratona interna de programação da UNIFAP, voltada à resolução de desafios de programação.",
   },
   {
     title: "Workshop de Linux · NexTI UniFAP",
