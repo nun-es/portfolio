@@ -158,7 +158,7 @@ for (const siteUrl of [
       );
       assert.doesNotMatch(
         home,
-        /Crato|Buscando inserção no mercado|Disponível para estágio/,
+        /Buscando inserção no mercado|Disponível para estágio/,
       );
       const sections = [
         "sobre",

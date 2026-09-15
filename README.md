@@ -1,6 +1,6 @@
 # Igor Nunes · Portfólio
 
-Portfólio profissional com foco em backend Java e Spring Boot, disponível em **https://portfolio-cm5v.vercel.app/**.
+Portfólio profissional com foco em backend Java, Kotlin e Spring Boot, disponível em **https://portfolio-cm5v.vercel.app/**.
 
 A interface usa HTML estático, CSS e JavaScript nativo. Um pequeno gerador em Node.js monta a Home, seis páginas de projetos, um currículo e a página 404 a partir dos dados em `src/data/`. O navegador não precisa de framework, chamadas ao GitHub ou JavaScript para acessar o conteúdo principal.
 
@@ -24,7 +24,7 @@ npm run preview
 
 ## Apresentação para recrutadores
 
-A abertura destaca o foco em Java e Spring Boot, a atuação atual e caminhos diretos para projetos, contato e currículo. A identidade em preto, branco e cinza foi preservada.
+A abertura destaca o foco em Java, Kotlin e Spring Boot, a atuação atual e caminhos diretos para projetos, contato e currículo. A identidade em preto, branco e cinza foi preservada.
 
 O projeto de **Avaliação de Projetos Integradores** aparece primeiro nos projetos selecionados: foi solicitado pela coordenação de ADS e Sistemas de Informação, está em produção e é utilizado a cada semestre. O sistema comercial de gestão de estoque e ordens de serviço aparece em seguida, identificado como em finalização, com o primeiro cliente aguardando a conclusão e a implantação. A Rent API e o Task Manager também recebem destaque, com acesso ao código. Os destaques usam diagramas para manter a apresentação consistente; a captura do Task Manager foi removida da Home e da página do projeto.
 
@@ -39,7 +39,7 @@ node scripts/generate-resume.mjs
 npm run build
 ```
 
-A geração exige o Chromium do Playwright e funciona sem acessar serviços externos. O build normal copia `assets/documents/igor-nunes-curriculo.pdf` e não exige navegador.
+A geração exige o Chromium do Playwright e funciona sem acessar serviços externos. O build normal copia `assets/documents/igor-nunes-curriculo.pdf` e `assets/documents/igor-nunes-resume-en.pdf` e não exige navegador.
 
 ## Organização
 
@@ -72,7 +72,7 @@ tests/
 
 ## Atualizar o conteúdo
 
-Edite `src/data/profile.js` para atualizar perfil, contato, textos da apresentação, experiência, cursos ou formação. Experiências, períodos, vínculo atual, formação e atividades refletem os dados confirmados pelo autor em setembro de 2026. Formação é uma lista; não se presume conclusão antes da data informada.
+Edite `src/data/profile.js` para atualizar perfil, contato, textos da apresentação, experiência, cursos ou formação. Experiências, períodos, vínculo atual, formação e atividades mesclam os dados anteriores com o currículo PDF fornecido pelo autor em 15 de setembro de 2026. Formação é uma lista; não se presume conclusão antes da data informada.
 
 Para adicionar um projeto, inclua um objeto em `src/data/projects.js`. O tipo `Project`, documentado com JSDoc nesse arquivo, descreve os campos. O build cria a página, os links e a entrada no sitemap automaticamente.
 

@@ -1300,6 +1300,7 @@ main:focus {
 }
 .contact-socials {
   display: flex;
+  flex-wrap: wrap;
   gap: 29px;
   margin-top: 18px;
 }

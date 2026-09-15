@@ -1,26 +1,30 @@
 // Informações profissionais confirmadas pelo autor nesta atualização.
 export const profile = {
   name: "Igor Nunes",
+  fullName: "Igor Nunes Leandro",
+  phone: "+5588996075018",
+  phoneLabel: "(88) 99607-5018",
   role: "Software Developer",
   email: "igornunesle@gmail.com",
-  location: "Ceará, Brasil",
+  location: "Crato, Ceará, Brasil",
   address: {
+    addressLocality: "Crato",
     addressRegion: "Ceará",
     addressCountry: "BR",
   },
   headline:
-    "Java & Spring Boot | Backend Development | REST APIs | Docker | SQL",
-  focus: "Backend com Java e Spring Boot",
+    "Java & Kotlin | Spring Boot | REST APIs | Docker | SQL",
+  focus: "Backend com Java, Kotlin e Spring Boot",
   introduction:
-    "Desenvolvo aplicações web e mobile, integro sistemas e acompanho o software até a produção. Meu foco de carreira é backend com Java e Spring Boot: APIs, regras de negócio e dados bem estruturados.",
+    "Desenvolvedor de software com foco em backend Java, Kotlin e Spring Boot. Tenho experiência na manutenção e evolução de sistemas corporativos, incluindo PDV, APIs REST, controle de acesso e bancos de dados, além de aplicações web e mobile.",
   github: "https://github.com/nun-es",
   linkedin: "https://www.linkedin.com/in/igorn-unes",
-  title: "Igor Nunes | Software Developer | Java & Spring Boot",
+  title: "Igor Nunes | Software Developer | Java, Kotlin & Spring Boot",
   description:
-    "Portfólio de Igor Nunes, desenvolvedor de software com experiência em aplicações web, mobile e backend, com foco em Java, Spring Boot, REST APIs, SQL e Docker.",
+    "Portfólio de Igor Nunes, desenvolvedor de software com experiência em sistemas corporativos, web e mobile, com foco em backend Java, Kotlin, Spring Boot, APIs REST e SQL.",
   about: [
-    "Atuo em diferentes etapas do desenvolvimento de software: interfaces, regras de negócio, APIs, integrações, persistência de dados e infraestrutura. Hoje, trabalho com Java, Kotlin, PHP/Laravel, Flutter/Dart e, pontualmente, Delphi em soluções utilizadas em ambiente real.",
-    "Direciono minha carreira para backend com Java e Spring Boot, aprofundando APIs REST, SQL, PostgreSQL, MySQL, MongoDB, arquitetura, testes, SOLID e Clean Architecture. Meus projetos próprios aplicam esse foco em modelagem de domínio e construção de APIs.",
+    "Sou Igor Nunes Leandro e atuo em diferentes etapas do desenvolvimento: interfaces, regras de negócio, APIs, integrações, dados e infraestrutura. Na Eres Informática, trabalho na evolução de um PDV com Java e Kotlin e em sistemas de ordens de serviço e painéis administrativos com PHP/Laravel e React/TypeScript. Minha experiência também inclui Flutter/Dart e manutenção pontual em Delphi.",
+    "Meu foco profissional é o ecossistema Java/Kotlin e Spring Boot: APIs REST, autorização, validação, tratamento de exceções e persistência. Aprofundo arquitetura, testes, SOLID e Clean Architecture em projetos próprios, com PostgreSQL, MySQL e experiência adicional com MongoDB.",
   ],
   delivery:
     "Também acompanho aplicações até a produção: containerização com Docker, servidores Linux, deploy e manutenção com Coolify e hospedagem na Hostinger.",
@@ -41,16 +45,16 @@ export const experiences = [
       "Desenvolvimento e manutenção de aplicações web e mobile, das funcionalidades e regras de negócio às integrações, APIs, bancos de dados e deploy em produção.",
     highlights: [
       "Manutenção e evolução de dois projetos distintos: um sistema de PDV desenvolvido em Java/Kotlin e uma aplicação mobile em Flutter/Dart, com implementação de novos recursos, correções e melhorias contínuas.",
-      "Desenvolvimento de sistema de ordens de serviço com PHP/Laravel, React, TypeScript e Docker.",
-      "Backend, APIs REST e integração entre sistemas, com regras de negócio e persistência em SQL e MySQL.",
+      "Criação e otimização de APIs REST, tratamento centralizado de exceções e refatoração da autorização para serviços dedicados em Java e Kotlin, com persistência em SQL e MySQL.",
       "Desenvolvimento mobile com Flutter e Kotlin e integração das aplicações com serviços e APIs.",
-      "Organização de código, testes, SOLID e Clean Architecture na evolução e manutenção das aplicações.",
+      "Sistemas de ordens de serviço para oficinas, pet shops e outros segmentos com PHP/Laravel e React/TypeScript, usando Git e code review. Testes, SOLID e Clean Architecture apoiam a manutenção, incluindo intervenções pontuais em Delphi.",
       "Docker, ambientes Linux, Coolify e Hostinger para deploy e manutenção em produção.",
     ],
     technologies: [
       "Java",
       "Kotlin",
       "PHP / Laravel",
+      "React / TypeScript",
       "Flutter / Dart",
       "MySQL",
       "Docker",
@@ -59,7 +63,7 @@ export const experiences = [
   },
   {
     company: "NexTI UniFAP",
-    role: "Desenvolvedor Web",
+    role: "Desenvolvedor Full Stack",
     type: "Estágio",
     period: "Novembro de 2024 — Dezembro de 2025",
     start: "2024-11",
@@ -69,12 +73,12 @@ export const experiences = [
     summary:
       "Desenvolvimento de software para problemas reais no ambiente acadêmico e social, com atuação em diferentes ecossistemas de backend.",
     highlights: [
-      "Sistema de gestão de estágios com backend em Python e Django.",
+      "Plataforma de gestão de estágios com Python e Django, perfis de acesso, documentos e processos acadêmicos.",
       "APIs REST com Go e Gin para gestão de doações e descartes de medicamentos.",
       "Endpoints, regras de negócio, integração entre componentes e persistência de dados com PostgreSQL e MongoDB.",
-      "Organização do código e evolução e manutenção das aplicações.",
+      "Automações que contribuíram para reduzir em aproximadamente 40% o tempo de cadastro e acompanhamento manual. Uso de Docker, Docker Compose, Git, code review e práticas ágeis em planning, refinamentos, reviews e retrospectivas.",
     ],
-    technologies: ["Python", "Django", "Go", "Gin", "PostgreSQL", "MongoDB"],
+    technologies: ["Python", "Django", "Go", "Gin", "PostgreSQL", "MongoDB", "Docker", "Docker Compose"],
   },
   {
     company: "Mobit Tecnologia",
@@ -98,7 +102,7 @@ export const education = [
   {
     course: "Tecnólogo em Análise e Desenvolvimento de Sistemas",
     institution: "Centro Universitário Paraíso",
-    period: "Janeiro de 2024 — Dezembro de 2026",
+    period: "Janeiro de 2024 — Conclusão prevista: Dezembro de 2026",
     start: "2024-01",
     end: "2026-12",
     description:
@@ -119,14 +123,17 @@ export const courses = [
   {
     name: "Microsserviços com Spring Cloud",
     provider: "Rocketseat",
+    year: "2025",
   },
   {
     name: "GFT Start #7 — Java",
     provider: "DIO",
+    year: "2025",
   },
   {
     name: "Java completo · Orientação a objetos e projetos",
     provider: "Udemy",
+    year: "2025",
   },
   {
     name: "Flutter · Integrações com NFC",

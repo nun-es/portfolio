@@ -397,15 +397,14 @@ export default {
     "The address may have changed. You can still find my projects and contact details on the home page.",
   "Voltar ao início": "Back to home",
   "Página não encontrada | Igor Nunes": "Page not found | Igor Nunes",
-  "Ceará, Brasil": "Ceará, Brazil",
-  "Desenvolvedor de software com experiência na construção e manutenção de aplicações web e mobile, APIs, integrações, bancos de dados e infraestrutura. Atualmente direciono minha carreira para Backend com Java e Spring Boot.":
-    "Software developer with professional experience building and maintaining web and mobile applications, APIs, integrations, databases and infrastructure. I am currently focusing my career on backend development with Java and Spring Boot.",
-  "Portfólio de Igor Nunes, desenvolvedor de software com experiência em aplicações web, mobile e backend, com foco em Java, Spring Boot, REST APIs, SQL e Docker.":
-    "Portfolio of Igor Nunes, a software developer with professional experience in web, mobile and backend applications, focused on Java, Spring Boot, REST APIs, SQL and Docker.",
-  "Atuo em diferentes etapas do desenvolvimento de software: interfaces, regras de negócio, APIs, integrações, persistência de dados e infraestrutura. Hoje, trabalho com Java, Kotlin, PHP/Laravel, Flutter/Dart e, pontualmente, Delphi em soluções utilizadas em ambiente real.":
-    "I work across different stages of software development: interfaces, business logic, APIs, integrations, data persistence and infrastructure. Today, I use Java, Kotlin, PHP/Laravel, Flutter/Dart and, occasionally, Delphi in applications used in real environments.",
-  "Direciono minha carreira para backend com Java e Spring Boot, aprofundando APIs REST, SQL, PostgreSQL, MySQL, MongoDB, arquitetura, testes, SOLID e Clean Architecture. Meus projetos próprios aplicam esse foco em modelagem de domínio e construção de APIs.":
-    "I am focusing my career on backend development with Java and Spring Boot, deepening my knowledge of REST APIs, SQL, PostgreSQL, MySQL, MongoDB, architecture, testing, SOLID and Clean Architecture. My personal projects apply this focus to domain modeling and API development.",
+  "Desenvolvedor de software com foco em backend Java, Kotlin e Spring Boot. Tenho experiência na manutenção e evolução de sistemas corporativos, incluindo PDV, APIs REST, controle de acesso e bancos de dados, além de aplicações web e mobile.":
+    "Software developer with professional experience maintaining and evolving business systems, including point-of-sale software, REST APIs, access control and databases, as well as web and mobile applications. My focus is backend development with Java, Kotlin and Spring Boot.",
+  "Portfólio de Igor Nunes, desenvolvedor de software com experiência em sistemas corporativos, web e mobile, com foco em backend Java, Kotlin, Spring Boot, APIs REST e SQL.":
+    "Portfolio of Igor Nunes, a software developer with professional experience in business systems, web and mobile applications, focused on backend development with Java, Kotlin, Spring Boot, REST APIs and SQL.",
+  "Sou Igor Nunes Leandro e atuo em diferentes etapas do desenvolvimento: interfaces, regras de negócio, APIs, integrações, dados e infraestrutura. Na Eres Informática, trabalho na evolução de um PDV com Java e Kotlin e em sistemas de ordens de serviço e painéis administrativos com PHP/Laravel e React/TypeScript. Minha experiência também inclui Flutter/Dart e manutenção pontual em Delphi.":
+    "I am Igor Nunes Leandro, and I work across interfaces, business logic, APIs, integrations, data and infrastructure. At Eres Informática, I help evolve a Java and Kotlin point-of-sale system and develop service order systems and admin panels with PHP/Laravel and React/TypeScript. My experience also includes Flutter/Dart and occasional Delphi maintenance.",
+  "Meu foco profissional é o ecossistema Java/Kotlin e Spring Boot: APIs REST, autorização, validação, tratamento de exceções e persistência. Aprofundo arquitetura, testes, SOLID e Clean Architecture em projetos próprios, com PostgreSQL, MySQL e experiência adicional com MongoDB.":
+    "My professional focus is the Java/Kotlin and Spring Boot ecosystem: REST APIs, authorization, validation, exception handling and persistence. I deepen my knowledge of architecture, testing, SOLID and Clean Architecture through personal projects, using PostgreSQL and MySQL, with additional MongoDB experience.",
   "Também acompanho aplicações até a produção: containerização com Docker, servidores Linux, deploy e manutenção com Coolify e hospedagem na Hostinger.":
     "I also work on applications through to production: Docker containers, Linux servers, deployment and maintenance with Coolify and Hostinger hosting.",
   "Juazeiro do Norte, Ceará, Brasil": "Juazeiro do Norte, Ceará, Brazil",
@@ -419,39 +418,43 @@ export default {
   "Aplicações com Java, Kotlin, PHP/Laravel e Flutter/Dart, além de manutenção pontual de sistemas em Delphi.":
     "Applications using Java, Kotlin, PHP/Laravel and Flutter/Dart, alongside occasional maintenance of Delphi systems.",
   "Manutenção e evolução de dois projetos distintos: um sistema de PDV desenvolvido em Java/Kotlin e uma aplicação mobile em Flutter/Dart, com implementação de novos recursos, correções e melhorias contínuas.":
-    "Maintained and improved point-of-sale software in Java/Kotlin and Flutter/Dart, implementing new features, fixes and enhancements.",
+    "Maintained and improved two separate projects: a Java/Kotlin point-of-sale system and a Flutter/Dart mobile application, implementing new features, fixes and ongoing improvements.",
   "Backend, APIs REST e integração entre sistemas, com regras de negócio e persistência em SQL e MySQL.":
     "Backend development, REST APIs and system integration, with business logic and SQL/MySQL persistence.",
+  "Manutenção e evolução de um sistema PDV em Java e Kotlin, com correções, melhorias, regras de negócio e modernização gradual de sistemas legados.":
+    "Maintenance and evolution of a Java and Kotlin point-of-sale system, including fixes, improvements, business logic and gradual modernization of legacy systems.",
+  "Criação e otimização de APIs REST, tratamento centralizado de exceções e refatoração da autorização para serviços dedicados em Java e Kotlin, com persistência em SQL e MySQL.":
+    "Development and optimization of REST APIs, centralized exception handling and refactoring authorization into dedicated Java and Kotlin services, with SQL and MySQL persistence.",
   "Desenvolvimento mobile com Flutter e Kotlin e integração das aplicações com serviços e APIs.":
     "Mobile development with Flutter and Kotlin, integrating applications with services and APIs.",
-  "Organização de código, testes, SOLID e Clean Architecture na evolução e manutenção das aplicações.":
-    "Code organization, testing, SOLID and Clean Architecture in application maintenance and evolution.",
+  "Sistemas de ordens de serviço para oficinas, pet shops e outros segmentos com PHP/Laravel e React/TypeScript, usando Git e code review. Testes, SOLID e Clean Architecture apoiam a manutenção, incluindo intervenções pontuais em Delphi.":
+    "Service order systems for repair shops, pet shops and other businesses using PHP/Laravel and React/TypeScript, with Git and code review. Testing, SOLID and Clean Architecture support maintenance, including occasional Delphi work.",
   "Docker, ambientes Linux, Coolify e Hostinger para deploy e manutenção em produção.":
     "Docker, Linux environments, Coolify and Hostinger for deployment and production maintenance.",
   Estágio: "Internship",
   "Novembro de 2024 — Dezembro de 2025": "November 2024 — December 2025",
   "Desenvolvimento de software para problemas reais no ambiente acadêmico e social, com atuação em diferentes ecossistemas de backend.":
     "Software development for real problems in academic and social settings, working with different backend ecosystems.",
-  "Sistema de gestão de estágios com backend em Python e Django.":
-    "Internship management system with a Python and Django backend.",
+  "Plataforma de gestão de estágios com Python e Django, perfis de acesso, documentos e processos acadêmicos.":
+    "Internship management platform with Python and Django, access roles, documents and academic workflows.",
   "APIs REST com Go e Gin para gestão de doações e descartes de medicamentos.":
     "REST APIs with Go and Gin for managing medicine donations and disposal.",
   "Endpoints, regras de negócio, integração entre componentes e persistência de dados com PostgreSQL e MongoDB.":
     "Endpoints, business logic, component integration and data persistence with PostgreSQL and MongoDB.",
-  "Organização do código e evolução e manutenção das aplicações.":
-    "Code organization and application maintenance and evolution.",
+  "Automações que contribuíram para reduzir em aproximadamente 40% o tempo de cadastro e acompanhamento manual. Uso de Docker, Docker Compose, Git, code review e práticas ágeis em planning, refinamentos, reviews e retrospectivas.":
+    "Automations that helped reduce manual registration and tracking time by approximately 40%. Use of Docker, Docker Compose, Git, code review and agile practices in planning, refinement, reviews and retrospectives.",
   "Suporte Técnico": "Technical Support",
   "Agosto de 2023 — Dezembro de 2023": "August 2023 — December 2023",
   "Suporte técnico e manutenção de equipamentos, incluindo clonagem de HDs, manutenção de câmeras e testes de funcionamento para verificar qualidade e desempenho.":
     "Technical support and equipment maintenance, including hard drive cloning, camera maintenance and functional testing to check quality and performance.",
   "Tecnólogo em Análise e Desenvolvimento de Sistemas":
     "Degree in Systems Analysis and Development",
-  "Janeiro de 2024 — Dezembro de 2026": "January 2024 — December 2026",
+  "Janeiro de 2024 — Conclusão prevista: Dezembro de 2026":
+    "January 2024 — Expected completion: December 2026",
   "Formação em desenvolvimento e engenharia de software, bancos de dados e backend. Projetos com Java, Spring Boot, SQL e PostgreSQL aplicam APIs REST, orientação a objetos, arquitetura e testes.":
     "Studies in software development and engineering, databases and backend development. Projects with Java, Spring Boot, SQL and PostgreSQL apply REST APIs, object-oriented programming, architecture and testing.",
-  "Formação em Tecnologia da Informação / Informática":
-    "Education in Information Technology / Computing",
-  "Janeiro de 2020 — Dezembro de 2023": "January 2020 — December 2023",
+  "Curso Técnico em Informática":
+    "Technical Diploma in Computing",
   "Conhecimentos práticos de programação, redes de computadores, manutenção de computadores e tecnologia da informação.":
     "Practical knowledge of programming, computer networks, computer maintenance and information technology.",
   "Flutter · Dominando testes de integração":
@@ -481,8 +484,8 @@ export default {
   "Ecossistemas utilizados na minha trajetória profissional.":
     "Ecosystems used throughout my professional experience.",
   Mensageria: "Messaging",
-  "Estudo de brokers e comunicação por mensagens.":
-    "Study of brokers and message-based communication.",
+  "Brokers, comunicação por mensagens e integração com serviços de e-mail.":
+    "Brokers, messaging and integration with email services.",
   "Ecossistema Java": "Java ecosystem",
   "Ferramentas utilizadas nos projetos Java.": "Tools used in Java projects.",
   "API de Gestão de Aluguéis": "Rental Management API",
@@ -529,10 +532,10 @@ export default {
   "Avaliação de Projetos Integradores": "Integrative Project Assessment",
   "Avaliação digital": "Digital assessment",
   "Projeto acadêmico": "Academic project",
-  "Solução para digitalizar a avaliação de Projetos Integradores dos cursos de ADS e Sistemas de Informação por meio de QR Code.":
-    "A solution to digitize Integrative Project assessments for Systems Analysis and Development and Information Systems courses using QR codes.",
-  "A avaliação dos Projetos Integradores precisava de um processo mais ágil, transparente e digital. A solução permite que o avaliador escaneie um QR Code, acesse os critérios e registre a avaliação digitalmente.":
-    "Integrative Project assessment needed a faster, more transparent digital process. The solution lets an evaluator scan a QR code, access the criteria and record the assessment digitally.",
+  "Sistema em produção na UniFAP para avaliação digital de Projetos Integradores dos cursos de ADS e Sistemas de Informação, com acesso por QR Code.":
+    "A system in production at UniFAP for digital assessment of Integrative Projects in Systems Analysis and Development and Information Systems courses, with QR code access.",
+  "Desenvolvido para o Centro Universitário Paraíso — UniFAP, o sistema está implantado em produção e substitui etapas manuais da avaliação de Projetos Integradores. O avaliador escaneia um QR Code, consulta os projetos e critérios e registra a avaliação digitalmente, em um fluxo mais ágil, transparente e acessível.":
+    "Developed for Centro Universitário Paraíso — UniFAP, the system is deployed in production and replaces manual steps in Integrative Project assessment. Evaluators scan a QR code, review projects and criteria, and record their assessments digitally through a faster, more transparent and accessible workflow.",
   "Acesso aos critérios de avaliação por QR Code.":
     "Access to assessment criteria through a QR code.",
   "Avaliação digital com critérios de clareza, originalidade, impacto e execução.":
@@ -566,4 +569,58 @@ export default {
     "Rental Management API | Igor Nunes · Backend Developer",
   "Avaliação de Projetos Integradores | Igor Nunes · Backend Developer":
     "Integrative Project Assessment | Igor Nunes · Backend Developer",
+  "POO":
+    "OOP",
+  "Mensageria e integrações":
+    "Messaging and integrations",
+  "Serviços de e-mail":
+    "Email services",
+  "Autenticação, autorização, contratos e tratamento de erros.":
+    "Authentication, authorization, contracts and error handling.",
+  "Validação":
+    "Validation",
+  "Tratamento de exceções":
+    "Exception handling",
+  "Projeto institucional":
+    "Institutional project",
+  "Em produção na UniFAP":
+    "In production at UniFAP",
+  "Gestão de Estoque e Serviços":
+    "Inventory and Service Management",
+  "Gestão de Estoque e Serviços | Igor Nunes · Backend Developer":
+    "Inventory and Service Management | Igor Nunes · Backend Developer",
+  "Gestão multiempresa":
+    "Multi-company management",
+  "Projeto comercial":
+    "Commercial project",
+  "Sistema web multiempresa para produtos, estoque, clientes e ordens de serviço, com React/TypeScript, Laravel, PostgreSQL e Docker. Em finalização para a primeira implantação.":
+    "A multi-company web system for products, inventory, customers and service orders, built with React/TypeScript, Laravel, PostgreSQL and Docker. Being finalized for its first deployment.",
+  "Em finalização":
+    "Being finalized",
+  "Sistema desenvolvido para comercialização, reunindo gestão de estoque e serviços prestados ao cliente em uma aplicação multiempresa. O primeiro cliente aguarda a conclusão e a implantação da solução.":
+    "A system developed for commercialization, combining inventory and customer service management in a multi-company application. The first customer is waiting for completion and deployment.",
+  "Gestão de produtos, clientes, serviços e ordens de serviço.":
+    "Management of products, customers, services and service orders.",
+  "Acompanhamento de serviços com registros fotográficos, status e histórico de atendimentos.":
+    "Service tracking with photos, statuses and service history.",
+  "Controle de acesso e isolamento de dados por empresa.":
+    "Access control and data isolation per company.",
+  "Separação de dados por empresa":
+    "Data separation per company",
+  "Regras de negócio, controle de acesso e isolamento de dados por empresa organizam a operação multiempresa e a evolução do sistema.":
+    "Business rules, access control and data isolation per company structure the multi-company operation and support system evolution.",
+  "Interface web de gestão":
+    "Management web interface",
+  "Persistência de produtos, estoque, clientes e serviços":
+    "Persistence of products, inventory, customers and services",
+  "Estoque, ordens de serviço e histórico de atendimentos":
+    "Inventory, service orders and service history",
+  "Controle de acesso e isolamento por empresa":
+    "Access control and isolation per company",
+  "Igor Nunes — Software Developer. Backend com Java, Kotlin e Spring Boot.":
+    "Igor Nunes — Software Developer. Backend with Java, Kotlin and Spring Boot.",
+  "Software Developer · Crato, Ceará, Brasil":
+    "Software Developer · Crato, Ceará, Brazil",
+  "Telefone":
+    "Phone",
 };

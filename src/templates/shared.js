@@ -57,12 +57,14 @@ export function layout({
   const person = {
     "@context": "https://schema.org",
     "@type": "Person",
-    name: profile.name,
+    name: profile.fullName,
+    alternateName: profile.name,
     jobTitle: profile.role,
     url: siteUrl,
     sameAs: [profile.github, profile.linkedin],
     knowsAbout: [
       "Java",
+      "Kotlin",
       "Spring Boot",
       "Backend Development",
       "REST APIs",
