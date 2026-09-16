@@ -4,6 +4,32 @@ const root = document.documentElement;
 const themeButton = document.querySelector(".theme-toggle");
 const themeMeta = document.querySelector('meta[name="theme-color"]');
 
+const heroVideo = document.querySelector(".hero-video");
+if (heroVideo) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  heroVideo.addEventListener("playing", () =>
+    heroVideo.classList.add("is-playing"),
+  );
+
+  function updateHeroMotion() {
+    if (reducedMotion.matches) {
+      heroVideo.pause();
+      heroVideo.classList.remove("is-playing");
+      heroVideo.removeAttribute("src");
+      heroVideo.load();
+      return;
+    }
+    if (!heroVideo.getAttribute("src"))
+      heroVideo.src = heroVideo.dataset.src;
+    heroVideo.play().catch(() => {
+      /* The still background remains visible when autoplay is unavailable. */
+    });
+  }
+
+  reducedMotion.addEventListener("change", updateHeroMotion);
+  updateHeroMotion();
+}
+
 function updateThemeLabel() {
   const dark = root.dataset.theme === "dark";
   themeButton.setAttribute(

@@ -44,11 +44,14 @@ function projectCard(project, index, base) {
 }
 
 function heroSection(base) {
-  return `<section class="hero container" aria-labelledby="hero-title">
+  return `<div class="hero-stage">
+    <video class="hero-video" data-src="${base}assets/video/hero-motion.mp4" muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+    <section class="hero container" aria-labelledby="hero-title">
     <div class="hero-copy"><p class="eyebrow"><span class="tiny-dot" aria-hidden="true"></span>${escape(profile.name.toUpperCase())} <span class="hero-label">DESENVOLVIMENTO DE SOFTWARE</span></p><h1 id="hero-title">Desenvolvedor de software.<span>Foco em Java<br>& Spring Boot.</span></h1><p class="hero-description">${escape(profile.introduction)}</p><div class="hero-actions"><a class="button button-primary" href="#projetos">Ver projetos ${icon("arrow")}</a><a class="button button-secondary" href="#contato">Entrar em contato ${icon("mail")}</a></div><div class="hero-socials">${externalLink(profile.linkedin, "LinkedIn")}${externalLink(profile.github, "GitHub")}<a class="text-link" href="${base}resumo/">Currículo ${icon("arrow")}</a></div></div>
     ${profileOverview(base)}
     <div class="hero-bottom"><span>${icon("pin")} ${escape(profile.location)}</span><div class="hero-stack" aria-label="Foco técnico"><span>Java</span><span>Kotlin</span><span>Spring Boot</span><span>REST APIs</span><span>SQL</span><span>Docker</span></div><a href="#experiencia" class="scroll-cue">Conheça minha experiência <span aria-hidden="true">↓</span></a></div>
-  </section>`;
+    </section>
+  </div>`;
 }
 
 function evidenceSection(base) {
