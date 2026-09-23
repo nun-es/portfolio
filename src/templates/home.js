@@ -45,7 +45,7 @@ function projectCard(project, index, base) {
 
 function heroSection(base) {
   return `<div class="hero-stage">
-    <video class="hero-video" data-src="${base}assets/video/hero-motion.mp4" muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+    <video class="hero-video" data-src="${base}assets/video/hero-vortex-loop.mp4" muted loop playsinline aria-hidden="true" tabindex="-1"></video>
     <section class="hero container" aria-labelledby="hero-title">
     <div class="hero-copy"><p class="eyebrow"><span class="tiny-dot" aria-hidden="true"></span>${escape(profile.name.toUpperCase())} <span class="hero-label">DESENVOLVIMENTO DE SOFTWARE</span></p><h1 id="hero-title">Desenvolvedor de software.<span>Foco em Java<br>& Spring Boot.</span></h1><p class="hero-description">${escape(profile.introduction)}</p><div class="hero-actions"><a class="button button-primary" href="#projetos">Ver projetos ${icon("arrow")}</a><a class="button button-secondary" href="#contato">Entrar em contato ${icon("mail")}</a></div><div class="hero-socials">${externalLink(profile.linkedin, "LinkedIn")}${externalLink(profile.github, "GitHub")}<a class="text-link" href="${base}resumo/">Currículo ${icon("arrow")}</a></div></div>
     ${profileOverview(base)}
@@ -101,9 +101,9 @@ function communitySection() {
   return `<section class="section trajectory-section" id="destaques" aria-labelledby="highlights-title"><div class="container">${sectionHeading("06", "DESTAQUES & ATIVIDADES", '<span id="highlights-title">Além da implementação.</span>')}<div class="activity-grid">${activities.map((activity) => `<article class="activity-item"><p class="eyebrow">${escape(activity.label)}</p><h3>${escape(activity.title)}</h3><p>${escape(activity.description)}</p></article>`).join("")}</div><details class="courses"><summary>Cursos e certificações<span aria-hidden="true">+</span></summary><ul>${courses.map((course) => `<li><strong>${escape(course.name)}</strong><span>${escape(course.provider)}${course.year ? ` · ${escape(course.year)}` : ""}</span></li>`).join("")}</ul></details></div></section>`;
 }
 
-function contactSection() {
+function contactSection(base) {
   return `
-  <section class="contact-section" id="contato" aria-labelledby="contact-title"><div class="container contact-layout"><div><p class="eyebrow"><span>07</span> PRÓXIMA CONVERSA</p><h2 id="contact-title">Vamos falar<br>sobre <span>software?</span></h2><p>Para oportunidades em backend, projetos e boas conversas técnicas, estes são meus canais.</p></div><div class="contact-links"><a class="contact-email" href="mailto:${escape(profile.email)}"><span class="mono">E-MAIL</span><span>${escape(profile.email)}${icon("external")}</span></a><button type="button" class="copy-email text-link" data-email="${escape(profile.email)}" hidden>${icon("copy")}<span>Copiar e-mail</span></button><div class="contact-socials">${externalLink(profile.linkedin, "LinkedIn")}${externalLink(profile.github, "GitHub")}<a class="text-link" href="tel:${escape(profile.phone)}"><span>Telefone</span> ${escape(profile.phoneLabel)}</a></div></div></div></section>`;
+  <section class="contact-section" id="contato" aria-labelledby="contact-title"><video class="section-video" data-src="${base}assets/video/hero-vortex-loop.mp4" muted loop playsinline aria-hidden="true" tabindex="-1"></video><div class="container contact-layout"><div><p class="eyebrow"><span>07</span> PRÓXIMA CONVERSA</p><h2 id="contact-title">Vamos falar<br>sobre <span>software?</span></h2><p>Para oportunidades em backend, projetos e boas conversas técnicas, estes são meus canais.</p></div><div class="contact-links"><a class="contact-email" href="mailto:${escape(profile.email)}"><span class="mono">E-MAIL</span><span>${escape(profile.email)}${icon("external")}</span></a><button type="button" class="copy-email text-link" data-email="${escape(profile.email)}" hidden>${icon("copy")}<span>Copiar e-mail</span></button><div class="contact-socials">${externalLink(profile.linkedin, "LinkedIn")}${externalLink(profile.github, "GitHub")}<a class="text-link" href="tel:${escape(profile.phone)}"><span>Telefone</span> ${escape(profile.phoneLabel)}</a></div></div></div></section>`;
 }
 
 export function homePage(config) {
@@ -116,7 +116,7 @@ export function homePage(config) {
     skillsSection(),
     educationSection(),
     communitySection(),
-    contactSection(),
+    contactSection(config.base),
   ].join("");
   return layout({
     ...config,

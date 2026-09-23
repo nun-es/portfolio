@@ -1,4 +1,40 @@
 /* Profile, evidence and a printable overview for the hiring journey. */
+.contact-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #111016;
+}
+.contact-section::before,
+.contact-section::after,
+.contact-section .section-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.contact-section::before {
+  content: "";
+  z-index: -3;
+  background: url("../images/hero-vortex-poster.webp") center / cover no-repeat;
+}
+.contact-section .section-video {
+  z-index: -2;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 700ms ease;
+  pointer-events: none;
+}
+.contact-section .section-video.is-playing { opacity: 1; }
+.contact-section::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(8, 9, 15, .65), rgba(8, 9, 15, .35));
+  pointer-events: none;
+}
+.contact-section .contact-layout { position: relative; }
+.contact-section .contact-layout h2 > span { color: #d8cbff; }
+
 .hero-stage {
   position: relative;
   isolation: isolate;
@@ -17,7 +53,7 @@
 .hero-stage::before {
   content: "";
   z-index: -3;
-  background: url("../images/hero-poster.webp") center / cover no-repeat;
+  background: url("../images/hero-vortex-poster.webp") center / cover no-repeat;
 }
 .hero-video {
   z-index: -2;
@@ -31,7 +67,7 @@
   content: "";
   z-index: -1;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(8, 9, 15, .88), rgba(8, 9, 15, .72) 52%, rgba(8, 9, 15, .81));
+  background: linear-gradient(90deg, rgba(8, 9, 15, .58), rgba(8, 9, 15, .28) 52%, rgba(8, 9, 15, .40));
 }
 .hero-stage .hero { position: relative; }
 .hero-stage .hero-copy .eyebrow,
@@ -168,10 +204,10 @@
   .resume-actions { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-video { display: none; }
   .project-card { transition: none; }
 }
 @media print {
+  .contact-section::before, .contact-section::after, .contact-section .section-video { display: none; }
   .hero-stage { color: #202020; background: white; }
   .hero-stage::before, .hero-stage::after, .hero-video { display: none; }
   .hero-stage .hero-copy .eyebrow, .hero-stage .hero-socials .text-link, .hero-stage .hero-bottom, .hero-stage .hero-bottom > .hero-stack, .hero-stage .scroll-cue, .hero-stage .hero h1 > span, .hero-stage .hero-description { color: #202020; }

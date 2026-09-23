@@ -35,6 +35,7 @@ const mimeTypes = {
   ".xml": "application/xml; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
   ".pdf": "application/pdf",
+  ".mp4": "video/mp4",
 };
 
 if (!Number.isInteger(port) || port < 1 || port > 65535) {

@@ -4,30 +4,39 @@ const root = document.documentElement;
 const themeButton = document.querySelector(".theme-toggle");
 const themeMeta = document.querySelector('meta[name="theme-color"]');
 
-const heroVideo = document.querySelector(".hero-video");
-if (heroVideo) {
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  heroVideo.addEventListener("playing", () =>
-    heroVideo.classList.add("is-playing"),
-  );
+const backgroundVideos = document.querySelectorAll(".hero-video, .section-video");
+if (backgroundVideos.length) {
+  const visibleVideos = new Set();
 
-  function updateHeroMotion() {
-    if (reducedMotion.matches) {
-      heroVideo.pause();
-      heroVideo.classList.remove("is-playing");
-      heroVideo.removeAttribute("src");
-      heroVideo.load();
-      return;
+  function updateBackgroundMotion() {
+    for (const video of backgroundVideos) {
+      if (!visibleVideos.has(video)) {
+        video.pause();
+        video.classList.remove("is-playing");
+        continue;
+      }
+      video.muted = true;
+      if (!video.getAttribute("src")) video.src = video.dataset.src;
+      video.play().catch(() => {
+        // Keep the poster visible if the browser blocks automatic playback.
+      });
     }
-    if (!heroVideo.getAttribute("src"))
-      heroVideo.src = heroVideo.dataset.src;
-    heroVideo.play().catch(() => {
-      /* The still background remains visible when autoplay is unavailable. */
-    });
   }
 
-  reducedMotion.addEventListener("change", updateHeroMotion);
-  updateHeroMotion();
+  for (const video of backgroundVideos) {
+    video.addEventListener("playing", () => video.classList.add("is-playing"));
+  }
+  const videoObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) visibleVideos.add(entry.target);
+      else visibleVideos.delete(entry.target);
+    }
+    updateBackgroundMotion();
+  });
+  for (const video of backgroundVideos) videoObserver.observe(video);
+  // Retry with a user gesture on browsers that restrict muted autoplay.
+  document.addEventListener("pointerdown", updateBackgroundMotion, { once: true });
+  document.addEventListener("keydown", updateBackgroundMotion, { once: true });
 }
 
 function updateThemeLabel() {
