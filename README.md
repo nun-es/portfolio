@@ -2,7 +2,7 @@
 
 Portfólio profissional com foco em backend Java, Kotlin e Spring Boot, disponível em **https://portfolio-cm5v.vercel.app/**.
 
-A interface usa HTML estático, CSS e JavaScript nativo. Um pequeno gerador em Node.js monta a Home, seis páginas de projetos, um currículo e a página 404 a partir dos dados em `src/data/`. O navegador não precisa de framework, chamadas ao GitHub ou JavaScript para acessar o conteúdo principal.
+A interface usa HTML estático, CSS e JavaScript nativo. Um pequeno gerador em Node.js monta a Home, sete páginas de projetos, um currículo e a página 404 a partir dos dados em `src/data/`. O navegador não precisa de framework, chamadas ao GitHub ou JavaScript para acessar o conteúdo principal.
 
 ## Executar localmente
 
@@ -26,7 +26,7 @@ npm run preview
 
 A abertura destaca o foco em Java, Kotlin e Spring Boot, a atuação atual e caminhos diretos para projetos, contato e currículo. A identidade em preto, branco e cinza foi preservada.
 
-O projeto de **Avaliação de Projetos Integradores** aparece primeiro nos projetos selecionados: foi solicitado pela coordenação de ADS e Sistemas de Informação, está em produção e é utilizado a cada semestre. O sistema comercial de gestão de estoque e ordens de serviço aparece em seguida, identificado como em finalização, com o primeiro cliente aguardando a conclusão e a implantação. A Rent API e o Task Manager também recebem destaque, com acesso ao código. Os destaques usam diagramas para manter a apresentação consistente; a captura do Task Manager foi removida da Home e da página do projeto.
+O **OpsPilot** aparece primeiro nos projetos selecionados, porque é o projeto Java mais completo e tem código público. A página dele mostra uma captura da interface com dados de exemplo; o card da Home mantém o diagrama. O projeto de **Avaliação de Projetos Integradores** vem em seguida: foi solicitado pela coordenação de ADS e Sistemas de Informação, está em produção e é utilizado a cada semestre. O sistema comercial de gestão de estoque e ordens de serviço aparece depois, identificado como em finalização, com o primeiro cliente aguardando a conclusão e a implantação. A Rent API e o Task Manager também recebem destaque, com acesso ao código. Os destaques usam diagramas para manter a apresentação consistente; a captura do Task Manager foi removida da Home e da página do projeto.
 
 O link **Ver currículo** abre **http://127.0.0.1:4173/resumo/**; a URL anterior foi mantida. O currículo reúne perfil, competências, experiência, projetos, formação e cursos, com conteúdo do PDF enviado pelo autor e das atualizações confirmadas na conversa. O design da página foi preservado.
 
@@ -82,6 +82,7 @@ Para adicionar um projeto, inclua um objeto em `src/data/projects.js`. O tipo `P
 - `repositories`: links com `label` e `url`; não há integração em tempo real com a API do GitHub.
 - `quality`: evidências de organização, validação e testes. Use `[]` para ocultar a seção.
 - `image`: opcional; use `src` relativo à raiz da publicação, como `assets/images/minha-api.webp`, `alt`, `width`, `height` e, opcionalmente, `caption`. As dimensões devem corresponder ao arquivo real.
+- `diagramOnCard`: opcional; use `true` para manter o diagrama no card da Home quando o projeto tiver `image`.
 - `featured` e `cardHighlights`: controlam os destaques na Home e a seleção do currículo. A ordem em `projects.js` define a apresentação. `production: true` identifica uso em produção confirmado pelo autor.
 - `demo`: opcional; mostre apenas uma demonstração realmente disponível.
 
