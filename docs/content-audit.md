@@ -1,5 +1,9 @@
 # Auditoria de conteúdo
 
+## OpsPilot — dezembro de 2026
+
+Projeto incluído em 23 de dezembro de 2026 a partir da leitura de [opspilot-api](https://github.com/nun-es/opspilot-api/tree/b7d933b027ee01f78fc6ffb51a7d965957316f45) (README, `docs/architecture.md`, migrations, testes e workflow). Foram contados 639 métodos de teste (`@Test` e `@ParameterizedTest`), e a execução do CI desse commit na `main` terminou com sucesso em 23 de dezembro de 2026. A captura usa a interface real do opspilot-front com dados de exemplo; o texto da análise não foi gerado pelo modelo. A integração opcional com AWS (SQS e S3) existe no código, mas não é destacada. Não há demonstração pública.
+
 ## Inspeção local do SaaS — setembro de 2026
 
 Documentação comercial complementada a partir de leitura de `system-shoe`, sem alteração desse projeto e sem leitura de `.env`, logs ou dados de clientes. Evidências: dependências Composer/npm (Laravel 12, React, TypeScript e Inertia), rotas web autenticadas, controllers, Form Requests, Policies, CompanyContext, services transacionais, migrations, testes PHPUnit, Dockerfile/Compose e workflows GitHub Actions. Exemplos HTTP usam identificadores genéricos. As suítes do SaaS não foram executadas: presença de testes e configuração de CI não equivalem a resultados aprovados. Não foi encontrado workflow de deploy automático; uso em produção permanece não confirmado.

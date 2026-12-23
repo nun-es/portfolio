@@ -23,11 +23,116 @@
  * @property {string} [icon]
  * @property {string} [demo]
  * @property {{src: string, alt: string, width: number, height: number, caption?: string}} [image]
+ * @property {boolean} [diagramOnCard] Mantém o diagrama no card da Home mesmo quando há image.
  * @property {string} [repositoryNotice]
  * @property {{intro: string, sections: {title: string, description: string}[]}} [technicalDocumentation]
  */
 /** @type {Project[]} */
 export const projects = [
+  {
+    slug: "opspilot",
+    featured: true,
+    name: "OpsPilot",
+    category: "Operações de suporte",
+    kind: "Projeto pessoal · Backend",
+    summary:
+      "API para equipes de suporte de várias empresas, com triagem de tickets por IA, sugestão de incidentes, prazos de SLA e mensageria com Transactional Outbox.",
+    tags: [
+      "Java 21",
+      "Spring Boot",
+      "PostgreSQL",
+      "RabbitMQ",
+      "pgvector",
+      "Docker",
+      "Testcontainers",
+      "Ollama",
+    ],
+    status: "Versão 1.0.0 · Repositório público",
+    period: "Desde setembro de 2026",
+    repositories: [
+      {
+        label: "Backend",
+        url: "https://github.com/nun-es/opspilot-api",
+      },
+      {
+        label: "Frontend",
+        url: "https://github.com/nun-es/opspilot-front",
+      },
+    ],
+    cardHighlights: [
+      "IA apoiada em tickets parecidos já resolvidos (RAG)",
+      "Eventos preservados se o RabbitMQ cair (Outbox)",
+      "Mais de 600 testes automatizados e CI",
+    ],
+    context:
+      "Uma equipe de suporte precisa decidir rápido o que é urgente, quem atende e se vários chamados têm a mesma origem. O OpsPilot reúne tickets, equipes, serviços e prazos de SLA de várias empresas e usa IA para apoiar a triagem. A decisão final é sempre de uma pessoa.",
+    features: [
+      "Empresas, usuários, equipes e serviços, com os dados de cada empresa isolados.",
+      "Autenticação JWT e permissões por papel: administrador, gestor, atendente e cliente.",
+      "Tickets com responsável, equipe, comentários e histórico de alterações.",
+      "Políticas de SLA por serviço e prioridade, com prazos de primeira resposta e de resolução e alertas.",
+      "Análise por IA que sugere prioridade, tipo, equipe e próximas ações, para a equipe aceitar ou rejeitar.",
+      "Sugestão de incidente a partir de tickets relacionados, com atualização em tempo real.",
+    ],
+    decisions: [
+      {
+        title: "Transactional Outbox",
+        description:
+          "O evento é gravado no PostgreSQL na mesma transação da alteração que o gerou. Se o RabbitMQ estiver fora do ar, o evento continua pendente e é publicado depois, com novas tentativas em intervalos crescentes.",
+      },
+      {
+        title: "Consumidores que toleram repetição",
+        description:
+          "A entrega é de pelo menos uma vez, então a mesma mensagem pode chegar de novo. Análise, embeddings e correlação são idempotentes por ticket e empresa. As falhas que persistem vão para uma dead-letter queue.",
+      },
+      {
+        title: "RAG dentro do PostgreSQL",
+        description:
+          "Quando um ticket é resolvido, a solução vira um vetor salvo com pgvector. Um ticket novo busca até cinco soluções parecidas da mesma empresa e envia esse contexto ao modelo no Ollama.",
+      },
+      {
+        title: "Limites documentados",
+        description:
+          "O reprocessamento das dead-letter queues é manual, e as atualizações em tempo real funcionam com uma única instância da API. O README explica o impacto e o caminho para evoluir cada ponto.",
+      },
+    ],
+    architecture: [
+      {
+        name: "React",
+        detail: "Interface web da operação",
+      },
+      {
+        name: "API Spring Boot",
+        detail: "REST, regras e consumidores",
+      },
+      {
+        name: "PostgreSQL + pgvector",
+        detail: "Dados, Outbox e busca vetorial",
+      },
+      {
+        name: "RabbitMQ",
+        detail: "Eventos, retry e DLQ",
+      },
+      {
+        name: "Ollama",
+        detail: "Análise e embeddings",
+      },
+    ],
+    quality: [
+      "Mais de 600 testes com JUnit 5, Mockito e Testcontainers.",
+      "GitHub Actions compila o projeto e roda os testes em cada push e pull request da main.",
+      "Migrações Flyway para versionar o esquema do PostgreSQL.",
+      "Docker Compose com a API, o banco, o broker e os modelos de IA.",
+    ],
+    image: {
+      src: "assets/images/opspilot-ticket-analysis.webp",
+      alt: "Tela do OpsPilot com a análise de um ticket por IA, a sugestão de prioridade e um caso parecido já resolvido.",
+      width: 1600,
+      height: 900,
+      caption: "Análise de um ticket com IA. Os dados da tela são de exemplo.",
+    },
+    diagramOnCard: true,
+  },
   {
     slug: "avaliacao-projetos-integradores",
     technicalDocumentation: {

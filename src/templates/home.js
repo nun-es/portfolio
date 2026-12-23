@@ -30,10 +30,11 @@ function projectVisual(project, base) {
   if (!project.featured)
     return `<div class="project-mini-icon">${icon(project.icon || "code")}</div>`;
 
-  const preview = project.image
+  const showImage = project.image && !project.diagramOnCard;
+  const preview = showImage
     ? `<div class="browser-frame"><div class="browser-bar"><span aria-hidden="true">● ● ●</span><span>${escape(project.slug)} / preview</span></div><img src="${base}${escape(project.image.src)}" alt="${escape(project.image.alt)}" width="${project.image.width}" height="${project.image.height}" loading="lazy" decoding="async"></div>`
     : `<ol class="architecture-flow" aria-label="${project.production ? "Fluxo da solução de" : "Responsabilidades no código de"} ${escape(project.name)}">${project.architecture.map((layer, index) => `<li><span class="architecture-number" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span><div><strong>${escape(layer.name)}</strong><p>${escape(layer.detail)}</p></div>${index < project.architecture.length - 1 ? '<span class="architecture-arrow" aria-hidden="true">↓</span>' : ""}</li>`).join("")}</ol>`;
-  return `<div class="project-visual"><div class="visual-label"><span class="mono">${escape(project.name.toUpperCase())}</span><span class="mono">${project.image ? "INTERFACE" : project.production ? "FLUXO DA SOLUÇÃO" : "ARQUITETURA"}</span></div>${preview}<div class="visual-foot"><span>${icon("code")} ${escape(project.category)}</span></div></div>`;
+  return `<div class="project-visual"><div class="visual-label"><span class="mono">${escape(project.name.toUpperCase())}</span><span class="mono">${showImage ? "INTERFACE" : project.production ? "FLUXO DA SOLUÇÃO" : "ARQUITETURA"}</span></div>${preview}<div class="visual-foot"><span>${icon("code")} ${escape(project.category)}</span></div></div>`;
 }
 
 function projectCard(project, index, base) {
